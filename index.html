@@ -1,12 +1,15 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lucas Erick | Portfólio</title>
-    <meta name="description" content="Portfólio de Lucas Erick, estudante de Engenharia de Software na PUC Minas. Desenvolvedor focado em C#, Java e .NET.">
+    <meta name="description"
+        content="Portfólio de Lucas Erick, estudante de Engenharia de Software na PUC Minas. Desenvolvedor focado em C#, Java e .NET.">
     <meta name="author" content="Lucas Erick">
-    <meta name="theme-color" content="#020005">
+    <meta name="theme-color" content="#0F1222">
+    <meta name="color-scheme" content="dark">
     <link rel="canonical" href="https://spptz.github.io/lucaserick.github.io/">
     <link rel="icon" type="image/png" href="img/logo.png">
 
@@ -15,7 +18,8 @@
     <meta property="og:locale" content="pt_BR">
     <meta property="og:url" content="https://spptz.github.io/lucaserick.github.io/">
     <meta property="og:title" content="Lucas Erick | Portfólio">
-    <meta property="og:description" content="Estudante de Engenharia de Software na PUC Minas. Desenvolvedor focado em C#, Java e .NET.">
+    <meta property="og:description"
+        content="Estudante de Engenharia de Software na PUC Minas. Desenvolvedor focado em C#, Java e .NET.">
     <meta property="og:image" content="https://spptz.github.io/lucaserick.github.io/img/og-image.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
@@ -23,638 +27,715 @@
     <meta property="og:image:alt" content="Logo LE; de Lucas Erick">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Lucas Erick | Portfólio">
-    <meta name="twitter:description" content="Estudante de Engenharia de Software na PUC Minas. Desenvolvedor focado em C#, Java e .NET.">
+    <meta name="twitter:description"
+        content="Estudante de Engenharia de Software na PUC Minas. Desenvolvedor focado em C#, Java e .NET.">
     <meta name="twitter:image" content="https://spptz.github.io/lucaserick.github.io/img/og-image.png">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fontes locais (sem dependência de CDN) -->
+    <link rel="preload" href="fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Marca que o JS está ativo e prepara a animação do painel (antes do primeiro paint) -->
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                         brand: {
-                            light: '#c084fc',
-                            DEFAULT: '#a855f7', // Roxo principal
-                            dark: '#7e22ce', // Roxo escuro
-                        },
-                        dark: {
-                            950: '#020005', // Preto profundo
-                            900: '#0d0121', // Roxo muito escuro
-                            800: '#12022b', // Background de cards
-                            700: '#1a0b2e', // Bordas
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
+        (function (h) {
+            h.classList.add('js');
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                h.classList.add('run-pending');
+                setTimeout(function () { h.classList.remove('run-pending'); }, 6000);
             }
-        }
-
+        })(document.documentElement);
     </script>
-
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- AOS Animation CSS -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
-<body class="text-slate-300 font-sans antialiased selection:bg-brand selection:text-white">
 
-    <div id="bg-glows" class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
-    <div class="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] rounded-full bg-brand/20 blur-[120px] animate-blob"></div>
-    
-    <div class="absolute top-[30%] right-[-10%] w-[35vw] h-[35vw] rounded-full bg-cyan-600/15 blur-[120px] animate-blob animation-delay-2000"></div>
-    
-    <div class="absolute bottom-[-20%] left-[20%] w-[50vw] h-[50vw] rounded-full bg-brand-dark/20 blur-[150px] animate-blob animation-delay-4000"></div>
-</div>
+<body>
+
+    <!-- Fundo animado: pulsos percorrendo a grade de pontos (desenhado em js/script.js) -->
+    <canvas id="bg-flow" class="bg-flow" aria-hidden="true"></canvas>
+
+    <!-- Ícones (Font Awesome Free, CC BY 4.0) embutidos como sprite SVG -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+        <symbol id="i-envelope" viewBox="0 0 512 512">
+            <path
+                d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z" />
+        </symbol>
+        <symbol id="i-location-dot" viewBox="0 0 384 512">
+            <path
+                d="M0 188.6C0 84.4 86 0 192 0S384 84.4 384 188.6c0 119.3-120.2 262.3-170.4 316.8-11.8 12.8-31.5 12.8-43.3 0-50.2-54.5-170.4-197.5-170.4-316.8zM192 256a64 64 0 1 0 0-128 64 64 0 1 0 0 128z" />
+        </symbol>
+        <symbol id="i-globe" viewBox="0 0 512 512">
+            <path
+                d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z" />
+        </symbol>
+        <symbol id="i-bullseye" viewBox="0 0 512 512">
+            <path
+                d="M448 256a192 192 0 1 0 -384 0 192 192 0 1 0 384 0zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0zm256 80a80 80 0 1 0 0-160 80 80 0 1 0 0 160zm0-224a144 144 0 1 1 0 288 144 144 0 1 1 0-288zM224 256a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z" />
+        </symbol>
+        <symbol id="i-building" viewBox="0 0 384 512">
+            <path
+                d="M64 0C28.7 0 0 28.7 0 64L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-384c0-35.3-28.7-64-64-64L64 0zM176 352l32 0c17.7 0 32 14.3 32 32l0 80-96 0 0-80c0-17.7 14.3-32 32-32zM96 112c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32zM240 96l32 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16zM96 240c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32zm144-16l32 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16z" />
+        </symbol>
+        <symbol id="i-arrow-down" viewBox="0 0 384 512">
+            <path
+                d="M169.4 502.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 402.7 224 32c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 370.7-105.4-105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z" />
+        </symbol>
+        <symbol id="i-arrow-up-right-from-square" viewBox="0 0 512 512">
+            <path
+                d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l82.7 0-201.4 201.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3 448 192c0 17.7 14.3 32 32 32s32-14.3 32-32l0-160c0-17.7-14.3-32-32-32L320 0zM80 96C35.8 96 0 131.8 0 176L0 432c0 44.2 35.8 80 80 80l256 0c44.2 0 80-35.8 80-80l0-80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 80c0 8.8-7.2 16-16 16L80 448c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l80 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L80 96z" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 448 512">
+            <path
+                d="M434.8 70.1c14.3 10.4 17.5 30.4 7.1 44.7l-256 352c-5.5 7.6-14 12.3-23.4 13.1s-18.5-2.7-25.1-9.3l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l101.5 101.5 234-321.7c10.4-14.3 30.4-17.5 44.7-7.1z" />
+        </symbol>
+        <symbol id="i-bars" viewBox="0 0 448 512">
+            <path
+                d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z" />
+        </symbol>
+        <symbol id="i-xmark" viewBox="0 0 384 512">
+            <path
+                d="M55.1 73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L147.2 256 9.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192.5 301.3 329.9 438.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.8 256 375.1 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192.5 210.7 55.1 73.4z" />
+        </symbol>
+        <symbol id="i-copy" viewBox="0 0 448 512">
+            <path
+                d="M192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-200.6c0-17.4-7.1-34.1-19.7-46.2L370.6 17.8C358.7 6.4 342.8 0 326.3 0L192 0zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-64 0 0 16-192 0 0-256 16 0 0-64-16 0z" />
+        </symbol>
+        <symbol id="i-heart" viewBox="0 0 512 512">
+            <path
+                d="M241 87.1l15 20.7 15-20.7C296 52.5 336.2 32 378.9 32 452.4 32 512 91.6 512 165.1l0 2.6c0 112.2-139.9 242.5-212.9 298.2-12.4 9.4-27.6 14.1-43.1 14.1s-30.8-4.6-43.1-14.1C139.9 410.2 0 279.9 0 167.7l0-2.6C0 91.6 59.6 32 133.1 32 175.8 32 216 52.5 241 87.1z" />
+        </symbol>
+        <symbol id="i-mug-hot" viewBox="0 0 576 512">
+            <path
+                d="M152-16c-13.3 0-24 10.7-24 24 0 38.9 23.4 59.4 39.1 73.1l1.1 1c16.3 14.3 23.8 21.8 23.8 37.9 0 13.3 10.7 24 24 24s24-10.7 24-24c0-38.9-23.4-59.4-39.1-73.1l-1.1-1C183.5 31.7 176 24.1 176 8 176-5.3 165.3-16 152-16zM96 192c-17.7 0-32 14.3-32 32l0 192c0 53 43 96 96 96l192 0c41.8 0 77.4-26.7 90.5-64l5.5 0c70.7 0 128-57.3 128-128S518.7 192 448 192L96 192zM448 384l0-128c35.3 0 64 28.7 64 64s-28.7 64-64 64zM288 8c0-13.3-10.7-24-24-24S240-5.3 240 8c0 38.9 23.4 59.4 39.1 73.1l1.1 1c16.3 14.3 23.8 21.8 23.8 37.9 0 13.3 10.7 24 24 24s24-10.7 24-24c0-38.9-23.4-59.4-39.1-73.1l-1.1-1C295.5 31.7 288 24.1 288 8z" />
+        </symbol>
+        <symbol id="i-graduation-cap" viewBox="0 0 576 512">
+            <path
+                d="M48 195.8l209.2 86.1c9.8 4 20.2 6.1 30.8 6.1s21-2.1 30.8-6.1l242.4-99.8c9-3.7 14.8-12.4 14.8-22.1s-5.8-18.4-14.8-22.1L318.8 38.1C309 34.1 298.6 32 288 32s-21 2.1-30.8 6.1L14.8 137.9C5.8 141.6 0 150.3 0 160L0 456c0 13.3 10.7 24 24 24s24-10.7 24-24l0-260.2zm48 71.7L96 384c0 53 86 96 192 96s192-43 192-96l0-116.6-142.9 58.9c-15.6 6.4-32.2 9.7-49.1 9.7s-33.5-3.3-49.1-9.7L96 267.4z" />
+        </symbol>
+        <symbol id="i-language" viewBox="0 0 576 512">
+            <path
+                d="M160 0c17.7 0 32 14.3 32 32l0 32 128 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-9.6 0-8.4 23.1c-16.4 45.2-41.1 86.5-72.2 122 14.2 8.8 29 16.6 44.4 23.5l50.4 22.4 62.2-140c5.1-11.6 16.6-19 29.2-19s24.1 7.4 29.2 19l128 288c7.2 16.2-.1 35.1-16.2 42.2s-35.1-.1-42.2-16.2l-20-45-157.5 0-20 45c-7.2 16.2-26.1 23.4-42.2 16.2s-23.4-26.1-16.2-42.2l39.8-89.5-50.4-22.4c-23-10.2-45-22.4-65.8-36.4-21.3 17.2-44.6 32.2-69.5 44.7L78.3 380.6c-15.8 7.9-35 1.5-42.9-14.3s-1.5-35 14.3-42.9l34.5-17.3c16.3-8.2 31.8-17.7 46.4-28.3-13.8-12.7-26.8-26.4-38.9-40.9L81.6 224.7c-11.3-13.6-9.5-33.8 4.1-45.1s33.8-9.5 45.1 4.1l10.2 12.2c11.5 13.9 24.1 26.8 37.4 38.7 27.5-30.4 49.2-66.1 63.5-105.4l.5-1.2-210.3 0C14.3 128 0 113.7 0 96S14.3 64 32 64l96 0 0-32c0-17.7 14.3-32 32-32zM416 270.8L365.7 384 466.3 384 416 270.8z" />
+        </symbol>
+        <symbol id="i-arrow-up" viewBox="0 0 384 512">
+            <path
+                d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3 160 480c0 17.7 14.3 32 32 32s32-14.3 32-32l0-370.7 105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z" />
+        </symbol>
+        <symbol id="i-linkedin-in" viewBox="0 0 448 512">
+            <path
+                d="M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z" />
+        </symbol>
+        <symbol id="i-github" viewBox="0 0 512 512">
+            <path
+                d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z" />
+        </symbol>
+        <symbol id="i-whatsapp" viewBox="0 0 448 512">
+            <path
+                d="M380.9 97.1c-41.9-42-97.7-65.1-157-65.1-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480 117.7 449.1c32.4 17.7 68.9 27 106.1 27l.1 0c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6zM325.1 300.5c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6z" />
+        </symbol>
+        <symbol id="i-instagram" viewBox="0 0 448 512">
+            <path
+                d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z" />
+        </symbol>
+        <symbol id="i-robot" viewBox="0 0 640 512">
+            <path
+                d="M352 0c0-17.7-14.3-32-32-32S288-17.7 288 0l0 64-96 0c-53 0-96 43-96 96l0 224c0 53 43 96 96 96l256 0c53 0 96-43 96-96l0-224c0-53-43-96-96-96l-96 0 0-64zM160 368c0-13.3 10.7-24 24-24l32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0c-13.3 0-24-10.7-24-24zm120 0c0-13.3 10.7-24 24-24l32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0c-13.3 0-24-10.7-24-24zm120 0c0-13.3 10.7-24 24-24l32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0c-13.3 0-24-10.7-24-24zM224 176a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm144 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM64 224c0-17.7-14.3-32-32-32S0 206.3 0 224l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96zm544-32c-17.7 0-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96c0-17.7-14.3-32-32-32z" />
+        </symbol>
+    </svg>
+
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
     <!-- Navbar -->
-    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
-        <div class="w-full nav-edge">
-            <div class="flex items-center justify-between h-20 gap-3">
-                <div class="flex-shrink-0">
-                          <a href="#" class="flex items-center text-xl lg:text-2xl font-bold text-white tracking-tighter whitespace-nowrap">
-                       <img src="img/avatar.jpg" alt="Lucas Erick" class="h-10 w-10 lg:h-12 lg:w-12 rounded-full object-cover mr-2 border-2 border-brand shadow-lg shadow-brand/30"> 
-                       Lucas&nbsp;<span class="text-brand">Erick</span>
-                    </a>
-                </div>
-                <div class="hidden md:flex flex-1 min-w-0 justify-center">
-                    <div class="ml-2 lg:ml-8 flex items-baseline gap-1 lg:gap-3 xl:gap-5 whitespace-nowrap">
-                        <a href="#sobre" class="hover:text-brand transition-colors px-2 lg:px-3 py-2 text-xs lg:text-sm font-medium">Sobre mim</a>
-                        <a href="#experiencia" class="hover:text-brand transition-colors px-2 lg:px-3 py-2 text-xs lg:text-sm font-medium">Experiência</a>
-                        <a href="#educacao" class="hover:text-brand transition-colors px-2 lg:px-3 py-2 text-xs lg:text-sm font-medium">Educação</a>
-                        <a href="#competencias" class="hover:text-brand transition-colors px-2 lg:px-3 py-2 text-xs lg:text-sm font-medium">Competências</a>
-                        <a href="#projetos" class="hover:text-brand transition-colors px-2 lg:px-3 py-2 text-xs lg:text-sm font-medium">Meus Projetos</a>
-                    </div>
-                </div>
-                <div class="hidden md:block flex-shrink-0">
-                    <a href="#contacto" class="bg-brand hover:bg-brand-light text-white px-3 lg:px-5 py-2 lg:py-2.5 rounded-full text-xs lg:text-sm font-semibold transition-all shadow-lg shadow-brand/30 whitespace-nowrap">
-                        Contato
-                    </a>
-                </div>
-                <!-- Mobile menu button -->
-                <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" type="button" class="text-slate-300 hover:text-white focus:outline-none" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
-                        <i class="fas fa-bars text-2xl"></i>
-                    </button>
-                </div>
-            </div>
+    <header class="nav" id="navbar">
+        <div class="nav__inner">
+            <a href="#inicio" class="brand" aria-label="Lucas Erick, voltar ao início">
+                <img src="img/logo.png" alt="" width="32" height="32" class="brand__logo">
+                <span class="brand__name">Lucas Erick</span>
+            </a>
+
+            <nav class="nav__links" aria-label="Seções">
+                <a href="#sobre" data-section="sobre">Sobre mim</a>
+                <a href="#experiencia" data-section="experiencia">Experiência</a>
+                <a href="#educacao" data-section="educacao">Educação</a>
+                <a href="#competencias" data-section="competencias">Competências</a>
+                <a href="#projetos" data-section="projetos">Meus Projetos</a>
+            </nav>
+
+            <a href="#contacto" class="btn btn--primary btn--small nav__cta" data-section="contacto">Contato</a>
+
+            <button id="mobile-menu-btn" type="button" class="nav__toggle" aria-label="Abrir menu" aria-expanded="false"
+                aria-controls="mobile-menu">
+                <svg class="icon icon--open" aria-hidden="true">
+                    <use href="#i-bars" />
+                </svg>
+                <svg class="icon icon--close" aria-hidden="true">
+                    <use href="#i-xmark" />
+                </svg>
+            </button>
         </div>
-                
+
         <!-- Mobile menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-dark-800 border-t border-slate-700">
-            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="#sobre" class="mobile-link block hover:bg-dark-700 hover:text-brand px-3 py-2 rounded-md text-base font-medium">Sobre mim</a>
-                <a href="#experiencia" class="mobile-link block hover:bg-dark-700 hover:text-brand px-3 py-2 rounded-md text-base font-medium">Experiência</a>
-                <a href="#educacao" class="mobile-link block hover:bg-dark-700 hover:text-brand px-3 py-2 rounded-md text-base font-medium">Educação</a>
-                <a href="#competencias" class="mobile-link block hover:bg-dark-700 hover:text-brand px-3 py-2 rounded-md text-base font-medium">Competências</a>
-                <a href="#projetos" class="mobile-link block hover:bg-dark-700 hover:text-brand px-3 py-2 rounded-md text-base font-medium">Projetos</a>
-                <a href="#contacto" class="mobile-link block hover:bg-dark-700 hover:text-brand px-3 py-2 rounded-md text-base font-medium">Contato</a>
-            </div>
+        <div id="mobile-menu" class="nav__mobile" hidden>
+            <a href="#sobre" class="mobile-link">Sobre mim</a>
+            <a href="#experiencia" class="mobile-link">Experiência</a>
+            <a href="#educacao" class="mobile-link">Educação</a>
+            <a href="#competencias" class="mobile-link">Competências</a>
+            <a href="#projetos" class="mobile-link">Projetos</a>
+            <a href="#contacto" class="mobile-link">Contato</a>
         </div>
-    </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <section id="inicio" class="min-h-screen flex items-center justify-center pt-20 relative overflow-hidden">
-        <div class="absolute left-[-24vw] md:left-[-16vw] bottom-[-8vh] z-0 pointer-events-none leading-none">
-            <i class="fab fa-java text-[56vw] md:text-[41vw] text-brand-light/90 rotate-[14deg] java-sync-pulse drop-shadow-[0_0_36px_rgba(192,132,252,0.55)]"></i>
+    <main id="conteudo" class="run">
+        <!-- Linha de execução: preenche conforme a página é rolada -->
+        <div class="spine" aria-hidden="true">
+            <div class="spine__fill"></div>
         </div>
-        <div class="max-w-7xl mx-auto edge-pad relative z-10 w-full text-center md:text-left flex flex-col md:flex-row items-center justify-between">
-            
-            <div class="w-full md:w-3/5" data-aos="fade-right" data-aos-duration="1000">
-                <p class="text-brand font-medium tracking-wide mb-3 uppercase text-sm">Olá, eu sou</p>
-                <h1 class="hero-title font-bold mb-4 tracking-tight isolate">
-                    <span class="text-white inline-block">Lucas</span> 
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand to-cyan-300 inline-block">Erick</span>
-                </h1>
-                
-                <div class="typing-row text-xl md:text-2xl text-slate-400 mb-8 typing-container font-light">
-                    <span id="typing-text" class="typing-text"></span>
-                </div>
-                
-                <p class="text-slate-400 mb-10 max-w-2xl mx-auto md:mx-0 text-lg leading-relaxed">
-                   Estudante de Engenharia de Software na <b>PUC Minas</b>. Desenvolvedor focado em soluções robustas com <b>C#</b>, <b>Java</b> e <b>.NET</b>, unindo tecnologia à eficiência de processos.
-                </p>
-                
-                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-                    <a id="trajetoria-btn" href="#sobre" class="bg-brand hover:bg-brand-light text-white px-8 py-3.5 rounded-full font-semibold transition-all shadow-lg shadow-brand/25 text-center flex items-center justify-center gap-2">
-                        Ver Trajetória <i class="fas fa-arrow-down text-sm"></i>
-                    </a>
-                    <a href="https://linkedin.com/in/lukkstw" target="_blank" class="bg-dark-800 border border-slate-700 hover:border-brand hover:bg-dark-700 text-white px-8 py-3.5 rounded-full font-semibold transition-all text-center flex items-center justify-center gap-2">
-                        <i class="fab fa-linkedin text-brand"></i> Conectar
-                    </a>
-                </div>
+
+        <!-- Hero -->
+        <section id="inicio" class="step hero" data-step>
+            <div class="step__head hero__head">
+                <span class="node" aria-hidden="true"><svg>
+                        <use href="#i-check" />
+                    </svg></span>
+                <p class="hero__hello">Olá, eu sou</p>
             </div>
 
-            <!-- Hero Image / Graphic -->
-            <div class="w-full md:w-2/5 mt-16 md:mt-0 flex justify-center" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
-                <div class="relative w-72 h-72 md:w-96 md:h-96">
-                    <!-- Abstract Design representation instead of photo -->
-                    <div class="absolute inset-0 bg-gradient-to-tr from-brand to-indigo-500 rounded-full blur-3xl opacity-20 animate-pulse"></div>
-                    <div class="absolute inset-4 border-2 border-slate-700 rounded-full border-dashed animate-[spin_20s_linear_infinite]"></div>
-                    <div class="absolute inset-8 border border-brand/30 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
-                    <div class="absolute inset-0 flex items-center justify-center">
-                        <div class="w-48 h-48 bg-dark-800 border border-slate-700 rounded-2xl flex items-center justify-center shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500 overflow-hidden group">
-                           <img src="img/logo.png" alt="Logo Lucas" class="w-28 h-28 object-contain java-sync-pulse group-hover:scale-110 transition-transform duration-500">
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-        </div>
-        
-    </section>
+            <h1 class="hero__name">
+                <span>Lucas</span> <span>Erick<span class="semi" aria-hidden="true">;</span></span>
+            </h1>
 
-    <!-- Sobre Mim -->
-    <section id="sobre" class="py-24 bg-dark-800/50">
-    <div class="max-w-7xl mx-auto edge-pad">
-        <div class="text-center mb-16" data-aos="fade-up">
-            <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Sobre <span class="text-brand">Mim</span></h2>
-            <div class="w-20 h-1 bg-brand mx-auto rounded-full"></div>
-        </div>
-        
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
-            
-            <div class="flex justify-center" data-aos="fade-right">
-                <div class="relative group">
-                    <div class="absolute -inset-1 bg-gradient-to-r from-brand to-indigo-500 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
-                    
-                    <div class="relative w-64 h-80 bg-dark-900 rounded-2xl overflow-hidden border border-slate-700 shadow-2xl">
-                        <img src="img/foto-perfil.jpg" alt="Lucas Erick" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        
-                        <div class="absolute bottom-4 left-4 right-4 bg-dark-950/80 backdrop-blur-md border border-white/10 p-2 rounded-xl">
-                            <p class="text-[10px] text-white font-bold uppercase tracking-widest text-center">Software Engineering Student</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div data-aos="fade-up">
-                <div class="bg-dark-900 border border-slate-700 p-8 rounded-2xl relative overflow-hidden h-full">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand/10 rounded-bl-full -z-10"></div>
-                    <h3 class="text-2xl font-bold text-white mb-4">Perfil Profissional</h3>
-                    <p class="text-slate-400 mb-6 leading-relaxed">
-                        Estudante de <strong class="text-white">Engenharia de Software</strong> na <strong class="text-white">PUC Minas</strong>. Sou um desenvolvedor focado em criar soluções robustas com <strong class="text-brand">C#</strong>, <strong class="text-brand">Java</strong> e <strong class="text-brand">.NET</strong>, unindo rigor técnico à eficiência de processos.
+            <div class="hero__grid">
+                <div class="hero__intro">
+                    <p class="typing-row">
+                        <span class="sr-only">Engenharia de Software, Desenvolvimento FullStack, Análise de Dados</span>
+                        <span class="typing-row__prompt" aria-hidden="true">&gt;</span>
+                        <span id="typing-text" class="typing-text" aria-hidden="true">Engenharia de Software</span>
                     </p>
-                    <p class="text-slate-400 leading-relaxed">
-                        Com vivência nos setores de tecnologia e mineração, possuo sólida base em programação e metodologias ágeis. Busco usar meu conhecimento técnico para impulsionar a inovação, resolver desafios complexos e impactar positivamente as organizações, sempre com foco no aprendizado contínuo.
+
+                    <p class="hero__lead">
+                        Estudante de Engenharia de Software na <b>PUC Minas</b>. Desenvolvedor focado em soluções
+                        robustas com <b>C#</b>, <b>Java</b> e <b>.NET</b>, unindo tecnologia à eficiência de processos.
                     </p>
-                </div>
-            </div>
-            
-            <div class="space-y-6" data-aos="fade-left">
-                <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-lg bg-brand/10 flex items-center justify-center flex-shrink-0 text-brand text-xl">
-                        <i class="fas fa-map-marker-alt"></i>
-                    </div>
-                    <div>
-                        <h4 class="text-lg font-semibold text-white">Localização</h4>
-                        <p class="text-slate-400">Belo Horizonte, MG</p>
-                    </div>
-                </div>
-                
-                <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-lg bg-brand/10 flex items-center justify-center flex-shrink-0 text-brand text-xl">
-                        <i class="fas fa-globe"></i>
-                    </div>
-                    <div>
-                        <h4 class="text-lg font-semibold text-white">Vivência Internacional</h4>
-                         <p class="text-slate-400">Flórida - Estados Unidos - Imersão Cultural com práticas de língua inglesa.</p>
-                         <p class="text-slate-400">Barcelona, Madrid - Espanha - Imersão Cultural com práticas de língua espanhola.</p>
-                        <p class="text-slate-400">Paris - França - Imersão Cultural com práticas de língua Inglesa e Francesa.</p>
-                    </div>
-                </div>
 
-                <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-lg bg-brand/10 flex items-center justify-center flex-shrink-0 text-brand text-xl">
-                        <i class="fas fa-bullseye"></i>
-                    </div>
-                    <div>
-                        <h4 class="text-lg font-semibold text-white">Interesses</h4>
-                        <p class="text-slate-400">Desenvolvimento FullStack, Inteligência Artificial e Análise de Dados.</p>
-                    </div>
-                </div>
-            </div>
-            
-        </div>
-    </div>
-</section>
-
-    <!-- Experiência Profissional -->
-    <section id="experiencia" class="py-24">
-        <div class="max-w-4xl mx-auto edge-pad">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Experiência <span class="text-brand">Profissional</span></h2>
-                <div class="w-20 h-1 bg-brand mx-auto rounded-full"></div>
-            </div>
-
-           <div class="relative ml-3 md:ml-0 md:pl-0 pl-6 space-y-12">
-                
-                <!-- Experiência 1 -->
-                <div class="relative md:w-1/2 md:ml-auto md:pl-10" data-aos="fade-up">
-                    <div class="absolute w-4 h-4 bg-brand rounded-full timeline-dot -left-[31px] md:-left-2 top-1"></div>
-                    <div class="bg-dark-800 p-6 rounded-xl border border-slate-700 hover:border-brand transition-colors group">
-                        <span class="text-brand text-sm font-bold tracking-wider uppercase mb-1 block">Fev 2023 - Fev 2024</span>
-                        <h3 class="text-xl font-bold text-white mb-1">Estagiário de TI</h3>
-                        <h4 class="text-slate-400 text-sm mb-4 font-medium"><i class="fas fa-building mr-2"></i>Arcelormittal Sistemas</h4>
-                        <ul class="text-slate-400 space-y-2 text-sm">
-                            <li class="flex items-start"><i class="fas fa-check text-brand mt-1 mr-2 text-xs"></i> Suporte e Infra: Manutenção de estações via SCCM e Windows 10/11.</li>
-                            <li class="flex items-start"><i class="fas fa-check text-brand mt-1 mr-2 text-xs"></i> Gestão de Acessos: Administração de usuários no Active Directory.</li>
-                            <li class="flex items-start"><i class="fas fa-check text-brand mt-1 mr-2 text-xs"></i> Processos: Gestão de chamados via ServiceNow e suporte técnico especializado.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Experiência 2 -->
-                 <div class="relative md:w-1/2 md:pr-10 text-left md:text-left" data-aos="fade-up">
-                    <div class="absolute w-4 h-4 bg-slate-500 rounded-full timeline-dot -left-[31px] md:left-auto md:-right-[9px] top-1"></div>
-                    <div class="bg-dark-800 p-6 rounded-xl border border-slate-700 hover:border-slate-500 transition-colors">
-                        <span class="text-brand text-sm font-bold tracking-wider uppercase mb-1 block">Abr 2025 - Mar 2026</span>
-                        <h3 class="text-xl font-bold text-white mb-1">Estagiário de Engenharia</h3>
-                        <h4 class="text-slate-400 text-sm mb-4 font-medium"><i class="fas fa-building mr-2"></i>Sotreq S/A</h4>
-                         <ul class="text-slate-400 space-y-2 text-sm">
-                            <li class="flex items-start"><i class="fas fa-check text-brand mt-1 mr-2 text-xs"></i><span>Desenvolvimento Low-Code: Criação de aplicativo em Power Apps para rastreamento de amostras.</span></li>
-                            <li class="flex items-start"><i class="fas fa-check text-brand mt-1 mr-2 text-xs"></i><span>Otimização de Processos: Redução de 30% no tempo de entrega e melhoria no workflow.</span></li>
-                            <li class="flex items-start"><i class="fas fa-check text-brand mt-1 mr-2 text-xs"></i><span>Gestão de Dados: Análise, atualização e garantia de integridade de bancos de dados técnicos.</span></li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Experiência 3 -->
-                 <div class="relative md:w-1/2 md:ml-auto md:pl-10" data-aos="fade-up">
-                    <div class="absolute w-4 h-4 bg-slate-500 rounded-full timeline-dot -left-[31px] md:-left-2 top-1"></div>
-                    <div class="bg-dark-800 p-6 rounded-xl border border-slate-700 hover:border-slate-500 transition-colors">
-                        <span class="text-brand text-sm font-bold tracking-wider uppercase mb-1 block">Mar 2026 - Jul 2026</span>
-                        <h3 class="text-xl font-bold text-white mb-1">Estagiário de Desenvolvimento de Software</h3>
-                        <h4 class="text-slate-400 text-sm mb-4 font-medium"><i class="fas fa-building mr-2"></i>Strata Engenharia</h4>
-                         <ul class="text-slate-400 space-y-2 text-sm">
-                            <li class="flex items-start"><i class="fas fa-check text-brand mt-1 mr-2 text-xs"></i><span>Interface: Reestruturação da interface do TOTVS RM utilizado pela empresa.</span></li>
-                            <li class="flex items-start"><i class="fas fa-check text-brand mt-1 mr-2 text-xs"></i><span>Desenvolvimento: Programação de funções em TypeScript.</span></li>
-                            <li class="flex items-start"><i class="fas fa-check text-brand mt-1 mr-2 text-xs"></i><span>Gestão de Dados: Gerenciamento dos dados do TOTVS RM com MySQL.</span></li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Experiência 4 -->
-                 <div class="relative md:w-1/2 md:pr-10 text-left md:text-left" data-aos="fade-up">
-                    <div class="absolute w-4 h-4 bg-slate-500 rounded-full timeline-dot -left-[31px] md:left-auto md:-right-[9px] top-1"></div>
-                    <div class="bg-dark-800 p-6 rounded-xl border border-slate-700 hover:border-slate-500 transition-colors">
-                        <span class="text-brand text-sm font-bold tracking-wider uppercase mb-1 block">Out 2026 - Presente</span>
-                        <h3 class="text-xl font-bold text-white mb-1">Estagiário de TI</h3>
-                        <h4 class="text-slate-400 text-sm mb-4 font-medium"><i class="fas fa-building mr-2"></i>Usiminas</h4>
-                         <ul class="text-slate-400 space-y-2 text-sm">
-                            <li class="flex items-start"><i class="fas fa-check text-brand mt-1 mr-2 text-xs"></i><span>Automação de Processos: Automação de rotinas da área de Recursos Humanos.</span></li>
-                            <li class="flex items-start"><i class="fas fa-check text-brand mt-1 mr-2 text-xs"></i><span>Desenvolvimento em Python: Criação de scripts para executar essas automações.</span></li>
-                            <li class="flex items-start"><i class="fas fa-check text-brand mt-1 mr-2 text-xs"></i><span>Análise de Dados: Análise dos dados do setor de RH.</span></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Educação -->
-    <section id="educacao" class="py-24 bg-dark-800/50">
-        <div class="max-w-6xl mx-auto edge-pad">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Trajetória <span class="text-brand">Acadêmica</span></h2>
-                <div class="w-20 h-1 bg-brand mx-auto rounded-full"></div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- Educ 1 -->
-                <div class="bg-dark-900 border border-slate-700 p-8 rounded-2xl flex flex-col md:flex-row gap-6 items-start hover:-translate-y-2 transition-transform duration-300" data-aos="zoom-in">
-                    <div class="w-16 h-16 rounded-full bg-brand/10 text-brand flex items-center justify-center text-3xl flex-shrink-0">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <div>
-                        <span class="text-brand text-sm font-bold tracking-wider mb-2 block">2022 - 2024</span>
-                        <h3 class="text-2xl font-bold text-white mb-2">Bacharelado em Ciência da Computação</h3>
-                        <p class="text-lg text-slate-300 mb-3">PUC Minas</p>
-                        <p class="text-slate-400 text-sm leading-relaxed">Estudo aprofundado de algoritmos, estruturas de dados, teoria da computação e arquitetura de sistemas, com foco na resolução de problemas complexos e no desenvolvimento de software de alta performance.</p>
-                    </div>
-                </div>
-
-                <!-- Educ 2 -->
-                <div class="bg-dark-900 border border-slate-700 p-8 rounded-2xl flex flex-col md:flex-row gap-6 items-start hover:-translate-y-2 transition-transform duration-300" data-aos="zoom-in" data-aos-delay="100">
-                    <div class="w-16 h-16 rounded-full bg-brand/10 text-brand flex items-center justify-center text-3xl flex-shrink-0">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <div>
-                        <span class="text-brand text-sm font-bold tracking-wider mb-2 block">2024 - Presente</span>
-                        <h3 class="text-2xl font-bold text-white mb-2">Bacharelado em Engenharia de Software</h3>
-                        <p class="text-lg text-slate-300 mb-3">PUC Minas</p>
-                        <p class="text-slate-400 text-sm leading-relaxed">Desenvolvimento de bases sólidas em programação, arquitetura de sistemas, metodologias de desenvolvimento e engenharia de requisitos.</p>
-                    </div>
-                </div>
-
-                <!-- Educ 3 -->
-                  <div class="md:col-span-2 flex justify-center" data-aos="zoom-in" data-aos-delay="100">
-                    <div class="bg-dark-900 border border-slate-700 p-8 rounded-2xl flex flex-col md:flex-row gap-6 items-start hover:-translate-y-2 transition-transform duration-300 max-w-2xl w-full">
-                     <div class="w-16 h-16 rounded-full bg-brand/10 text-brand flex items-center justify-center text-3xl flex-shrink-0">
-                        <i class="fas fa-language"></i>
-                    </div>
-                    <div>
-                        <span class="text-brand text-sm font-bold tracking-wider mb-2 block">2009 - Presente</span>
-                        <h3 class="text-2xl font-bold text-white mb-2">Inglês Fluente</h3>
-                        <p class="text-lg text-slate-300 mb-3">Flórida, Estados Unidos</p>
-                        <ul class="text-slate-400 space-y-2 text-sm">
-                            <li class="flex items-start"><i class="fas fa-check text-brand mt-1 mr-2 text-xs"></i>Wizard: 2009 - 2015</li>
-                            <li class="flex items-start"><i class="fas fa-check text-brand mt-1 mr-2 text-xs"></i>TFLA: 2015 - 2020</li>
-                            <li class="flex items-start"><i class="fas fa-check text-brand mt-1 mr-2 text-xs"></i>Vivência e imersão cultural ao longo dos anos que garantiu fluência no idioma.</li>
-                            <li class="flex items-start"><i class="fas fa-check text-brand mt-1 mr-2 text-xs"></i>Sempre buscando aprender de forma autônoma, que levou a uma ampla compreensão do idioma em um ambiente global.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Competências -->
-    <section id="competencias" class="py-24">
-        <div class="max-w-7xl mx-auto edge-pad">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Minhas <span class="text-brand">Competências</span></h2>
-                <div class="w-20 h-1 bg-brand mx-auto rounded-full mb-8"></div>
-                <p class="text-slate-400 max-w-2xl mx-auto text-lg">Software Developer focado no ecossistema Microsoft (.NET/C#) e Java. Expertise em otimização de processos via Power Platform, com histórico de redução de 30% em tempos de entrega. Competências em Java, React, SQL, Power BI e Metodologias Ágeis, aliadas à fluência no idioma Inglês.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                
-                <!-- Gestão & Ágil -->
-                <div class="bg-dark-800 border border-slate-700 rounded-2xl p-8" data-aos="fade-up">
-                    <div class="text-brand text-4xl mb-6"><i class="fas fa-tasks"></i></div>
-                    <h3 class="text-xl font-bold text-white mb-4">Skills Técnicas</h3>
-                    <div class="space-y-4">
-                        <div>
-                            <div class="flex justify-between text-sm mb-1">
-                                <span class="text-slate-300">HTML / CSS</span>
-                                <span class="text-brand font-semibold">Avançado</span>
-                            </div>
-                            <div class="w-full bg-dark-900 rounded-full h-2"><div class="bg-brand h-2 rounded-full" style="width: 90%"></div></div>
-                        </div>
-                         <div>
-                            <div class="flex justify-between text-sm mb-1">
-                                <span class="text-slate-300">Java</span>
-                                <span class="text-brand font-semibold">Sólido</span>
-                            </div>
-                            <div class="w-full bg-dark-900 rounded-full h-2"><div class="bg-brand h-2 rounded-full" style="width: 75%"></div></div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-sm mb-1">
-                                <span class="text-slate-300">React</span>
-                                <span class="text-brand font-semibold">Sólido</span>
-                            </div>
-                            <div class="w-full bg-dark-900 rounded-full h-2"><div class="bg-brand h-2 rounded-full" style="width: 70%"></div></div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-sm mb-1">
-                                <span class="text-slate-300">SpringBoot</span>
-                                <span class="text-brand font-semibold">Sólido</span>
-                            </div>
-                            <div class="w-full bg-dark-900 rounded-full h-2"><div class="bg-brand h-2 rounded-full" style="width: 70%"></div></div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-sm mb-1">
-                                <span class="text-slate-300">C# / .NET</span>
-                                <span class="text-brand font-semibold">Sólido</span>
-                            </div>
-                            <div class="w-full bg-dark-900 rounded-full h-2"><div class="bg-brand h-2 rounded-full" style="width: 60%"></div></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Dados & Ferramentas -->
-                <div class="bg-dark-800 border border-slate-700 rounded-2xl p-8" data-aos="fade-up" data-aos-delay="100">
-                    <div class="text-brand text-4xl mb-6"><i class="fas fa-chart-pie"></i></div>
-                    <h3 class="text-xl font-bold text-white mb-4">Dados & Ferramentas</h3>
-                    <div class="space-y-4">
-
-                         <div>
-                            <div class="flex justify-between text-sm mb-1">
-                                <span class="text-slate-300">Metodologias Ágeis</span>
-                                <span class="text-brand font-semibold">Avançado</span>
-                            </div>
-                            <div class="w-full bg-dark-900 rounded-full h-2"><div class="bg-brand h-2 rounded-full" style="width: 85%"></div></div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-sm mb-1">
-                                <span class="text-slate-300">Active Directory</span>
-                                <span class="text-brand font-semibold">Avançado</span>
-                            </div>
-                            <div class="w-full bg-dark-900 rounded-full h-2"><div class="bg-brand h-2 rounded-full" style="width: 90%"></div></div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-sm mb-1">
-                                <span class="text-slate-300">Power Apps</span>
-                                <span class="text-brand font-semibold">Avançado</span>
-                            </div>
-                            <div class="w-full bg-dark-900 rounded-full h-2"><div class="bg-brand h-2 rounded-full" style="width: 90%"></div></div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-sm mb-1">
-                                <span class="text-slate-300">Excel Avançado</span>
-                                <span class="text-brand font-semibold">Avançado</span>
-                            </div>
-                            <div class="w-full bg-dark-900 rounded-full h-2"><div class="bg-brand h-2 rounded-full" style="width: 85%"></div></div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-sm mb-1">
-                                <span class="text-slate-300">Power BI</span>
-                                <span class="text-brand font-semibold">Sólido</span>
-                            </div>
-                            <div class="w-full bg-dark-900 rounded-full h-2"><div class="bg-brand h-2 rounded-full" style="width: 75%"></div></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Outros -->
-                <div class="bg-dark-800 border border-slate-700 rounded-2xl p-8" data-aos="fade-up" data-aos-delay="200">
-                    <div class="text-brand text-4xl mb-6"><i class="fas fa-brain"></i></div>
-                    <h3 class="text-xl font-bold text-white mb-4">Soft Skills & Outros</h3>
-                    
-                    <div class="flex flex-wrap gap-3 mt-6">
-                        <span class="bg-dark-900 border border-slate-700 text-slate-300 px-4 py-2 rounded-full text-sm hover:border-brand hover:text-white transition-colors cursor-default">Resolução de Problemas</span>
-                        <span class="bg-dark-900 border border-slate-700 text-slate-300 px-4 py-2 rounded-full text-sm hover:border-brand hover:text-white transition-colors cursor-default">Desenvolvimento Web</span>
-                        <span class="bg-dark-900 border border-slate-700 text-slate-300 px-4 py-2 rounded-full text-sm hover:border-brand hover:text-white transition-colors cursor-default">Inglês Fluente</span>
-                        <span class="bg-dark-900 border border-slate-700 text-slate-300 px-4 py-2 rounded-full text-sm hover:border-brand hover:text-white transition-colors cursor-default">Engenharia de Software</span>
-                        <span class="bg-dark-900 border border-brand/50 text-brand px-4 py-2 rounded-full text-sm hover:bg-brand hover:text-white transition-colors cursor-default"><i class="fas fa-robot mr-1"></i> IA (Sólido)</span>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Projetos -->
-
-    <section id="projetos" class="py-24 bg-dark-900/50">
-        <div class="max-w-7xl mx-auto edge-pad">
-            <div class="text-center mb-10" data-aos="fade-up">
-                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Meus <span class="text-brand">Projetos</span></h2>
-                <div class="w-20 h-1 bg-brand mx-auto rounded-full"></div>
-                <p class="text-slate-400 mt-6 text-sm md:text-base">Use as setas ou arraste para navegar pelos projetos.</p>
-            </div>
-
-            <div class="projects-fade -mx-1 px-1" data-aos="fade-left">
-                <div class="mb-6 flex items-center justify-center gap-3">
-                    <button id="project-prev" type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-dark-800 text-white transition-all hover:border-brand hover:text-brand disabled:cursor-not-allowed disabled:opacity-40" aria-label="Projeto anterior">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                    <button id="project-next" type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-dark-800 text-white transition-all hover:border-brand hover:text-brand disabled:cursor-not-allowed disabled:opacity-40" aria-label="Próximo projeto">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
-                </div>
-
-                <div class="project-carousel-shell mx-auto max-w-5xl rounded-3xl border border-slate-800 bg-dark-800/40 p-2 sm:p-4">
-                    <div id="project-track" class="project-track custom-scrollbar">
-                        <!-- Projeto 1 -->
-                        <a href="https://github.com/spptz/personal-finance-tracker" target="_blank" class="project-card group p-1 sm:p-2">
-                            <article class="bg-dark-800 border border-slate-700 rounded-2xl overflow-hidden hover:border-brand transition-all duration-500 h-full">
-                                <div class="relative h-52 overflow-hidden">
-                                    <img src="img/projeto-financeiro.webp" alt="Preview do projeto Controle Financeiro Full-Stack" width="1000" height="559" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" style="object-position: center 10%;">
-                                    <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/30 to-transparent"></div>
-                                    <span class="absolute top-4 left-4 text-[11px] font-bold tracking-wider uppercase bg-black/40 backdrop-blur-sm border border-white/20 text-white px-3 py-1 rounded-full">Full Stack</span>
-                                </div>
-                                <div class="p-6">
-                                    <h3 class="text-3xl font-bold text-white mb-3">Controle Financeiro</h3>
-                                    <p class="text-slate-400 text-lg leading-relaxed">
-                                        Aplicação para gestão financeira com API em Java e Spring Boot, persistência em MySQL e interface responsiva.
-                                    </p>
-                                    <div class="mt-5 flex flex-wrap gap-2">
-                                        <span class="text-[11px] font-bold tracking-wider uppercase bg-black/40 backdrop-blur-sm border border-white/20 text-white px-3 py-1 rounded-full">Java25</span>
-                                        <span class="text-[11px] font-bold tracking-wider uppercase bg-black/40 backdrop-blur-sm border border-white/20 text-white px-3 py-1 rounded-full">Spring Boot</span>
-                                        <span class="text-[11px] font-bold tracking-wider uppercase bg-black/40 backdrop-blur-sm border border-white/20 text-white px-3 py-1 rounded-full">MySQL</span>
-                                        <span class="text-[11px] font-bold tracking-wider uppercase bg-black/40 backdrop-blur-sm border border-white/20 text-white px-3 py-1 rounded-full">.JS</span>
-                                    </div>
-                                </div>
-                            </article>
+                    <div class="hero__actions">
+                        <a id="trajetoria-btn" href="#sobre" class="btn btn--primary">
+                            Ver trajetória
+                            <svg class="icon" aria-hidden="true">
+                                <use href="#i-arrow-down" />
+                            </svg>
                         </a>
-
-                        <!-- Projeto 2 -->
-                        <a href="https://github.com/spptz/Grand-Prix-Pitstop-Manager" target="_blank" class="project-card group p-1 sm:p-2">
-                            <article class="bg-dark-800 border border-slate-700 rounded-2xl overflow-hidden hover:border-brand transition-all duration-500 h-full">
-                                <div class="relative h-52 overflow-hidden">
-                                    <img src="img/projeto-pitstop.webp" alt="Preview do projeto Grand Prix PitStop Manager" width="1000" height="545" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 bg-slate-900" style="object-position: center 65%;">
-                                    <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/40 to-transparent"></div>
-                                    <span class="absolute top-4 left-4 text-[11px] font-bold tracking-wider uppercase bg-black/40 backdrop-blur-sm border border-white/20 text-white px-3 py-1 rounded-full">Desktop System</span>
-                                </div>
-                                <div class="p-6">
-                                    <h3 class="text-3xl font-bold text-white mb-3">Grand Prix PitStop Manager</h3>
-                                    <p class="text-slate-400 text-lg leading-relaxed">
-                                        Sistema de telemetria e logística de boxes com C# e .NET, voltado para análise e tomada de decisão em tempo real.
-                                    </p>
-                                    <div class="mt-5 flex flex-wrap gap-2">
-                                        <span class="text-[11px] font-bold tracking-wider uppercase bg-black/40 backdrop-blur-sm border border-white/20 text-white px-3 py-1 rounded-full">C#</span>
-                                        <span class="text-[11px] font-bold tracking-wider uppercase bg-black/40 backdrop-blur-sm border border-white/20 text-white px-3 py-1 rounded-full">.NET</span>
-                                        <span class="text-[11px] font-bold tracking-wider uppercase bg-black/40 backdrop-blur-sm border border-white/20 text-white px-3 py-1 rounded-full">SQL</span>
-                                    </div>
-                                </div>
-                            </article>
-                        </a>
-
-                        <!-- Projeto 3 -->
-                        <a href="https://github.com/spptz/ReservasJa" target="_blank" class="project-card group p-1 sm:p-2">
-                            <article class="bg-dark-800 border border-slate-700 rounded-2xl overflow-hidden hover:border-brand transition-all duration-500 h-full">
-                                <div class="relative h-52 overflow-hidden">
-                                    <img src="img/projeto-reservasja.webp" alt="Preview do projeto ReservasJa" width="1000" height="563" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 bg-slate-900" style="object-position: center 65%;">
-                                    <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/40 to-transparent"></div>
-                                    <span class="absolute top-4 left-4 text-[11px] font-bold tracking-wider uppercase bg-black/40 backdrop-blur-sm border border-white/20 text-white px-3 py-1 rounded-full">Web App</span>
-                                </div>
-                                <div class="p-6">
-                                    <h3 class="text-3xl font-bold text-white mb-3">ReservasJá</h3>
-                                    <p class="text-slate-400 text-lg leading-relaxed">
-                                        Sistema desenvolvido para modernizar e escalar o processo de aluguel de quartos na Península de Maraú, transformando residências locais em hospedagem organizada.
-                                    </p>
-                                    <div class="mt-5 flex flex-wrap gap-2">
-                                        <span class="text-[11px] font-bold tracking-wider uppercase bg-black/40 backdrop-blur-sm border border-white/20 text-white px-3 py-1 rounded-full">Java</span>
-                                        <span class="text-[11px] font-bold tracking-wider uppercase bg-black/40 backdrop-blur-sm border border-white/20 text-white px-3 py-1 rounded-full">.js</span>
-                                        <span class="text-[11px] font-bold tracking-wider uppercase bg-black/40 backdrop-blur-sm border border-white/20 text-white px-3 py-1 rounded-full">HTML</span>
-                                        <span class="text-[11px] font-bold tracking-wider uppercase bg-black/40 backdrop-blur-sm border border-white/20 text-white px-3 py-1 rounded-full">CSS</span>
-                                    </div>
-                                </div>
-                            </article>
+                        <a href="https://linkedin.com/in/lukkstw" target="_blank" rel="noopener noreferrer"
+                            class="btn btn--ghost">
+                            <svg class="icon" aria-hidden="true">
+                                <use href="#i-linkedin-in" />
+                            </svg>
+                            Conectar
                         </a>
                     </div>
                 </div>
+
+                <!-- Painel de execução (animação única ao carregar) -->
+                <figure class="runpanel" id="runpanel" aria-label="Resumo do perfil">
+                    <div class="runpanel__bar">
+                        <span class="runpanel__file">Perfil.java</span>
+                        <span class="runpanel__status" id="run-status"><span class="dot"></span><span
+                                class="runpanel__status-text">concluído</span></span>
+                    </div>
+                    <p class="runpanel__cmd" aria-hidden="true"><span>$</span> java Perfil.java</p>
+                    <ol class="runpanel__steps">
+                        <li class="run-step"><span class="run-step__icon" aria-hidden="true"><svg>
+                                    <use href="#i-check" />
+                                </svg></span><span class="run-step__label">Perfil</span><span
+                                class="run-step__value">Lucas Erick</span></li>
+                        <li class="run-step"><span class="run-step__icon" aria-hidden="true"><svg>
+                                    <use href="#i-check" />
+                                </svg></span><span class="run-step__label">Formação</span><span
+                                class="run-step__value">Engenharia de Software, PUC Minas</span></li>
+                        <li class="run-step"><span class="run-step__icon" aria-hidden="true"><svg>
+                                    <use href="#i-check" />
+                                </svg></span><span class="run-step__label">Stack</span><span class="run-step__value">C#,
+                                Java e .NET</span></li>
+                        <li class="run-step"><span class="run-step__icon" aria-hidden="true"><svg>
+                                    <use href="#i-check" />
+                                </svg></span><span class="run-step__label">Foco atual</span><span
+                                class="run-step__value">Scripts de automação de processos</span></li>
+                        <li class="run-step"><span class="run-step__icon" aria-hidden="true"><svg>
+                                    <use href="#i-check" />
+                                </svg></span><span class="run-step__label">Base</span><span class="run-step__value">Belo
+                                Horizonte, MG</span></li>
+                    </ol>
+                    <figcaption class="runpanel__result"><span class="dot"></span>Aberto a novas oportunidades
+                    </figcaption>
+                </figure>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Contacto -->
-    <section id="contacto" class="py-24 bg-dark-800/80 relative overflow-hidden">
-        <!-- Background Elements -->
-        <div class="absolute top-0 right-0 w-96 h-96 bg-brand/5 rounded-full blur-3xl -z-10"></div>
-        <div class="absolute bottom-0 left-0 w-96 h-96 bg-cyan-600/5 rounded-full blur-3xl -z-10"></div>
+        <!-- Sobre Mim -->
+        <section id="sobre" class="step" data-step>
+            <div class="step__head">
+                <span class="node" aria-hidden="true"><svg>
+                        <use href="#i-check" />
+                    </svg></span>
+                <h2 class="step__title">Sobre mim</h2>
+            </div>
 
-        <div class="max-w-4xl mx-auto edge-pad text-center">
-            <h2 class="text-4xl font-bold text-white mb-6" data-aos="fade-up">Vamos <span class="text-brand">Conversar?</span></h2>
-            <p class="text-slate-400 text-lg mb-12 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="100">
-                Atualmente aberto a novas oportunidades, conexões e discussões sobre tecnologia, desenvolvimento de software e inovação. Sinta-se à vontade para entrar em contato!
+            <div class="about">
+                <figure class="about__photo">
+                    <img src="img/foto-perfil.jpg" alt="Lucas Erick" width="640" height="640" loading="lazy"
+                        decoding="async">
+                    <figcaption>Software Engineering Student</figcaption>
+                </figure>
+
+                <div class="about__body">
+                    <h3 class="about__title">Perfil Profissional</h3>
+                    <p>
+                        Estudante de <strong>Engenharia de Software</strong> na <strong>PUC Minas</strong>. Sou um
+                        desenvolvedor focado em criar soluções robustas com <strong class="hl">C#</strong>, <strong
+                            class="hl">Java</strong> e <strong class="hl">.NET</strong>, unindo rigor técnico à
+                        eficiência de processos.
+                    </p>
+                    <p>
+                        Com vivência nos setores de tecnologia e mineração, possuo sólida base em programação e
+                        metodologias ágeis. Busco usar meu conhecimento técnico para impulsionar a inovação, resolver
+                        desafios complexos e impactar positivamente as organizações, sempre com foco no aprendizado
+                        contínuo.
+                    </p>
+
+                    <dl class="facts">
+                        <div class="facts__row">
+                            <dt><svg class="icon" aria-hidden="true">
+                                    <use href="#i-location-dot" />
+                                </svg>Localização</dt>
+                            <dd>Belo Horizonte, MG</dd>
+                        </div>
+                        <div class="facts__row">
+                            <dt><svg class="icon" aria-hidden="true">
+                                    <use href="#i-globe" />
+                                </svg>Vivência Internacional</dt>
+                            <dd>
+                                <ul class="trips">
+                                    <li><b>Flórida, Estados Unidos</b> Imersão Cultural com práticas de língua inglesa.
+                                    </li>
+                                    <li><b>Barcelona, Madrid, Espanha</b> Imersão Cultural com práticas de língua
+                                        espanhola.</li>
+                                    <li><b>Paris, França</b> Imersão Cultural com práticas de língua Inglesa e Francesa.
+                                    </li>
+                                </ul>
+                            </dd>
+                        </div>
+                        <div class="facts__row">
+                            <dt><svg class="icon" aria-hidden="true">
+                                    <use href="#i-bullseye" />
+                                </svg>Interesses</dt>
+                            <dd>Desenvolvimento FullStack, Inteligência Artificial e Análise de Dados.</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experiência Profissional (mais recente primeiro, como um changelog) -->
+        <section id="experiencia" class="step" data-step>
+            <div class="step__head">
+                <span class="node" aria-hidden="true"><svg>
+                        <use href="#i-check" />
+                    </svg></span>
+                <h2 class="step__title">Experiência profissional</h2>
+            </div>
+
+            <ol class="changelog">
+                <li class="release release--current">
+                    <p class="release__date"><span class="live-dot" aria-hidden="true"></span>Out 2026 – Presente</p>
+                    <div class="release__body">
+                        <h3 class="release__role">Estagiário de TI</h3>
+                        <p class="release__org"><svg class="icon" aria-hidden="true">
+                                <use href="#i-building" />
+                            </svg>Usiminas</p>
+                        <ul class="release__notes">
+                            <li><b>Automação de Processos:</b> Automação de rotinas da área de Recursos Humanos.</li>
+                            <li><b>Desenvolvimento em Python:</b> Criação de scripts para executar essas automações.
+                            </li>
+                            <li><b>Análise de Dados:</b> Análise dos dados do setor de RH.</li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li class="release">
+                    <p class="release__date">Mar 2026 – Jul 2026</p>
+                    <div class="release__body">
+                        <h3 class="release__role">Estagiário de Desenvolvimento de Software</h3>
+                        <p class="release__org"><svg class="icon" aria-hidden="true">
+                                <use href="#i-building" />
+                            </svg>Strata Engenharia</p>
+                        <ul class="release__notes">
+                            <li><b>Interface:</b> Reestruturação da interface do TOTVS RM utilizado pela empresa.</li>
+                            <li><b>Desenvolvimento:</b> Programação de funções em TypeScript.</li>
+                            <li><b>Gestão de Dados:</b> Gerenciamento dos dados do TOTVS RM com MySQL.</li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li class="release">
+                    <p class="release__date">Abr 2025 – Mar 2026</p>
+                    <div class="release__body">
+                        <h3 class="release__role">Estagiário de Engenharia</h3>
+                        <p class="release__org"><svg class="icon" aria-hidden="true">
+                                <use href="#i-building" />
+                            </svg>Sotreq S/A</p>
+                        <ul class="release__notes">
+                            <li><b>Desenvolvimento Low-Code:</b> Criação de aplicativo em Power Apps para rastreamento
+                                de amostras.</li>
+                            <li><b>Otimização de Processos:</b> Redução de 30% no tempo de entrega e melhoria no
+                                workflow.</li>
+                            <li><b>Gestão de Dados:</b> Análise, atualização e garantia de integridade de bancos de
+                                dados técnicos.</li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li class="release">
+                    <p class="release__date">Fev 2023 – Fev 2024</p>
+                    <div class="release__body">
+                        <h3 class="release__role">Estagiário de TI</h3>
+                        <p class="release__org"><svg class="icon" aria-hidden="true">
+                                <use href="#i-building" />
+                            </svg>Arcelormittal Sistemas</p>
+                        <ul class="release__notes">
+                            <li><b>Suporte e Infra:</b> Manutenção de estações via SCCM e Windows 10/11.</li>
+                            <li><b>Gestão de Acessos:</b> Administração de usuários no Active Directory.</li>
+                            <li><b>Processos:</b> Gestão de chamados via ServiceNow e suporte técnico especializado.
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Educação -->
+        <section id="educacao" class="step" data-step>
+            <div class="step__head">
+                <span class="node" aria-hidden="true"><svg>
+                        <use href="#i-check" />
+                    </svg></span>
+                <h2 class="step__title">Trajetória acadêmica</h2>
+            </div>
+
+            <div class="edu">
+                <article class="edu__item edu__item--current">
+                    <svg class="edu__icon" aria-hidden="true">
+                        <use href="#i-graduation-cap" />
+                    </svg>
+                    <p class="edu__date"><span class="live-dot" aria-hidden="true"></span>2024 – Presente</p>
+                    <h3 class="edu__title">Bacharelado em Engenharia de Software</h3>
+                    <p class="edu__org">PUC Minas</p>
+                    <p class="edu__text">Desenvolvimento de bases sólidas em programação, arquitetura de sistemas,
+                        metodologias de desenvolvimento e engenharia de requisitos.</p>
+                </article>
+
+                <article class="edu__item">
+                    <svg class="edu__icon" aria-hidden="true">
+                        <use href="#i-graduation-cap" />
+                    </svg>
+                    <p class="edu__date">2022 – 2024</p>
+                    <h3 class="edu__title">Bacharelado em Ciência da Computação</h3>
+                    <p class="edu__org">PUC Minas</p>
+                    <p class="edu__text">Estudo aprofundado de algoritmos, estruturas de dados, teoria da computação e
+                        arquitetura de sistemas, com foco na resolução de problemas complexos e no desenvolvimento de
+                        software de alta performance.</p>
+                </article>
+
+                <article class="edu__item">
+                    <svg class="edu__icon" aria-hidden="true">
+                        <use href="#i-language" />
+                    </svg>
+                    <p class="edu__date">2009 – Presente</p>
+                    <h3 class="edu__title">Inglês Fluente</h3>
+                    <p class="edu__org">Flórida, Estados Unidos</p>
+                    <ul class="edu__list">
+                        <li>Wizard: 2009 – 2015</li>
+                        <li>TFLA: 2015 – 2020</li>
+                        <li>Vivência e imersão cultural ao longo dos anos que garantiu fluência no idioma.</li>
+                        <li>Sempre buscando aprender de forma autônoma, que levou a uma ampla compreensão do idioma em
+                            um ambiente global.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- Competências -->
+        <section id="competencias" class="step" data-step>
+            <div class="step__head">
+                <span class="node" aria-hidden="true"><svg>
+                        <use href="#i-check" />
+                    </svg></span>
+                <h2 class="step__title">Minhas competências</h2>
+            </div>
+
+            <p class="step__lead">Software Developer focado no ecossistema Microsoft (.NET/C#) e Java. Expertise em
+                otimização de processos via Power Platform, com histórico de redução de 30% em tempos de entrega.
+                Competências em Java, React, SQL, Power BI e Metodologias Ágeis, aliadas à fluência no idioma Inglês.
             </p>
-            
-            <div class="flex flex-col sm:flex-row justify-center gap-6" data-aos="fade-up" data-aos-delay="200">
-                <a href="mailto:lucaserick179@outlook.com" class="flex items-center justify-center gap-3 bg-dark-900 border border-slate-700 hover:border-brand px-8 py-4 rounded-xl text-white font-medium transition-all group">
-                    <i class="fas fa-envelope text-brand text-xl group-hover:scale-110 transition-transform"></i>
-                    lucaserick179@outlook.com
-                </a>
-                
-                <a href="https://linkedin.com/in/lukkstw" target="_blank" class="flex items-center justify-center gap-3 bg-dark-900 border border-slate-700 hover:border-brand px-8 py-4 rounded-xl text-white font-medium transition-all group">
-                    <i class="fab fa-linkedin text-brand text-xl group-hover:scale-110 transition-transform"></i>
-                    LinkedIn
+
+            <div class="skills">
+                <div class="skills__group">
+                    <h3 class="skills__title">Skills Técnicas</h3>
+                    <ul class="meters">
+                        <li class="meter" style="--v: 90"><span class="meter__name">HTML / CSS</span><span
+                                class="meter__level">Avançado</span><span class="meter__bar" role="img"
+                                aria-label="Nível 90 de 100"></span></li>
+                        <li class="meter" style="--v: 75"><span class="meter__name">Java</span><span
+                                class="meter__level">Sólido</span><span class="meter__bar" role="img"
+                                aria-label="Nível 75 de 100"></span></li>
+                        <li class="meter" style="--v: 70"><span class="meter__name">React</span><span
+                                class="meter__level">Sólido</span><span class="meter__bar" role="img"
+                                aria-label="Nível 70 de 100"></span></li>
+                        <li class="meter" style="--v: 70"><span class="meter__name">SpringBoot</span><span
+                                class="meter__level">Sólido</span><span class="meter__bar" role="img"
+                                aria-label="Nível 70 de 100"></span></li>
+                        <li class="meter" style="--v: 60"><span class="meter__name">C# / .NET</span><span
+                                class="meter__level">Sólido</span><span class="meter__bar" role="img"
+                                aria-label="Nível 60 de 100"></span></li>
+                    </ul>
+                </div>
+
+                <div class="skills__group">
+                    <h3 class="skills__title">Dados &amp; Ferramentas</h3>
+                    <ul class="meters">
+                        <li class="meter" style="--v: 85"><span class="meter__name">Metodologias Ágeis</span><span
+                                class="meter__level">Avançado</span><span class="meter__bar" role="img"
+                                aria-label="Nível 85 de 100"></span></li>
+                        <li class="meter" style="--v: 90"><span class="meter__name">Active Directory</span><span
+                                class="meter__level">Avançado</span><span class="meter__bar" role="img"
+                                aria-label="Nível 90 de 100"></span></li>
+                        <li class="meter" style="--v: 90"><span class="meter__name">Power Apps</span><span
+                                class="meter__level">Avançado</span><span class="meter__bar" role="img"
+                                aria-label="Nível 90 de 100"></span></li>
+                        <li class="meter" style="--v: 85"><span class="meter__name">Excel Avançado</span><span
+                                class="meter__level">Avançado</span><span class="meter__bar" role="img"
+                                aria-label="Nível 85 de 100"></span></li>
+                        <li class="meter" style="--v: 75"><span class="meter__name">Power BI</span><span
+                                class="meter__level">Sólido</span><span class="meter__bar" role="img"
+                                aria-label="Nível 75 de 100"></span></li>
+                    </ul>
+                </div>
+
+                <div class="skills__group skills__group--soft">
+                    <h3 class="skills__title">Soft Skills &amp; Outros</h3>
+                    <ul class="chips">
+                        <li class="chip">Resolução de Problemas</li>
+                        <li class="chip">Desenvolvimento Web</li>
+                        <li class="chip">Inglês Fluente</li>
+                        <li class="chip">Engenharia de Software</li>
+                        <li class="chip chip--accent"><svg class="icon" aria-hidden="true">
+                                <use href="#i-robot" />
+                            </svg>IA (Sólido)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projetos -->
+        <section id="projetos" class="step" data-step>
+            <div class="step__head">
+                <span class="node" aria-hidden="true"><svg>
+                        <use href="#i-check" />
+                    </svg></span>
+                <h2 class="step__title">Meus projetos</h2>
+            </div>
+
+            <div class="projects">
+                <!-- Projeto 1 -->
+                <a href="https://github.com/spptz/personal-finance-tracker" target="_blank" rel="noopener noreferrer"
+                    class="project">
+                    <div class="project__media">
+                        <img src="img/projeto-financeiro.webp" alt="Preview do projeto Controle Financeiro Full-Stack"
+                            width="1000" height="559" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project__body">
+                        <p class="project__kind">Full Stack</p>
+                        <h3 class="project__title">Controle Financeiro</h3>
+                        <p class="project__text">Aplicação para gestão financeira com API em Java e Spring Boot,
+                            persistência em MySQL e interface responsiva.</p>
+                        <ul class="tags">
+                            <li>Java25</li>
+                            <li>Spring Boot</li>
+                            <li>MySQL</li>
+                            <li>.JS</li>
+                        </ul>
+                        <p class="project__repo"><svg class="icon" aria-hidden="true">
+                                <use href="#i-github" />
+                            </svg><span>spptz/personal-finance-tracker</span><svg class="icon icon--ext"
+                                aria-hidden="true">
+                                <use href="#i-arrow-up-right-from-square" />
+                            </svg></p>
+                    </div>
                 </a>
 
-                <a href="https://wa.me/5531995382758" target="_blank" class="flex items-center justify-center gap-3 bg-dark-900 border border-slate-700 hover:border-brand px-8 py-4 rounded-xl text-white font-medium transition-all group">
-                    <i class="fab fa-whatsapp text-brand text-xl group-hover:scale-110 transition-transform"></i>
-                    WhatsApp
+                <!-- Projeto 2 -->
+                <a href="https://github.com/spptz/Grand-Prix-Pitstop-Manager" target="_blank" rel="noopener noreferrer"
+                    class="project">
+                    <div class="project__media">
+                        <img src="img/projeto-pitstop.webp" alt="Preview do projeto Grand Prix PitStop Manager"
+                            width="1000" height="545" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project__body">
+                        <p class="project__kind">Desktop System</p>
+                        <h3 class="project__title">Grand Prix PitStop Manager</h3>
+                        <p class="project__text">Sistema de telemetria e logística de boxes com C# e .NET, voltado para
+                            análise e tomada de decisão em tempo real.</p>
+                        <ul class="tags">
+                            <li>C#</li>
+                            <li>.NET</li>
+                            <li>SQL</li>
+                        </ul>
+                        <p class="project__repo"><svg class="icon" aria-hidden="true">
+                                <use href="#i-github" />
+                            </svg><span>spptz/Grand-Prix-Pitstop-Manager</span><svg class="icon icon--ext"
+                                aria-hidden="true">
+                                <use href="#i-arrow-up-right-from-square" />
+                            </svg></p>
+                    </div>
                 </a>
 
-                 <a href="https://github.com/spptz" target="_blank" class="flex items-center justify-center gap-3 bg-dark-900 border border-slate-700 hover:border-brand px-8 py-4 rounded-xl text-white font-medium transition-all group">
-                    <i class="fab fa-github text-brand text-xl group-hover:scale-110 transition-transform"></i>
-                    GitHub
+                <!-- Projeto 3 -->
+                <a href="https://github.com/spptz/ReservasJa" target="_blank" rel="noopener noreferrer" class="project">
+                    <div class="project__media">
+                        <img src="img/projeto-reservasja.webp" alt="Preview do projeto ReservasJa" width="1000"
+                            height="563" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project__body">
+                        <p class="project__kind">Web App</p>
+                        <h3 class="project__title">ReservasJá</h3>
+                        <p class="project__text">Sistema desenvolvido para modernizar e escalar o processo de aluguel de
+                            quartos na Península de Maraú, transformando residências locais em hospedagem organizada.
+                        </p>
+                        <ul class="tags">
+                            <li>Java</li>
+                            <li>.js</li>
+                            <li>HTML</li>
+                            <li>CSS</li>
+                        </ul>
+                        <p class="project__repo"><svg class="icon" aria-hidden="true">
+                                <use href="#i-github" />
+                            </svg><span>spptz/ReservasJa</span><svg class="icon icon--ext" aria-hidden="true">
+                                <use href="#i-arrow-up-right-from-square" />
+                            </svg></p>
+                    </div>
                 </a>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- Contato -->
+        <section id="contacto" class="step step--last" data-step>
+            <div class="step__head">
+                <span class="node node--end" aria-hidden="true"><svg>
+                        <use href="#i-check" />
+                    </svg></span>
+                <h2 class="step__title contact__title">Vamos conversar?</h2>
+            </div>
+
+            <div class="contact">
+                <div class="contact__intro">
+                    <img src="img/avatar.jpg" alt="Lucas Erick" width="96" height="96" loading="lazy" decoding="async"
+                        class="contact__avatar">
+                    <p>Atualmente aberto a novas oportunidades, conexões e discussões sobre tecnologia, desenvolvimento
+                        de software e inovação. Sinta-se à vontade para entrar em contato!</p>
+                </div>
+
+                <ul class="channels">
+                    <li class="channel">
+                        <a href="mailto:lucaserick179@outlook.com" class="channel__link">
+                            <svg class="icon channel__icon" aria-hidden="true">
+                                <use href="#i-envelope" />
+                            </svg>
+                            <span class="channel__name">E-mail</span>
+                            <span class="channel__value">lucaserick179@outlook.com</span>
+                        </a>
+                        <button type="button" class="channel__copy" id="copy-email"
+                            data-copy="lucaserick179@outlook.com" aria-label="Copiar e-mail">
+                            <svg class="icon" aria-hidden="true">
+                                <use href="#i-copy" />
+                            </svg>
+                            <span class="channel__copy-text">Copiar</span>
+                        </button>
+                        <span class="sr-only" role="status" id="copy-status"></span>
+                    </li>
+                    <li class="channel">
+                        <a href="https://linkedin.com/in/lukkstw" target="_blank" rel="noopener noreferrer"
+                            class="channel__link">
+                            <svg class="icon channel__icon" aria-hidden="true">
+                                <use href="#i-linkedin-in" />
+                            </svg>
+                            <span class="channel__name">LinkedIn</span>
+                            <span class="channel__value">linkedin.com/in/lukkstw</span>
+                            <svg class="icon icon--ext" aria-hidden="true">
+                                <use href="#i-arrow-up-right-from-square" />
+                            </svg>
+                        </a>
+                    </li>
+                    <li class="channel">
+                        <a href="https://wa.me/5531995382758" target="_blank" rel="noopener noreferrer"
+                            class="channel__link">
+                            <svg class="icon channel__icon" aria-hidden="true">
+                                <use href="#i-whatsapp" />
+                            </svg>
+                            <span class="channel__name">WhatsApp</span>
+                            <span class="channel__value">Enviar mensagem</span>
+                            <svg class="icon icon--ext" aria-hidden="true">
+                                <use href="#i-arrow-up-right-from-square" />
+                            </svg>
+                        </a>
+                    </li>
+                    <li class="channel">
+                        <a href="https://github.com/spptz" target="_blank" rel="noopener noreferrer"
+                            class="channel__link">
+                            <svg class="icon channel__icon" aria-hidden="true">
+                                <use href="#i-github" />
+                            </svg>
+                            <span class="channel__name">GitHub</span>
+                            <span class="channel__value">github.com/spptz</span>
+                            <svg class="icon icon--ext" aria-hidden="true">
+                                <use href="#i-arrow-up-right-from-square" />
+                            </svg>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
 
     <!-- Footer -->
-    <footer class="bg-dark-900 py-10 border-t border-slate-800 text-center">
-        <div class="max-w-7xl mx-auto edge-pad flex flex-col items-center">
-            <a href="#" class="text-2xl font-bold text-white tracking-tighter mb-6">
-                Lucas&nbsp;<span class="text-brand">Erick</span>
+    <footer class="footer">
+        <div class="footer__inner">
+            <a href="#inicio" class="brand">
+                <img src="img/logo.png" alt="" width="28" height="28" class="brand__logo">
+                <span class="brand__name">Lucas Erick</span>
             </a>
-            
-            <div class="flex space-x-6 mb-8">
-                <a href="https://linkedin.com/in/lukkstw" target="_blank" class="w-10 h-10 rounded-full bg-dark-800 flex items-center justify-center text-slate-400 hover:bg-brand hover:text-white transition-all">
-                    <i class="fab fa-linkedin-in"></i>
-                </a>
-                <a href="https://instagram.com/lucaserickk_" target="_blank" class="w-10 h-10 rounded-full bg-dark-800 flex items-center justify-center text-slate-400 hover:bg-brand hover:text-white transition-all">
-                    <i class="fab fa-instagram"></i>
-                </a>
-                <a href="mailto:lucaserick179@outlook.com" class="w-10 h-10 rounded-full bg-dark-800 flex items-center justify-center text-slate-400 hover:bg-brand hover:text-white transition-all">
-                    <i class="fas fa-envelope"></i>
-                </a>
+
+            <ul class="footer__social">
+                <li><a href="https://linkedin.com/in/lukkstw" target="_blank" rel="noopener noreferrer"
+                        aria-label="LinkedIn"><svg class="icon" aria-hidden="true">
+                            <use href="#i-linkedin-in" />
+                        </svg></a></li>
+                <li><a href="https://instagram.com/lucaserickk_" target="_blank" rel="noopener noreferrer"
+                        aria-label="Instagram"><svg class="icon" aria-hidden="true">
+                            <use href="#i-instagram" />
+                        </svg></a></li>
+                <li><a href="mailto:lucaserick179@outlook.com" aria-label="E-mail"><svg class="icon" aria-hidden="true">
+                            <use href="#i-envelope" />
+                        </svg></a></li>
+            </ul>
+
+            <div class="footer__meta">
+                <p>&copy; 2026 Lucas Erick. Todos os direitos reservados.</p>
+                <p>Feito com <svg class="icon icon--heart" aria-label="amor" role="img">
+                        <use href="#i-heart" />
+                    </svg> e <svg class="icon icon--mug" aria-label="café" role="img">
+                        <use href="#i-mug-hot" />
+                    </svg> no Brasil.</p>
             </div>
-            
-            <p class="text-slate-500 text-sm">
-                &copy; 2026 Lucas Erick. Todos os direitos reservados.
-            </p>
-            <p class="text-slate-600 text-xs mt-2 flex items-center justify-center gap-1">
-                Feito com <i class="fas fa-heart text-brand text-[10px]"></i> e <i class="fas fa-mug-hot text-amber-600 text-[10px]"></i> no Brasil.
-            </p>
         </div>
     </footer>
 
-    <!-- Scripts -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="js/script.js"></script>
 </body>
+
 </html>
