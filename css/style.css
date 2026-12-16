@@ -680,6 +680,52 @@ html:not(.js) .lang {
     gap: 12px;
 }
 
+/* "Agora": o que estou fazendo no momento */
+.now {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 100%;
+    margin-top: 28px;
+    padding: 10px 16px 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(22, 26, 47, 0.7);
+    color: var(--soft);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.now:hover {
+    border-color: rgba(76, 230, 242, 0.5);
+    color: var(--text);
+}
+
+.now b {
+    color: var(--text);
+}
+
+.now__label {
+    flex: none;
+    font-family: var(--mono);
+    font-stretch: 87.5%;
+    font-size: 0.75rem;
+    color: var(--cyan);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.now .live-dot {
+    animation: live 2.4s ease-in-out infinite;
+}
+
+@keyframes live {
+    50% {
+        box-shadow: 0 0 0 7px rgba(76, 230, 242, 0.06);
+    }
+}
+
 /* Painel de execução */
 .runpanel {
     margin: 0;
@@ -1653,6 +1699,20 @@ html:not(.js) .lang {
 
     .hero__actions .btn {
         flex: 1 1 auto;
+    }
+
+    /* no celular o texto quebra em duas linhas: cantos menos redondos */
+    .now {
+        align-items: flex-start;
+        border-radius: 14px;
+    }
+
+    .now .live-dot {
+        margin-top: 0.5em;
+    }
+
+    .now__label {
+        margin-top: 0.25em;
     }
 
     .contact__intro {
