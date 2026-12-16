@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lucas Erick | Portfólio</title>
-    <meta name="description"
+    <link rel="alternate" hreflang="x-default" href="https://spptz.github.io/lucaserick.github.io/">
+    <meta name="description" id="meta-description"
         content="Portfólio de Lucas Erick, estudante de Engenharia de Software na PUC Minas. Desenvolvedor focado em C#, Java e .NET.">
     <meta name="author" content="Lucas Erick">
     <meta name="theme-color" content="#0F1222">
@@ -35,7 +36,7 @@
     <link rel="preload" href="fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 
-    <!-- Marca que o JS está ativo e prepara a animação do painel (antes do primeiro paint) -->
+    <!-- Marca que o JS está ativo, escolhe o idioma e prepara a animação do painel (antes do primeiro paint) -->
     <script>
         (function (h) {
             h.classList.add('js');
@@ -43,9 +44,31 @@
                 h.classList.add('run-pending');
                 setTimeout(function () { h.classList.remove('run-pending'); }, 6000);
             }
+
+            // Idioma: ?lang=xx > escolha salva no seletor > idioma do aparelho > inglês
+            var langs = ['pt', 'en', 'es', 'fr', 'de', 'it'];
+            var pick = function (v) {
+                v = String(v || '').toLowerCase().split('-')[0];
+                return langs.indexOf(v) > -1 ? v : null;
+            };
+            var lang = null;
+            try { lang = pick(new URLSearchParams(location.search).get('lang')); } catch (e) { }
+            if (!lang) { try { lang = pick(localStorage.getItem('lang')); } catch (e) { } }
+            if (!lang) {
+                var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+                for (var i = 0; i < prefs.length && !lang; i++) lang = pick(prefs[i]);
+            }
+            lang = lang || 'en';
+            h.setAttribute('data-lang', lang);
+            if (lang !== 'pt') {
+                // esconde o texto em português até a tradução ser aplicada (evita "piscar")
+                h.classList.add('i18n-pending');
+                setTimeout(function () { h.classList.remove('i18n-pending'); }, 3000);
+            }
         })(document.documentElement);
     </script>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/i18n.js" defer></script>
     <script src="js/script.js" defer></script>
 </head>
 
@@ -142,25 +165,46 @@
         </symbol>
     </svg>
 
-    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <a class="skip-link" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
 
     <!-- Navbar -->
     <header class="nav" id="navbar">
         <div class="nav__inner">
-            <a href="#inicio" class="brand" aria-label="Lucas Erick, voltar ao início">
+            <a href="#inicio" class="brand" aria-label="Lucas Erick, voltar ao início"
+                data-i18n-attr="aria-label:nav.home">
                 <img src="img/logo.png" alt="" width="32" height="32" class="brand__logo">
                 <span class="brand__name">Lucas Erick</span>
             </a>
 
-            <nav class="nav__links" aria-label="Seções">
-                <a href="#sobre" data-section="sobre">Sobre mim</a>
-                <a href="#experiencia" data-section="experiencia">Experiência</a>
-                <a href="#educacao" data-section="educacao">Educação</a>
-                <a href="#competencias" data-section="competencias">Competências</a>
-                <a href="#projetos" data-section="projetos">Meus Projetos</a>
+            <nav class="nav__links" aria-label="Seções" data-i18n-attr="aria-label:nav.sections">
+                <a href="#sobre" data-section="sobre" data-i18n="nav.about">Sobre mim</a>
+                <a href="#experiencia" data-section="experiencia" data-i18n="nav.experience">Experiência</a>
+                <a href="#educacao" data-section="educacao" data-i18n="nav.education">Educação</a>
+                <a href="#competencias" data-section="competencias" data-i18n="nav.skills">Competências</a>
+                <a href="#projetos" data-section="projetos" data-i18n="nav.myProjects">Meus Projetos</a>
             </nav>
 
-            <a href="#contacto" class="btn btn--primary btn--small nav__cta" data-section="contacto">Contato</a>
+            <a href="#contacto" class="btn btn--primary btn--small nav__cta" data-section="contacto"
+                data-i18n="nav.contact">Contato</a>
+
+            <!-- Seletor de idioma (o idioma inicial vem do aparelho) -->
+            <div class="lang" id="lang">
+                <button type="button" class="lang__btn" id="lang-btn" aria-expanded="false" aria-controls="lang-menu"
+                    aria-label="Idioma: Português">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="#i-globe" />
+                    </svg>
+                    <span class="lang__code" id="lang-code" aria-hidden="true">PT</span>
+                </button>
+                <ul class="lang__menu" id="lang-menu" hidden>
+                    <li><button type="button" data-lang="pt" lang="pt-BR">Português</button></li>
+                    <li><button type="button" data-lang="en" lang="en">English</button></li>
+                    <li><button type="button" data-lang="es" lang="es">Español</button></li>
+                    <li><button type="button" data-lang="fr" lang="fr">Français</button></li>
+                    <li><button type="button" data-lang="de" lang="de">Deutsch</button></li>
+                    <li><button type="button" data-lang="it" lang="it">Italiano</button></li>
+                </ul>
+            </div>
 
             <button id="mobile-menu-btn" type="button" class="nav__toggle" aria-label="Abrir menu" aria-expanded="false"
                 aria-controls="mobile-menu">
@@ -175,12 +219,12 @@
 
         <!-- Mobile menu -->
         <div id="mobile-menu" class="nav__mobile" hidden>
-            <a href="#sobre" class="mobile-link">Sobre mim</a>
-            <a href="#experiencia" class="mobile-link">Experiência</a>
-            <a href="#educacao" class="mobile-link">Educação</a>
-            <a href="#competencias" class="mobile-link">Competências</a>
-            <a href="#projetos" class="mobile-link">Projetos</a>
-            <a href="#contacto" class="mobile-link">Contato</a>
+            <a href="#sobre" class="mobile-link" data-i18n="nav.about">Sobre mim</a>
+            <a href="#experiencia" class="mobile-link" data-i18n="nav.experience">Experiência</a>
+            <a href="#educacao" class="mobile-link" data-i18n="nav.education">Educação</a>
+            <a href="#competencias" class="mobile-link" data-i18n="nav.skills">Competências</a>
+            <a href="#projetos" class="mobile-link" data-i18n="nav.projects">Projetos</a>
+            <a href="#contacto" class="mobile-link" data-i18n="nav.contact">Contato</a>
         </div>
     </header>
 
@@ -196,7 +240,7 @@
                 <span class="node" aria-hidden="true"><svg>
                         <use href="#i-check" />
                     </svg></span>
-                <p class="hero__hello">Olá, eu sou</p>
+                <p class="hero__hello" data-i18n="hero.hello">Olá, eu sou</p>
             </div>
 
             <h1 class="hero__name">
@@ -206,19 +250,20 @@
             <div class="hero__grid">
                 <div class="hero__intro">
                     <p class="typing-row">
-                        <span class="sr-only">Engenharia de Software, Desenvolvimento FullStack, Análise de Dados</span>
+                        <span class="sr-only" data-i18n="hero.typingSr">Engenharia de Software, Desenvolvimento
+                            FullStack, Análise de Dados</span>
                         <span class="typing-row__prompt" aria-hidden="true">&gt;</span>
                         <span id="typing-text" class="typing-text" aria-hidden="true">Engenharia de Software</span>
                     </p>
 
-                    <p class="hero__lead">
+                    <p class="hero__lead" data-i18n="hero.lead">
                         Estudante de Engenharia de Software na <b>PUC Minas</b>. Desenvolvedor focado em soluções
                         robustas com <b>C#</b>, <b>Java</b> e <b>.NET</b>, unindo tecnologia à eficiência de processos.
                     </p>
 
                     <div class="hero__actions">
                         <a id="trajetoria-btn" href="#sobre" class="btn btn--primary">
-                            Ver trajetória
+                            <span data-i18n="hero.cta">Ver trajetória</span>
                             <svg class="icon" aria-hidden="true">
                                 <use href="#i-arrow-down" />
                             </svg>
@@ -228,43 +273,50 @@
                             <svg class="icon" aria-hidden="true">
                                 <use href="#i-linkedin-in" />
                             </svg>
-                            Conectar
+                            <span data-i18n="hero.connect">Conectar</span>
                         </a>
                     </div>
                 </div>
 
                 <!-- Painel de execução (animação única ao carregar) -->
-                <figure class="runpanel" id="runpanel" aria-label="Resumo do perfil">
+                <figure class="runpanel" id="runpanel" aria-label="Resumo do perfil"
+                    data-i18n-attr="aria-label:run.aria">
                     <div class="runpanel__bar">
-                        <span class="runpanel__file">Perfil.java</span>
+                        <span class="runpanel__file" data-i18n="run.file">Perfil.java</span>
                         <span class="runpanel__status" id="run-status"><span class="dot"></span><span
-                                class="runpanel__status-text">concluído</span></span>
+                                class="runpanel__status-text" data-i18n="run.done">concluído</span></span>
                     </div>
-                    <p class="runpanel__cmd" aria-hidden="true"><span>$</span> java Perfil.java</p>
+                    <p class="runpanel__cmd" aria-hidden="true"><span>$</span> java <b
+                            data-i18n="run.file">Perfil.java</b></p>
                     <ol class="runpanel__steps">
                         <li class="run-step"><span class="run-step__icon" aria-hidden="true"><svg>
                                     <use href="#i-check" />
-                                </svg></span><span class="run-step__label">Perfil</span><span
+                                </svg></span><span class="run-step__label" data-i18n="run.profile">Perfil</span><span
                                 class="run-step__value">Lucas Erick</span></li>
                         <li class="run-step"><span class="run-step__icon" aria-hidden="true"><svg>
                                     <use href="#i-check" />
-                                </svg></span><span class="run-step__label">Formação</span><span
-                                class="run-step__value">Engenharia de Software, PUC Minas</span></li>
+                                </svg></span><span class="run-step__label"
+                                data-i18n="run.education">Formação</span><span class="run-step__value"
+                                data-i18n="run.educationValue">Engenharia de Software, PUC Minas</span></li>
                         <li class="run-step"><span class="run-step__icon" aria-hidden="true"><svg>
                                     <use href="#i-check" />
-                                </svg></span><span class="run-step__label">Stack</span><span class="run-step__value">C#,
+                                </svg></span><span class="run-step__label">Stack</span><span class="run-step__value"
+                                data-i18n="run.stackValue">C#,
                                 Java e .NET</span></li>
                         <li class="run-step"><span class="run-step__icon" aria-hidden="true"><svg>
                                     <use href="#i-check" />
-                                </svg></span><span class="run-step__label">Foco atual</span><span
-                                class="run-step__value">Scripts de automação de processos</span></li>
+                                </svg></span><span class="run-step__label" data-i18n="run.focus">Foco atual</span><span
+                                class="run-step__value" data-i18n="run.focusValue">Scripts de automação de
+                                processos</span></li>
                         <li class="run-step"><span class="run-step__icon" aria-hidden="true"><svg>
                                     <use href="#i-check" />
-                                </svg></span><span class="run-step__label">Base</span><span class="run-step__value">Belo
+                                </svg></span><span class="run-step__label" data-i18n="run.base">Base</span><span
+                                class="run-step__value" data-i18n="run.baseValue">Belo
                                 Horizonte, MG</span></li>
                     </ol>
-                    <figcaption class="runpanel__result"><span class="dot"></span>Aberto a novas oportunidades
-                    </figcaption>
+                    <figcaption class="runpanel__result"><span class="dot"></span><span data-i18n="run.result">Aberto a
+                            novas
+                            oportunidades</span></figcaption>
                 </figure>
             </div>
         </section>
@@ -275,25 +327,25 @@
                 <span class="node" aria-hidden="true"><svg>
                         <use href="#i-check" />
                     </svg></span>
-                <h2 class="step__title">Sobre mim</h2>
+                <h2 class="step__title" data-i18n="about.title">Sobre mim</h2>
             </div>
 
             <div class="about">
                 <figure class="about__photo">
                     <img src="img/foto-perfil.jpg" alt="Lucas Erick" width="640" height="640" loading="lazy"
                         decoding="async">
-                    <figcaption>Software Engineering Student</figcaption>
+                    <figcaption data-i18n="about.caption">Software Engineering Student</figcaption>
                 </figure>
 
                 <div class="about__body">
-                    <h3 class="about__title">Perfil Profissional</h3>
-                    <p>
+                    <h3 class="about__title" data-i18n="about.subtitle">Perfil Profissional</h3>
+                    <p data-i18n="about.p1">
                         Estudante de <strong>Engenharia de Software</strong> na <strong>PUC Minas</strong>. Sou um
                         desenvolvedor focado em criar soluções robustas com <strong class="hl">C#</strong>, <strong
                             class="hl">Java</strong> e <strong class="hl">.NET</strong>, unindo rigor técnico à
                         eficiência de processos.
                     </p>
-                    <p>
+                    <p data-i18n="about.p2">
                         Com vivência nos setores de tecnologia e mineração, possuo sólida base em programação e
                         metodologias ágeis. Busco usar meu conhecimento técnico para impulsionar a inovação, resolver
                         desafios complexos e impactar positivamente as organizações, sempre com foco no aprendizado
@@ -304,20 +356,23 @@
                         <div class="facts__row">
                             <dt><svg class="icon" aria-hidden="true">
                                     <use href="#i-location-dot" />
-                                </svg>Localização</dt>
-                            <dd>Belo Horizonte, MG</dd>
+                                </svg><span data-i18n="about.location">Localização</span></dt>
+                            <dd data-i18n="about.locationValue">Belo Horizonte, MG</dd>
                         </div>
                         <div class="facts__row">
                             <dt><svg class="icon" aria-hidden="true">
                                     <use href="#i-globe" />
-                                </svg>Vivência Internacional</dt>
+                                </svg><span data-i18n="about.international">Vivência Internacional</span></dt>
                             <dd>
                                 <ul class="trips">
-                                    <li><b>Flórida, Estados Unidos</b> Imersão Cultural com práticas de língua inglesa.
+                                    <li data-i18n="about.trip1"><b>Flórida, Estados Unidos</b> Imersão Cultural com
+                                        práticas de língua inglesa.
                                     </li>
-                                    <li><b>Barcelona, Madrid, Espanha</b> Imersão Cultural com práticas de língua
+                                    <li data-i18n="about.trip2"><b>Barcelona, Madrid, Espanha</b> Imersão Cultural com
+                                        práticas de língua
                                         espanhola.</li>
-                                    <li><b>Paris, França</b> Imersão Cultural com práticas de língua Inglesa e Francesa.
+                                    <li data-i18n="about.trip3"><b>Paris, França</b> Imersão Cultural com práticas de
+                                        língua Inglesa e Francesa.
                                     </li>
                                 </ul>
                             </dd>
@@ -325,8 +380,9 @@
                         <div class="facts__row">
                             <dt><svg class="icon" aria-hidden="true">
                                     <use href="#i-bullseye" />
-                                </svg>Interesses</dt>
-                            <dd>Desenvolvimento FullStack, Inteligência Artificial e Análise de Dados.</dd>
+                                </svg><span data-i18n="about.interests">Interesses</span></dt>
+                            <dd data-i18n="about.interestsValue">Desenvolvimento FullStack, Inteligência Artificial e
+                                Análise de Dados.</dd>
                         </div>
                     </dl>
                 </div>
@@ -339,70 +395,81 @@
                 <span class="node" aria-hidden="true"><svg>
                         <use href="#i-check" />
                     </svg></span>
-                <h2 class="step__title">Experiência profissional</h2>
+                <h2 class="step__title" data-i18n="exp.title">Experiência profissional</h2>
             </div>
 
             <ol class="changelog">
                 <li class="release release--current">
-                    <p class="release__date"><span class="live-dot" aria-hidden="true"></span>Out 2026 – Presente</p>
+                    <p class="release__date"><span class="live-dot" aria-hidden="true"></span><span
+                            data-i18n="exp.1.date">Out 2026 – Presente</span></p>
                     <div class="release__body">
-                        <h3 class="release__role">Estagiário de TI</h3>
+                        <h3 class="release__role" data-i18n="exp.itIntern">Estagiário de TI</h3>
                         <p class="release__org"><svg class="icon" aria-hidden="true">
                                 <use href="#i-building" />
                             </svg>Usiminas</p>
                         <ul class="release__notes">
-                            <li><b>Automação de Processos:</b> Automação de rotinas da área de Recursos Humanos.</li>
-                            <li><b>Desenvolvimento em Python:</b> Criação de scripts para executar essas automações.
+                            <li data-i18n="exp.1.n1"><b>Automação de Processos:</b> Automação de rotinas da área de
+                                Recursos Humanos.</li>
+                            <li data-i18n="exp.1.n2"><b>Desenvolvimento em Python:</b> Criação de scripts para executar
+                                essas automações.
                             </li>
-                            <li><b>Análise de Dados:</b> Análise dos dados do setor de RH.</li>
+                            <li data-i18n="exp.1.n3"><b>Análise de Dados:</b> Análise dos dados do setor de RH.</li>
                         </ul>
                     </div>
                 </li>
 
                 <li class="release">
-                    <p class="release__date">Mar 2026 – Jul 2026</p>
+                    <p class="release__date" data-i18n="exp.2.date">Mar 2026 – Jul 2026</p>
                     <div class="release__body">
-                        <h3 class="release__role">Estagiário de Desenvolvimento de Software</h3>
+                        <h3 class="release__role" data-i18n="exp.2.role">Estagiário de Desenvolvimento de Software</h3>
                         <p class="release__org"><svg class="icon" aria-hidden="true">
                                 <use href="#i-building" />
                             </svg>Strata Engenharia</p>
                         <ul class="release__notes">
-                            <li><b>Interface:</b> Reestruturação da interface do TOTVS RM utilizado pela empresa.</li>
-                            <li><b>Desenvolvimento:</b> Programação de funções em TypeScript.</li>
-                            <li><b>Gestão de Dados:</b> Gerenciamento dos dados do TOTVS RM com MySQL.</li>
+                            <li data-i18n="exp.2.n1"><b>Interface:</b> Reestruturação da interface do TOTVS RM utilizado
+                                pela empresa.</li>
+                            <li data-i18n="exp.2.n2"><b>Desenvolvimento:</b> Programação de funções em TypeScript.</li>
+                            <li data-i18n="exp.2.n3"><b>Gestão de Dados:</b> Gerenciamento dos dados do TOTVS RM com
+                                MySQL.</li>
                         </ul>
                     </div>
                 </li>
 
                 <li class="release">
-                    <p class="release__date">Abr 2025 – Mar 2026</p>
+                    <p class="release__date" data-i18n="exp.3.date">Abr 2025 – Mar 2026</p>
                     <div class="release__body">
-                        <h3 class="release__role">Estagiário de Engenharia</h3>
+                        <h3 class="release__role" data-i18n="exp.3.role">Estagiário de Engenharia</h3>
                         <p class="release__org"><svg class="icon" aria-hidden="true">
                                 <use href="#i-building" />
                             </svg>Sotreq S/A</p>
                         <ul class="release__notes">
-                            <li><b>Desenvolvimento Low-Code:</b> Criação de aplicativo em Power Apps para rastreamento
+                            <li data-i18n="exp.3.n1"><b>Desenvolvimento Low-Code:</b> Criação de aplicativo em Power
+                                Apps para rastreamento
                                 de amostras.</li>
-                            <li><b>Otimização de Processos:</b> Redução de 30% no tempo de entrega e melhoria no
+                            <li data-i18n="exp.3.n2"><b>Otimização de Processos:</b> Redução de 30% no tempo de entrega
+                                e melhoria no
                                 workflow.</li>
-                            <li><b>Gestão de Dados:</b> Análise, atualização e garantia de integridade de bancos de
+                            <li data-i18n="exp.3.n3"><b>Gestão de Dados:</b> Análise, atualização e garantia de
+                                integridade de bancos de
                                 dados técnicos.</li>
                         </ul>
                     </div>
                 </li>
 
                 <li class="release">
-                    <p class="release__date">Fev 2023 – Fev 2024</p>
+                    <p class="release__date" data-i18n="exp.4.date">Fev 2023 – Fev 2024</p>
                     <div class="release__body">
-                        <h3 class="release__role">Estagiário de TI</h3>
+                        <h3 class="release__role" data-i18n="exp.itIntern">Estagiário de TI</h3>
                         <p class="release__org"><svg class="icon" aria-hidden="true">
                                 <use href="#i-building" />
                             </svg>Arcelormittal Sistemas</p>
                         <ul class="release__notes">
-                            <li><b>Suporte e Infra:</b> Manutenção de estações via SCCM e Windows 10/11.</li>
-                            <li><b>Gestão de Acessos:</b> Administração de usuários no Active Directory.</li>
-                            <li><b>Processos:</b> Gestão de chamados via ServiceNow e suporte técnico especializado.
+                            <li data-i18n="exp.4.n1"><b>Suporte e Infra:</b> Manutenção de estações via SCCM e Windows
+                                10/11.</li>
+                            <li data-i18n="exp.4.n2"><b>Gestão de Acessos:</b> Administração de usuários no Active
+                                Directory.</li>
+                            <li data-i18n="exp.4.n3"><b>Processos:</b> Gestão de chamados via ServiceNow e suporte
+                                técnico especializado.
                             </li>
                         </ul>
                     </div>
@@ -416,7 +483,7 @@
                 <span class="node" aria-hidden="true"><svg>
                         <use href="#i-check" />
                     </svg></span>
-                <h2 class="step__title">Trajetória acadêmica</h2>
+                <h2 class="step__title" data-i18n="edu.title">Trajetória acadêmica</h2>
             </div>
 
             <div class="edu">
@@ -424,10 +491,12 @@
                     <svg class="edu__icon" aria-hidden="true">
                         <use href="#i-graduation-cap" />
                     </svg>
-                    <p class="edu__date"><span class="live-dot" aria-hidden="true"></span>2024 – Presente</p>
-                    <h3 class="edu__title">Bacharelado em Engenharia de Software</h3>
+                    <p class="edu__date"><span class="live-dot" aria-hidden="true"></span><span
+                            data-i18n="edu.1.date">2024 – Presente</span></p>
+                    <h3 class="edu__title" data-i18n="edu.1.title">Bacharelado em Engenharia de Software</h3>
                     <p class="edu__org">PUC Minas</p>
-                    <p class="edu__text">Desenvolvimento de bases sólidas em programação, arquitetura de sistemas,
+                    <p class="edu__text" data-i18n="edu.1.text">Desenvolvimento de bases sólidas em programação,
+                        arquitetura de sistemas,
                         metodologias de desenvolvimento e engenharia de requisitos.</p>
                 </article>
 
@@ -436,9 +505,10 @@
                         <use href="#i-graduation-cap" />
                     </svg>
                     <p class="edu__date">2022 – 2024</p>
-                    <h3 class="edu__title">Bacharelado em Ciência da Computação</h3>
+                    <h3 class="edu__title" data-i18n="edu.2.title">Bacharelado em Ciência da Computação</h3>
                     <p class="edu__org">PUC Minas</p>
-                    <p class="edu__text">Estudo aprofundado de algoritmos, estruturas de dados, teoria da computação e
+                    <p class="edu__text" data-i18n="edu.2.text">Estudo aprofundado de algoritmos, estruturas de dados,
+                        teoria da computação e
                         arquitetura de sistemas, com foco na resolução de problemas complexos e no desenvolvimento de
                         software de alta performance.</p>
                 </article>
@@ -447,14 +517,16 @@
                     <svg class="edu__icon" aria-hidden="true">
                         <use href="#i-language" />
                     </svg>
-                    <p class="edu__date">2009 – Presente</p>
-                    <h3 class="edu__title">Inglês Fluente</h3>
-                    <p class="edu__org">Flórida, Estados Unidos</p>
+                    <p class="edu__date" data-i18n="edu.3.date">2009 – Presente</p>
+                    <h3 class="edu__title" data-i18n="edu.3.title">Inglês Fluente</h3>
+                    <p class="edu__org" data-i18n="edu.3.org">Flórida, Estados Unidos</p>
                     <ul class="edu__list">
                         <li>Wizard: 2009 – 2015</li>
                         <li>TFLA: 2015 – 2020</li>
-                        <li>Vivência e imersão cultural ao longo dos anos que garantiu fluência no idioma.</li>
-                        <li>Sempre buscando aprender de forma autônoma, que levou a uma ampla compreensão do idioma em
+                        <li data-i18n="edu.3.li3">Vivência e imersão cultural ao longo dos anos que garantiu fluência no
+                            idioma.</li>
+                        <li data-i18n="edu.3.li4">Sempre buscando aprender de forma autônoma, que levou a uma ampla
+                            compreensão do idioma em
                             um ambiente global.</li>
                     </ul>
                 </article>
@@ -467,67 +539,80 @@
                 <span class="node" aria-hidden="true"><svg>
                         <use href="#i-check" />
                     </svg></span>
-                <h2 class="step__title">Minhas competências</h2>
+                <h2 class="step__title" data-i18n="skills.title">Minhas competências</h2>
             </div>
 
-            <p class="step__lead">Software Developer focado no ecossistema Microsoft (.NET/C#) e Java. Expertise em
+            <p class="step__lead" data-i18n="skills.lead">Software Developer focado no ecossistema Microsoft (.NET/C#) e
+                Java. Expertise em
                 otimização de processos via Power Platform, com histórico de redução de 30% em tempos de entrega.
                 Competências em Java, React, SQL, Power BI e Metodologias Ágeis, aliadas à fluência no idioma Inglês.
             </p>
 
             <div class="skills">
                 <div class="skills__group">
-                    <h3 class="skills__title">Skills Técnicas</h3>
+                    <h3 class="skills__title" data-i18n="skills.tech">Skills Técnicas</h3>
                     <ul class="meters">
                         <li class="meter" style="--v: 90"><span class="meter__name">HTML / CSS</span><span
-                                class="meter__level">Avançado</span><span class="meter__bar" role="img"
-                                aria-label="Nível 90 de 100"></span></li>
+                                class="meter__level" data-i18n="skills.advanced">Avançado</span><span class="meter__bar"
+                                role="img" aria-label="Nível 90 de 100" data-v="90"
+                                data-i18n-attr="aria-label:skills.meter"></span></li>
                         <li class="meter" style="--v: 75"><span class="meter__name">Java</span><span
-                                class="meter__level">Sólido</span><span class="meter__bar" role="img"
-                                aria-label="Nível 75 de 100"></span></li>
+                                class="meter__level" data-i18n="skills.solid">Sólido</span><span class="meter__bar"
+                                role="img" aria-label="Nível 75 de 100" data-v="75"
+                                data-i18n-attr="aria-label:skills.meter"></span></li>
                         <li class="meter" style="--v: 70"><span class="meter__name">React</span><span
-                                class="meter__level">Sólido</span><span class="meter__bar" role="img"
-                                aria-label="Nível 70 de 100"></span></li>
+                                class="meter__level" data-i18n="skills.solid">Sólido</span><span class="meter__bar"
+                                role="img" aria-label="Nível 70 de 100" data-v="70"
+                                data-i18n-attr="aria-label:skills.meter"></span></li>
                         <li class="meter" style="--v: 70"><span class="meter__name">SpringBoot</span><span
-                                class="meter__level">Sólido</span><span class="meter__bar" role="img"
-                                aria-label="Nível 70 de 100"></span></li>
+                                class="meter__level" data-i18n="skills.solid">Sólido</span><span class="meter__bar"
+                                role="img" aria-label="Nível 70 de 100" data-v="70"
+                                data-i18n-attr="aria-label:skills.meter"></span></li>
                         <li class="meter" style="--v: 60"><span class="meter__name">C# / .NET</span><span
-                                class="meter__level">Sólido</span><span class="meter__bar" role="img"
-                                aria-label="Nível 60 de 100"></span></li>
+                                class="meter__level" data-i18n="skills.solid">Sólido</span><span class="meter__bar"
+                                role="img" aria-label="Nível 60 de 100" data-v="60"
+                                data-i18n-attr="aria-label:skills.meter"></span></li>
                     </ul>
                 </div>
 
                 <div class="skills__group">
-                    <h3 class="skills__title">Dados &amp; Ferramentas</h3>
+                    <h3 class="skills__title" data-i18n="skills.data">Dados &amp; Ferramentas</h3>
                     <ul class="meters">
-                        <li class="meter" style="--v: 85"><span class="meter__name">Metodologias Ágeis</span><span
-                                class="meter__level">Avançado</span><span class="meter__bar" role="img"
-                                aria-label="Nível 85 de 100"></span></li>
+                        <li class="meter" style="--v: 85"><span class="meter__name"
+                                data-i18n="skills.agile">Metodologias Ágeis</span><span class="meter__level"
+                                data-i18n="skills.advanced">Avançado</span><span class="meter__bar" role="img"
+                                aria-label="Nível 85 de 100" data-v="85"
+                                data-i18n-attr="aria-label:skills.meter"></span></li>
                         <li class="meter" style="--v: 90"><span class="meter__name">Active Directory</span><span
-                                class="meter__level">Avançado</span><span class="meter__bar" role="img"
-                                aria-label="Nível 90 de 100"></span></li>
+                                class="meter__level" data-i18n="skills.advanced">Avançado</span><span class="meter__bar"
+                                role="img" aria-label="Nível 90 de 100" data-v="90"
+                                data-i18n-attr="aria-label:skills.meter"></span></li>
                         <li class="meter" style="--v: 90"><span class="meter__name">Power Apps</span><span
-                                class="meter__level">Avançado</span><span class="meter__bar" role="img"
-                                aria-label="Nível 90 de 100"></span></li>
-                        <li class="meter" style="--v: 85"><span class="meter__name">Excel Avançado</span><span
-                                class="meter__level">Avançado</span><span class="meter__bar" role="img"
-                                aria-label="Nível 85 de 100"></span></li>
+                                class="meter__level" data-i18n="skills.advanced">Avançado</span><span class="meter__bar"
+                                role="img" aria-label="Nível 90 de 100" data-v="90"
+                                data-i18n-attr="aria-label:skills.meter"></span></li>
+                        <li class="meter" style="--v: 85"><span class="meter__name" data-i18n="skills.excel">Excel
+                                Avançado</span><span class="meter__level"
+                                data-i18n="skills.advanced">Avançado</span><span class="meter__bar" role="img"
+                                aria-label="Nível 85 de 100" data-v="85"
+                                data-i18n-attr="aria-label:skills.meter"></span></li>
                         <li class="meter" style="--v: 75"><span class="meter__name">Power BI</span><span
-                                class="meter__level">Sólido</span><span class="meter__bar" role="img"
-                                aria-label="Nível 75 de 100"></span></li>
+                                class="meter__level" data-i18n="skills.solid">Sólido</span><span class="meter__bar"
+                                role="img" aria-label="Nível 75 de 100" data-v="75"
+                                data-i18n-attr="aria-label:skills.meter"></span></li>
                     </ul>
                 </div>
 
                 <div class="skills__group skills__group--soft">
-                    <h3 class="skills__title">Soft Skills &amp; Outros</h3>
+                    <h3 class="skills__title" data-i18n="skills.soft">Soft Skills &amp; Outros</h3>
                     <ul class="chips">
-                        <li class="chip">Resolução de Problemas</li>
-                        <li class="chip">Desenvolvimento Web</li>
-                        <li class="chip">Inglês Fluente</li>
-                        <li class="chip">Engenharia de Software</li>
+                        <li class="chip" data-i18n="skills.chip1">Resolução de Problemas</li>
+                        <li class="chip" data-i18n="skills.chip2">Desenvolvimento Web</li>
+                        <li class="chip" data-i18n="skills.chip3">Inglês Fluente</li>
+                        <li class="chip" data-i18n="skills.chip4">Engenharia de Software</li>
                         <li class="chip chip--accent"><svg class="icon" aria-hidden="true">
                                 <use href="#i-robot" />
-                            </svg>IA (Sólido)</li>
+                            </svg><span data-i18n="skills.ai">IA (Sólido)</span></li>
                     </ul>
                 </div>
             </div>
@@ -539,7 +624,7 @@
                 <span class="node" aria-hidden="true"><svg>
                         <use href="#i-check" />
                     </svg></span>
-                <h2 class="step__title">Meus projetos</h2>
+                <h2 class="step__title" data-i18n="projects.title">Meus projetos</h2>
             </div>
 
             <div class="projects">
@@ -548,12 +633,14 @@
                     class="project">
                     <div class="project__media">
                         <img src="img/projeto-financeiro.webp" alt="Preview do projeto Controle Financeiro Full-Stack"
-                            width="1000" height="559" loading="lazy" decoding="async">
+                            data-i18n-attr="alt:projects.1.alt" width="1000" height="559" loading="lazy"
+                            decoding="async">
                     </div>
                     <div class="project__body">
                         <p class="project__kind">Full Stack</p>
-                        <h3 class="project__title">Controle Financeiro</h3>
-                        <p class="project__text">Aplicação para gestão financeira com API em Java e Spring Boot,
+                        <h3 class="project__title" data-i18n="projects.1.title">Controle Financeiro</h3>
+                        <p class="project__text" data-i18n="projects.1.text">Aplicação para gestão financeira com API em
+                            Java e Spring Boot,
                             persistência em MySQL e interface responsiva.</p>
                         <ul class="tags">
                             <li>Java25</li>
@@ -575,12 +662,14 @@
                     class="project">
                     <div class="project__media">
                         <img src="img/projeto-pitstop.webp" alt="Preview do projeto Grand Prix PitStop Manager"
-                            width="1000" height="545" loading="lazy" decoding="async">
+                            data-i18n-attr="alt:projects.2.alt" width="1000" height="545" loading="lazy"
+                            decoding="async">
                     </div>
                     <div class="project__body">
-                        <p class="project__kind">Desktop System</p>
+                        <p class="project__kind" data-i18n="projects.2.kind">Desktop System</p>
                         <h3 class="project__title">Grand Prix PitStop Manager</h3>
-                        <p class="project__text">Sistema de telemetria e logística de boxes com C# e .NET, voltado para
+                        <p class="project__text" data-i18n="projects.2.text">Sistema de telemetria e logística de boxes
+                            com C# e .NET, voltado para
                             análise e tomada de decisão em tempo real.</p>
                         <ul class="tags">
                             <li>C#</li>
@@ -599,13 +688,15 @@
                 <!-- Projeto 3 -->
                 <a href="https://github.com/spptz/ReservasJa" target="_blank" rel="noopener noreferrer" class="project">
                     <div class="project__media">
-                        <img src="img/projeto-reservasja.webp" alt="Preview do projeto ReservasJa" width="1000"
-                            height="563" loading="lazy" decoding="async">
+                        <img src="img/projeto-reservasja.webp" alt="Preview do projeto ReservasJa"
+                            data-i18n-attr="alt:projects.3.alt" width="1000" height="563" loading="lazy"
+                            decoding="async">
                     </div>
                     <div class="project__body">
                         <p class="project__kind">Web App</p>
                         <h3 class="project__title">ReservasJá</h3>
-                        <p class="project__text">Sistema desenvolvido para modernizar e escalar o processo de aluguel de
+                        <p class="project__text" data-i18n="projects.3.text">Sistema desenvolvido para modernizar e
+                            escalar o processo de aluguel de
                             quartos na Península de Maraú, transformando residências locais em hospedagem organizada.
                         </p>
                         <ul class="tags">
@@ -630,14 +721,15 @@
                 <span class="node node--end" aria-hidden="true"><svg>
                         <use href="#i-check" />
                     </svg></span>
-                <h2 class="step__title contact__title">Vamos conversar?</h2>
+                <h2 class="step__title contact__title" data-i18n="contact.title">Vamos conversar?</h2>
             </div>
 
             <div class="contact">
                 <div class="contact__intro">
                     <img src="img/avatar.jpg" alt="Lucas Erick" width="96" height="96" loading="lazy" decoding="async"
                         class="contact__avatar">
-                    <p>Atualmente aberto a novas oportunidades, conexões e discussões sobre tecnologia, desenvolvimento
+                    <p data-i18n="contact.intro">Atualmente aberto a novas oportunidades, conexões e discussões sobre
+                        tecnologia, desenvolvimento
                         de software e inovação. Sinta-se à vontade para entrar em contato!</p>
                 </div>
 
@@ -647,15 +739,16 @@
                             <svg class="icon channel__icon" aria-hidden="true">
                                 <use href="#i-envelope" />
                             </svg>
-                            <span class="channel__name">E-mail</span>
+                            <span class="channel__name" data-i18n="contact.email">E-mail</span>
                             <span class="channel__value">lucaserick179@outlook.com</span>
                         </a>
                         <button type="button" class="channel__copy" id="copy-email"
-                            data-copy="lucaserick179@outlook.com" aria-label="Copiar e-mail">
+                            data-copy="lucaserick179@outlook.com" aria-label="Copiar e-mail"
+                            data-i18n-attr="aria-label:copy.aria">
                             <svg class="icon" aria-hidden="true">
                                 <use href="#i-copy" />
                             </svg>
-                            <span class="channel__copy-text">Copiar</span>
+                            <span class="channel__copy-text" data-i18n="copy.label">Copiar</span>
                         </button>
                         <span class="sr-only" role="status" id="copy-status"></span>
                     </li>
@@ -679,7 +772,7 @@
                                 <use href="#i-whatsapp" />
                             </svg>
                             <span class="channel__name">WhatsApp</span>
-                            <span class="channel__value">Enviar mensagem</span>
+                            <span class="channel__value" data-i18n="contact.whatsapp">Enviar mensagem</span>
                             <svg class="icon icon--ext" aria-hidden="true">
                                 <use href="#i-arrow-up-right-from-square" />
                             </svg>
@@ -720,18 +813,21 @@
                         aria-label="Instagram"><svg class="icon" aria-hidden="true">
                             <use href="#i-instagram" />
                         </svg></a></li>
-                <li><a href="mailto:lucaserick179@outlook.com" aria-label="E-mail"><svg class="icon" aria-hidden="true">
+                <li><a href="mailto:lucaserick179@outlook.com" aria-label="E-mail"
+                        data-i18n-attr="aria-label:contact.email"><svg class="icon" aria-hidden="true">
                             <use href="#i-envelope" />
                         </svg></a></li>
             </ul>
 
             <div class="footer__meta">
-                <p>&copy; 2026 Lucas Erick. Todos os direitos reservados.</p>
-                <p>Feito com <svg class="icon icon--heart" aria-label="amor" role="img">
+                <p>&copy; 2026 Lucas Erick. <span data-i18n="footer.rights">Todos os direitos reservados.</span></p>
+                <p><span data-i18n="footer.made">Feito com</span> <svg class="icon icon--heart" aria-label="amor"
+                        role="img" data-i18n-attr="aria-label:footer.love">
                         <use href="#i-heart" />
-                    </svg> e <svg class="icon icon--mug" aria-label="café" role="img">
+                    </svg> <span data-i18n="footer.and">e</span> <svg class="icon icon--mug" aria-label="café"
+                        role="img" data-i18n-attr="aria-label:footer.coffee">
                         <use href="#i-mug-hot" />
-                    </svg> no Brasil.</p>
+                    </svg> <span data-i18n="footer.where">no Brasil.</span></p>
             </div>
         </div>
     </footer>

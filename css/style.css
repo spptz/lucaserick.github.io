@@ -65,7 +65,8 @@
     --mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
     --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-    --maxw: 1200px;
+    /* largura do conteúdo: 1200px em notebooks, cresce até 1520px em telas grandes */
+    --maxw: clamp(1200px, 82vw, 1520px);
     --pad: clamp(16px, 4vw, 40px);
     --gutter: 72px;
     /* distância entre a spine e o conteúdo */
@@ -253,11 +254,10 @@ strong {
     background: rgba(15, 18, 34, 0.92);
 }
 
+/* Cabeçalho ocupa a largura toda: logo e botões ficam presos às bordas em qualquer zoom */
 .nav__inner {
-    max-width: var(--maxw);
     height: var(--nav-h);
-    margin: 0 auto;
-    padding: 0 max(var(--pad), env(safe-area-inset-left)) 0 max(var(--pad), env(safe-area-inset-right));
+    padding: 0 max(var(--pad), env(safe-area-inset-right)) 0 max(var(--pad), env(safe-area-inset-left));
     display: flex;
     align-items: center;
     gap: 24px;
@@ -369,6 +369,99 @@ strong {
 .nav__mobile a:hover {
     background: var(--panel);
     color: var(--violet-text);
+}
+
+/* ---------- Seletor de idioma ---------- */
+.lang {
+    position: relative;
+    flex: none;
+}
+
+html:not(.js) .lang {
+    display: none;
+}
+
+.lang__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--line-2);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--soft);
+    font: 600 0.75rem/1 var(--mono);
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.lang__btn:hover,
+.lang__btn[aria-expanded="true"] {
+    border-color: var(--violet-text);
+    color: var(--text);
+}
+
+.lang__btn .icon {
+    color: var(--cyan);
+}
+
+.lang__menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 60;
+    min-width: 168px;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.lang__menu[hidden] {
+    display: none;
+}
+
+.lang__menu button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--soft);
+    font: 400 0.9375rem/1.2 var(--sans);
+    text-align: left;
+    cursor: pointer;
+}
+
+.lang__menu button:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+}
+
+.lang__menu button[aria-current="true"] {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.lang__menu button[aria-current="true"]::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cyan);
+}
+
+/* Enquanto a tradução não é aplicada, não mostra o texto em português */
+.i18n-pending body {
+    visibility: hidden;
 }
 
 /* ---------- Estrutura de execução ---------- */
@@ -644,6 +737,11 @@ strong {
 .runpanel__cmd span {
     color: var(--cyan);
     margin-right: 0.4em;
+}
+
+/* Nome do arquivo traduzível dentro do comando; mantém o peso normal */
+.runpanel__cmd b {
+    font-weight: inherit;
 }
 
 .runpanel__steps {
@@ -1420,6 +1518,19 @@ strong {
 
     .nav__toggle {
         display: inline-flex;
+        margin-left: 0;
+    }
+
+    .nav__inner {
+        gap: 10px;
+    }
+
+    .lang {
+        margin-left: auto;
+    }
+
+    .lang__btn {
+        height: 44px;
     }
 
     .hero__grid {

@@ -5,6 +5,19 @@
     const root = document.documentElement;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // textos traduzidos (js/i18n.js); sem ele, fica o português
+    const PT = {
+        'menu.open': 'Abrir menu',
+        'menu.close': 'Fechar menu',
+        'typing': ['Engenharia de Software', 'Desenvolvimento FullStack', 'Análise de Dados'],
+        'copy.label': 'Copiar',
+        'copy.done': 'Copiado',
+        'copy.manual': 'Copie manualmente',
+        'copy.statusOk': 'E-mail copiado',
+        'copy.statusFail': 'Não foi possível copiar. Selecione o e-mail e copie manualmente.'
+    };
+    const t = key => (window.I18N ? window.I18N.t(key) : PT[key]);
+
     /* ------------------------------------------------------------------
        Navbar: borda ao rolar + menu mobile
        ------------------------------------------------------------------ */
@@ -16,7 +29,7 @@
         if (!menu || !menuBtn) return;
         menu.hidden = !isOpen;
         menuBtn.setAttribute('aria-expanded', String(isOpen));
-        menuBtn.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+        menuBtn.setAttribute('aria-label', t(isOpen ? 'menu.close' : 'menu.open'));
     }
 
     if (menuBtn && menu) {
@@ -33,6 +46,11 @@
         window.matchMedia('(min-width: 921px)').addEventListener('change', event => {
             if (event.matches) setMobileMenuOpen(false);
         });
+        setMobileMenuOpen(!menu.hidden);
+        document.addEventListener('i18n:change', () => setMobileMenuOpen(!menu.hidden));
+        // abrir o seletor de idioma fecha o menu mobile (um painel por vez)
+        const langBtn = document.getElementById('lang-btn');
+        if (langBtn) langBtn.addEventListener('click', () => setMobileMenuOpen(false));
     }
 
     /* ------------------------------------------------------------------
@@ -138,18 +156,25 @@
     /* ------------------------------------------------------------------
        Máquina de escrever (começa com o primeiro texto já escrito)
        ------------------------------------------------------------------ */
-    const texts = [
-        "Engenharia de Software",
-        "Desenvolvimento FullStack",
-        "Análise de Dados"
-    ];
     const typingElement = document.getElementById('typing-text');
+    let texts = t('typing');
+    let count = 0;
+    let index = texts[0].length;
+    let isDeleting = true;
+
+    if (typingElement) {
+        typingElement.textContent = texts[0];
+        // ao trocar de idioma, recomeça já com a primeira palavra escrita
+        document.addEventListener('i18n:change', () => {
+            texts = t('typing');
+            count = 0;
+            index = texts[0].length;
+            isDeleting = true;
+            typingElement.textContent = texts[0];
+        });
+    }
 
     if (typingElement && !prefersReducedMotion) {
-        let count = 0;
-        let index = texts[0].length;
-        let isDeleting = true;
-
         const type = () => {
             const currentText = texts[count];
             index += isDeleting ? -1 : 1;
@@ -202,13 +227,13 @@
                 field.remove();
             }
 
-            label.textContent = copied ? 'Copiado' : 'Copie manualmente';
-            if (status) status.textContent = copied ? 'E-mail copiado' : 'Não foi possível copiar. Selecione o e-mail e copie manualmente.';
+            label.textContent = t(copied ? 'copy.done' : 'copy.manual');
+            if (status) status.textContent = t(copied ? 'copy.statusOk' : 'copy.statusFail');
             copyBtn.classList.toggle('is-copied', copied);
             if (iconUse && copied) iconUse.setAttribute('href', '#i-check');
             window.clearTimeout(resetTimer);
             resetTimer = window.setTimeout(() => {
-                label.textContent = 'Copiar';
+                label.textContent = t('copy.label');
                 copyBtn.classList.remove('is-copied');
                 if (iconUse) iconUse.setAttribute('href', '#i-copy');
                 if (status) status.textContent = '';
@@ -234,6 +259,7 @@
     const CELL = 24;            // mesmo espaçamento da grade do CSS
     const OFF = 12;             // centro do ponto dentro da célula
     const TRAIL = 7;            // comprimento do rastro, em células
+    const MAX_LEN = TRAIL * CELL;
     const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
     const COLORS = ['76, 230, 242', '76, 230, 242', '76, 230, 242', '176, 120, 255'];
     const isSmall = window.matchMedia('(max-width: 720px), (pointer: coarse)').matches;
@@ -280,38 +306,55 @@
             gx = randInt(0, cols() - 1);
             gy = Math.floor((window.scrollY + Math.random() * h) / CELL);
         }
+        let dir = DIRS[randInt(0, 3)];
+        if (gx + dir[0] < 0 || gx + dir[0] >= cols()) dir = [-dir[0], 0];  // nasce na borda: anda para dentro
         pulses.push({
             pts: [[gx, gy]],
-            dir: DIRS[randInt(0, 3)],
+            dir,
             seg: randInt(2, 6),
             steps: 0,
             life: randInt(10, 26),
             prog: 0,
             speed: rand(3, 5.5),   // células por segundo
             dying: false,
+            age: 0,                // segundos de vida, para o fade de entrada
+            cut: 0,                // quanto do rastro já recolheu ao terminar (px)
+            dieLen: 0,             // tamanho do rastro no momento em que terminou (px)
             color: COLORS[randInt(0, COLORS.length - 1)]
         });
     }
 
+    // comprimento visível do rastro em px (cresce ao nascer, encolhe ao terminar)
+    const trailLen = p => Math.min((p.steps + p.prog) * CELL, MAX_LEN) - p.cut;
+
+    const turn = p => {
+        // curva de 90°, como um conector de fluxo
+        p.dir = p.dir[0] !== 0 ? [0, Math.random() < 0.5 ? 1 : -1] : [Math.random() < 0.5 ? 1 : -1, 0];
+        p.seg = randInt(2, 7);
+    };
+
+    // A luz chegou à próxima casa: registra o ponto onde ela está de fato
+    // e só então escolhe a direção do próximo trecho. Assim a curva sai
+    // exatamente da esquina, sem a luz pular para o lado.
     function advance(p) {
         const [x, y] = p.pts[p.pts.length - 1];
-        if (p.seg <= 0) {
-            // curva de 90°, como um conector de fluxo
-            p.dir = p.dir[0] !== 0 ? [0, Math.random() < 0.5 ? 1 : -1] : [Math.random() < 0.5 ? 1 : -1, 0];
+        const nx = x + p.dir[0];
+        const ny = y + p.dir[1];
+        p.pts.push([nx, ny]);
+        if (p.seg - 1 <= 0) turn(p);
+        else p.seg -= 1;
+        // perto da borda da tela: vira para cima/baixo em vez de sair
+        const tx = nx + p.dir[0];
+        if (tx < 0 || tx >= cols()) {
+            p.dir = [0, Math.random() < 0.5 ? 1 : -1];
             p.seg = randInt(2, 7);
         }
-        let nx = x + p.dir[0];
-        const ny = y + p.dir[1];
-        if (nx < 0 || nx >= cols()) {
-            p.dir = [-p.dir[0], 0];
-            nx = x + p.dir[0];
-        }
-        p.pts.push([nx, ny]);
-        if (p.pts.length > TRAIL + 1) p.pts.shift();
-        p.seg -= 1;
+        if (p.pts.length > TRAIL + 2) p.pts.shift();
         p.steps += 1;
         if (p.steps >= p.life) {
             p.dying = true;
+            p.prog = 0;
+            p.dieLen = trailLen(p);
             rings.push({ x: nx, y: ny, t: 0, color: p.color });  // "etapa concluída"
         }
     }
@@ -319,40 +362,58 @@
     const px = g => OFF + g * CELL;
 
     function drawPulse(p, sy) {
-        const pts = p.pts.map(([gx, gy]) => [px(gx), px(gy) - sy]);
-        const lerp = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+        const len = trailLen(p);
+        if (len < 0.5) return;
 
-        if (p.dying || p.pts.length === TRAIL + 1) {
-            if (pts.length > 1) pts[0] = lerp(pts[0], pts[1], p.prog);
-        }
-        let head = null;
-        if (!p.dying) {
-            const end = pts[pts.length - 1];
-            head = [end[0] + p.dir[0] * CELL * p.prog, end[1] + p.dir[1] * CELL * p.prog];
-            pts.push(head);
-        }
+        // fade de entrada ao nascer e de saída enquanto o rastro recolhe
+        const fadeIn = Math.min(1, p.age / 0.35);
+        const fadeOut = p.dying ? Math.max(0, 1 - p.cut / p.dieLen) : 1;
+        const fade = fadeIn * fadeOut;
+        const alphaAt = d => (0.34 * Math.pow(1 - d / len, 1.4) * fade).toFixed(3);
 
-        const n = pts.length;
+        const last = p.pts[p.pts.length - 1];
+        const head = [px(last[0]) + p.dir[0] * CELL * p.prog, px(last[1]) - sy + p.dir[1] * CELL * p.prog];
+
+        // percorre o caminho da cabeça para trás, com degradê contínuo pela distância
         ctx.lineWidth = 1.5;
-        ctx.lineCap = 'round';
-        for (let i = 0; i < n - 1; i += 1) {
-            ctx.strokeStyle = `rgba(${p.color}, ${(0.32 * (i + 1) / (n - 1)).toFixed(3)})`;
+        ctx.lineCap = 'butt';   // pontas retas: sem "contas" mais claras a cada célula
+        let a = head;
+        let da = 0;
+        for (let i = p.pts.length - 1; i >= 0 && da < len; i -= 1) {
+            const b = [px(p.pts[i][0]), px(p.pts[i][1]) - sy];
+            const segLen = Math.hypot(b[0] - a[0], b[1] - a[1]);
+            if (segLen < 0.01) continue;
+            let end = b;
+            let db = da + segLen;
+            if (db > len) {
+                const k = (len - da) / segLen;
+                end = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+                db = len;
+            }
+            const grad = ctx.createLinearGradient(a[0], a[1], end[0], end[1]);
+            grad.addColorStop(0, `rgba(${p.color}, ${alphaAt(da)})`);
+            grad.addColorStop(1, `rgba(${p.color}, ${alphaAt(db)})`);
+            ctx.strokeStyle = grad;
             ctx.beginPath();
-            ctx.moveTo(pts[i][0], pts[i][1]);
-            ctx.lineTo(pts[i + 1][0], pts[i + 1][1]);
+            ctx.moveTo(a[0], a[1]);
+            ctx.lineTo(end[0], end[1]);
             ctx.stroke();
+            a = b;
+            da = db;
         }
 
-        if (head) {
-            ctx.fillStyle = `rgba(${p.color}, 0.14)`;
-            ctx.beginPath();
-            ctx.arc(head[0], head[1], 6, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = `rgba(${p.color}, 0.8)`;
-            ctx.beginPath();
-            ctx.arc(head[0], head[1], 1.9, 0, Math.PI * 2);
-            ctx.fill();
-        }
+        // brilho suave em volta da cabeça
+        const glow = ctx.createRadialGradient(head[0], head[1], 0, head[0], head[1], 8);
+        glow.addColorStop(0, `rgba(${p.color}, ${(0.28 * fade).toFixed(3)})`);
+        glow.addColorStop(1, `rgba(${p.color}, 0)`);
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(head[0], head[1], 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = `rgba(${p.color}, ${(0.85 * fade).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(head[0], head[1], 1.9, 0, Math.PI * 2);
+        ctx.fill();
     }
 
     function frame(now) {
@@ -362,15 +423,19 @@
 
         // atualiza
         pulses.forEach(p => {
+            p.age += dt;
+            if (p.dying) {
+                p.cut += p.speed * CELL * dt;   // rastro recolhe na mesma velocidade em que andava
+                return;
+            }
             p.prog += p.speed * dt;
-            while (p.prog >= 1) {
+            while (p.prog >= 1 && !p.dying) {
                 p.prog -= 1;
-                if (p.dying) p.pts.shift();
-                else advance(p);
+                advance(p);
             }
         });
         pulses = pulses.filter(p => {
-            if (p.dying && p.pts.length <= 1) return false;
+            if (p.dying && trailLen(p) <= 0.5) return false;
             const y = px(p.pts[p.pts.length - 1][1]) - sy;
             return y > -h && y < h * 2;   // longe da tela: descarta
         });
@@ -393,10 +458,11 @@
 
         rings.forEach(r => {
             const k = r.t / 0.9;
-            ctx.strokeStyle = `rgba(${r.color}, ${(0.5 * (1 - k)).toFixed(3)})`;
+            const ease = 1 - Math.pow(1 - k, 3);   // abre rápido e desacelera
+            ctx.strokeStyle = `rgba(${r.color}, ${(0.5 * (1 - k) * (1 - k)).toFixed(3)})`;
             ctx.lineWidth = 1.25;
             ctx.beginPath();
-            ctx.arc(px(r.x), px(r.y) - sy, 3 + k * 12, 0, Math.PI * 2);
+            ctx.arc(px(r.x), px(r.y) - sy, 3 + ease * 12, 0, Math.PI * 2);
             ctx.stroke();
         });
 
