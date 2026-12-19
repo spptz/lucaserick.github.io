@@ -629,10 +629,82 @@
                         <use href="#i-check" />
                     </svg></span>
                 <h2 class="step__title" data-i18n="projects.title">Meus projetos</h2>
+                <div class="carousel-nav" id="projects-nav">
+                    <button type="button" class="carousel-nav__btn" data-dir="-1" aria-controls="projects-track"
+                        aria-label="Projetos anteriores" data-i18n-attr="aria-label:projects.prev">
+                        <svg class="icon" aria-hidden="true">
+                            <use href="#i-arrow-up" />
+                        </svg>
+                    </button>
+                    <button type="button" class="carousel-nav__btn" data-dir="1" aria-controls="projects-track"
+                        aria-label="Próximos projetos" data-i18n-attr="aria-label:projects.next">
+                        <svg class="icon" aria-hidden="true">
+                            <use href="#i-arrow-up" />
+                        </svg>
+                    </button>
+                </div>
             </div>
 
-            <div class="projects">
-                <!-- Projeto 1 -->
+            <!-- Carrossel: do projeto mais novo para o mais antigo -->
+            <div class="projects" id="projects-track">
+                <!-- Vintém Bank (dez 2026) -->
+                <a href="https://github.com/spptz/vintem-bank" target="_blank" rel="noopener noreferrer"
+                    class="project">
+                    <div class="project__media">
+                        <img src="img/projeto-vintem.webp" alt="Preview do projeto Vintém Bank"
+                            data-i18n-attr="alt:projects.4.alt" width="1200" height="675" loading="lazy"
+                            decoding="async">
+                    </div>
+                    <div class="project__body">
+                        <p class="project__kind">Full Stack</p>
+                        <h3 class="project__title">Vintém Bank</h3>
+                        <p class="project__text" data-i18n="projects.4.text">Banco digital fictício com Pix,
+                            transferências e extrato. API em Java e Spring Boot com transações atômicas, controle de
+                            concorrência e testes automatizados.</p>
+                        <ul class="tags">
+                            <li>Java 21</li>
+                            <li>Spring Boot</li>
+                            <li>React</li>
+                            <li>TypeScript</li>
+                            <li>MySQL</li>
+                        </ul>
+                        <p class="project__repo"><svg class="icon" aria-hidden="true">
+                                <use href="#i-github" />
+                            </svg><span>spptz/vintem-bank</span><svg class="icon icon--ext" aria-hidden="true">
+                                <use href="#i-arrow-up-right-from-square" />
+                            </svg></p>
+                    </div>
+                </a>
+
+                <!-- ReservasJá (ago 2026) -->
+                <a href="https://github.com/spptz/ReservasJa" target="_blank" rel="noopener noreferrer" class="project">
+                    <div class="project__media">
+                        <img src="img/projeto-reservasja.webp" alt="Preview do projeto ReservasJa"
+                            data-i18n-attr="alt:projects.3.alt" width="1000" height="563" loading="lazy"
+                            decoding="async">
+                    </div>
+                    <div class="project__body">
+                        <p class="project__kind">Web App</p>
+                        <h3 class="project__title">ReservasJá</h3>
+                        <p class="project__text" data-i18n="projects.3.text">Sistema desenvolvido para modernizar e
+                            escalar o processo de aluguel de
+                            quartos na Península de Maraú, transformando residências locais em hospedagem organizada.
+                        </p>
+                        <ul class="tags">
+                            <li>Java</li>
+                            <li>.js</li>
+                            <li>HTML</li>
+                            <li>CSS</li>
+                        </ul>
+                        <p class="project__repo"><svg class="icon" aria-hidden="true">
+                                <use href="#i-github" />
+                            </svg><span>spptz/ReservasJa</span><svg class="icon icon--ext" aria-hidden="true">
+                                <use href="#i-arrow-up-right-from-square" />
+                            </svg></p>
+                    </div>
+                </a>
+
+                <!-- Controle Financeiro (mar 2026) -->
                 <a href="https://github.com/spptz/personal-finance-tracker" target="_blank" rel="noopener noreferrer"
                     class="project">
                     <div class="project__media">
@@ -661,7 +733,7 @@
                     </div>
                 </a>
 
-                <!-- Projeto 2 -->
+                <!-- Grand Prix PitStop Manager (mar 2026) -->
                 <a href="https://github.com/spptz/Grand-Prix-Pitstop-Manager" target="_blank" rel="noopener noreferrer"
                     class="project">
                     <div class="project__media">
@@ -684,34 +756,6 @@
                                 <use href="#i-github" />
                             </svg><span>spptz/Grand-Prix-Pitstop-Manager</span><svg class="icon icon--ext"
                                 aria-hidden="true">
-                                <use href="#i-arrow-up-right-from-square" />
-                            </svg></p>
-                    </div>
-                </a>
-
-                <!-- Projeto 3 -->
-                <a href="https://github.com/spptz/ReservasJa" target="_blank" rel="noopener noreferrer" class="project">
-                    <div class="project__media">
-                        <img src="img/projeto-reservasja.webp" alt="Preview do projeto ReservasJa"
-                            data-i18n-attr="alt:projects.3.alt" width="1000" height="563" loading="lazy"
-                            decoding="async">
-                    </div>
-                    <div class="project__body">
-                        <p class="project__kind">Web App</p>
-                        <h3 class="project__title">ReservasJá</h3>
-                        <p class="project__text" data-i18n="projects.3.text">Sistema desenvolvido para modernizar e
-                            escalar o processo de aluguel de
-                            quartos na Península de Maraú, transformando residências locais em hospedagem organizada.
-                        </p>
-                        <ul class="tags">
-                            <li>Java</li>
-                            <li>.js</li>
-                            <li>HTML</li>
-                            <li>CSS</li>
-                        </ul>
-                        <p class="project__repo"><svg class="icon" aria-hidden="true">
-                                <use href="#i-github" />
-                            </svg><span>spptz/ReservasJa</span><svg class="icon icon--ext" aria-hidden="true">
                                 <use href="#i-arrow-up-right-from-square" />
                             </svg></p>
                     </div>

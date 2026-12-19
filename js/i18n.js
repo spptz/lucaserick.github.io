@@ -143,6 +143,8 @@
             'skills.ai': 'AI (Proficient)',
 
             'projects.title': 'My projects',
+            'projects.prev': 'Previous projects',
+            'projects.next': 'Next projects',
             'projects.1.alt': 'Preview of the Full-Stack Finance Tracker project',
             'projects.1.title': 'Finance Tracker',
             'projects.1.text': 'Personal finance app with a Java and Spring Boot API, MySQL persistence and a responsive interface.',
@@ -151,6 +153,8 @@
             'projects.2.text': 'Pit stop telemetry and logistics system built with C# and .NET, designed for real-time analysis and decision-making.',
             'projects.3.alt': 'Preview of the ReservasJá project',
             'projects.3.text': 'System built to modernize and scale room rentals on the Maraú Peninsula (Brazil), turning local homes into organized lodging.',
+            'projects.4.alt': 'Preview of the Vintém Bank project',
+            'projects.4.text': 'Fictional digital bank with Pix (Brazil’s instant payments), transfers and statements. Java and Spring Boot API with atomic transactions, concurrency control and automated tests.',
 
             'contact.title': 'Let’s talk?',
             'contact.intro': 'Currently open to new opportunities, connections and conversations about technology, software development and innovation. Feel free to reach out!',
@@ -274,6 +278,8 @@
             'skills.ai': 'IA (Sólido)',
 
             'projects.title': 'Mis proyectos',
+            'projects.prev': 'Proyectos anteriores',
+            'projects.next': 'Proyectos siguientes',
             'projects.1.alt': 'Vista previa del proyecto Control Financiero Full-Stack',
             'projects.1.title': 'Control Financiero',
             'projects.1.text': 'Aplicación de gestión financiera con API en Java y Spring Boot, persistencia en MySQL e interfaz responsive.',
@@ -282,6 +288,8 @@
             'projects.2.text': 'Sistema de telemetría y logística de boxes con C# y .NET, orientado al análisis y la toma de decisiones en tiempo real.',
             'projects.3.alt': 'Vista previa del proyecto ReservasJá',
             'projects.3.text': 'Sistema desarrollado para modernizar y escalar el alquiler de habitaciones en la Península de Maraú (Brasil), transformando viviendas locales en alojamientos organizados.',
+            'projects.4.alt': 'Vista previa del proyecto Vintém Bank',
+            'projects.4.text': 'Banco digital ficticio con Pix (pagos instantáneos de Brasil), transferencias y extracto. API en Java y Spring Boot con transacciones atómicas, control de concurrencia y pruebas automatizadas.',
 
             'contact.title': '¿Hablamos?',
             'contact.intro': 'Actualmente abierto a nuevas oportunidades, conexiones y conversaciones sobre tecnología, desarrollo de software e innovación. ¡No dudes en ponerte en contacto!',
@@ -405,6 +413,8 @@
             'skills.ai': 'IA (Solide)',
 
             'projects.title': 'Mes projets',
+            'projects.prev': 'Projets précédents',
+            'projects.next': 'Projets suivants',
             'projects.1.alt': 'Aperçu du projet Suivi financier Full-Stack',
             'projects.1.title': 'Suivi financier',
             'projects.1.text': 'Application de gestion financière avec une API en Java et Spring Boot, persistance MySQL et interface responsive.',
@@ -413,6 +423,8 @@
             'projects.2.text': 'Système de télémétrie et de logistique des stands en C# et .NET, conçu pour l’analyse et la prise de décision en temps réel.',
             'projects.3.alt': 'Aperçu du projet ReservasJá',
             'projects.3.text': 'Système développé pour moderniser et développer la location de chambres sur la péninsule de Maraú (Brésil), en transformant des logements locaux en hébergements organisés.',
+            'projects.4.alt': 'Aperçu du projet Vintém Bank',
+            'projects.4.text': 'Banque numérique fictive avec Pix (paiement instantané brésilien), virements et relevé de compte. API en Java et Spring Boot avec transactions atomiques, gestion de la concurrence et tests automatisés.',
 
             'contact.title': 'On en discute ?',
             'contact.intro': 'Actuellement ouvert à de nouvelles opportunités, rencontres et échanges sur la technologie, le développement logiciel et l’innovation. N’hésitez pas à me contacter !',
@@ -536,6 +548,8 @@
             'skills.ai': 'KI (Solide)',
 
             'projects.title': 'Meine Projekte',
+            'projects.prev': 'Vorherige Projekte',
+            'projects.next': 'Nächste Projekte',
             'projects.1.alt': 'Vorschau des Full-Stack-Projekts Finanzverwaltung',
             'projects.1.title': 'Finanzverwaltung',
             'projects.1.text': 'Anwendung zur Finanzverwaltung mit Java- und Spring-Boot-API, MySQL-Persistenz und responsiver Oberfläche.',
@@ -544,6 +558,8 @@
             'projects.2.text': 'Telemetrie- und Boxenlogistiksystem mit C# und .NET für Analysen und Entscheidungen in Echtzeit.',
             'projects.3.alt': 'Vorschau des Projekts ReservasJá',
             'projects.3.text': 'System zur Modernisierung und Skalierung der Zimmervermietung auf der Halbinsel Maraú (Brasilien), das private Häuser in organisierte Unterkünfte verwandelt.',
+            'projects.4.alt': 'Vorschau des Projekts Vintém Bank',
+            'projects.4.text': 'Fiktive Digitalbank mit Pix (brasilianische Sofortzahlung), Überweisungen und Kontoauszug. Java- und Spring-Boot-API mit atomaren Transaktionen, Nebenläufigkeitskontrolle und automatisierten Tests.',
 
             'contact.title': 'Lust auf ein Gespräch?',
             'contact.intro': 'Ich bin offen für neue Möglichkeiten, Kontakte und Gespräche über Technologie, Softwareentwicklung und Innovation. Melden Sie sich gerne!',
@@ -667,6 +683,8 @@
             'skills.ai': 'IA (Solido)',
 
             'projects.title': 'I miei progetti',
+            'projects.prev': 'Progetti precedenti',
+            'projects.next': 'Progetti successivi',
             'projects.1.alt': 'Anteprima del progetto Gestione Finanziaria Full-Stack',
             'projects.1.title': 'Gestione Finanziaria',
             'projects.1.text': 'Applicazione per la gestione finanziaria con API in Java e Spring Boot, persistenza su MySQL e interfaccia responsive.',
@@ -675,6 +693,8 @@
             'projects.2.text': 'Sistema di telemetria e logistica dei box con C# e .NET, pensato per l’analisi e il processo decisionale in tempo reale.',
             'projects.3.alt': 'Anteprima del progetto ReservasJá',
             'projects.3.text': 'Sistema sviluppato per modernizzare e scalare l’affitto di camere nella Penisola di Maraú (Brasile), trasformando le abitazioni locali in strutture ricettive organizzate.',
+            'projects.4.alt': 'Anteprima del progetto Vintém Bank',
+            'projects.4.text': 'Banca digitale fittizia con Pix (pagamenti istantanei brasiliani), bonifici ed estratto conto. API in Java e Spring Boot con transazioni atomiche, controllo della concorrenza e test automatizzati.',
 
             'contact.title': 'Parliamo?',
             'contact.intro': 'Attualmente aperto a nuove opportunità, contatti e confronti su tecnologia, sviluppo software e innovazione. Non esitare a contattarmi!',
