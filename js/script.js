@@ -301,7 +301,7 @@
     // tela, redesenhado a cada quadro, fica para trás e as luzes dão saltos.
     // Lá o canvas faz parte da página (o navegador rola junto, sem atraso),
     // cobre só algumas telas em volta da área visível e é reposicionado quando
-    // ela chega perto da borda. A grade de pontos fica no fundo do body.
+    // ela chega perto da borda. A grade de pontos é do CSS e fica parada na tela.
     const inPage = isSmall;
     const SPAN = 3;             // altura do canvas no celular, em telas
 
@@ -310,7 +310,6 @@
     let vh = 0;                 // altura da área visível
     let canvasTop = 0;          // y do canvas no documento (só no celular)
     let dpr = 1;
-    let pattern = null;
     let pulses = [];
     let rings = [];
     let last = performance.now();
@@ -323,19 +322,6 @@
     const rand = (a, b) => a + Math.random() * (b - a);
     const randInt = (a, b) => Math.floor(rand(a, b + 1));
     const cols = () => Math.max(1, Math.ceil(w / CELL));
-
-    function makePattern() {
-        const tile = document.createElement('canvas');
-        tile.width = Math.round(CELL * dpr);
-        tile.height = Math.round(CELL * dpr);
-        const t = tile.getContext('2d');
-        t.scale(dpr, dpr);
-        t.fillStyle = 'rgba(163, 169, 198, 0.10)';
-        t.beginPath();
-        t.arc(OFF, OFF, 1.1, 0, Math.PI * 2);
-        t.fill();
-        pattern = ctx.createPattern(tile, 'repeat');
-    }
 
     function resize() {
         vh = window.innerHeight;
@@ -354,7 +340,6 @@
         if (inPage) canvas.style.height = h + 'px';
         canvas.width = Math.round(w * dpr);
         canvas.height = Math.round(h * dpr);
-        makePattern();
     }
 
     // Celular: move o canvas para manter a área visível no meio dele.
@@ -373,15 +358,21 @@
         return canvasTop;
     }
 
+    // A grade fica parada na tela e os pulsos rolam com a página: cada pulso
+    // guarda o deslocamento (yo) que o alinha aos pontos no momento em que nasce
+    const gridShift = () => ((window.scrollY % CELL) + CELL) % CELL;
+
     function spawn(gx, gy) {
+        const yo = gridShift();
         if (gx === undefined) {
             gx = randInt(0, cols() - 1);
-            gy = Math.floor((window.scrollY + Math.random() * vh) / CELL);
+            gy = Math.floor((window.scrollY - yo + Math.random() * vh) / CELL);
         }
         let dir = DIRS[randInt(0, 3)];
         if (gx + dir[0] < 0 || gx + dir[0] >= cols()) dir = [-dir[0], 0];  // nasce na borda: anda para dentro
         pulses.push({
             pts: [[gx, gy]],
+            yo,
             dir,
             seg: randInt(2, 6),
             steps: 0,
@@ -427,13 +418,14 @@
             p.dying = true;
             p.prog = 0;
             p.dieLen = trailLen(p);
-            rings.push({ x: nx, y: ny, t: 0, color: p.color });  // "etapa concluída"
+            rings.push({ x: nx, y: ny, yo: p.yo, t: 0, color: p.color });  // "etapa concluída"
         }
     }
 
     const px = g => OFF + g * CELL;
 
-    function drawPulse(p, sy) {
+    function drawPulse(p, oy) {
+        const sy = oy - p.yo;
         const len = trailLen(p);
         if (len < 0.5) return;
 
@@ -508,7 +500,7 @@
         });
         pulses = pulses.filter(p => {
             if (p.dying && trailLen(p) <= 0.5) return false;
-            const y = px(p.pts[p.pts.length - 1][1]) - sy;
+            const y = px(p.pts[p.pts.length - 1][1]) + p.yo - sy;
             return y > -vh && y < vh * 2;   // longe da tela: descarta
         });
         if (pulses.length < TARGET && now >= nextSpawn) {
@@ -522,11 +514,6 @@
         const oy = place(sy);
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        if (!inPage) {
-            ctx.translate(0, -Math.round((oy % CELL) * dpr));
-            ctx.fillStyle = pattern;
-            ctx.fillRect(0, 0, canvas.width, canvas.height + Math.ceil(CELL * dpr));
-        }
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         // recorta as áreas sem pulsos (coordenadas da tela → do canvas: + sy - oy)
@@ -549,7 +536,7 @@
             ctx.strokeStyle = `rgba(${r.color}, ${(0.5 * (1 - k) * (1 - k)).toFixed(3)})`;
             ctx.lineWidth = 1.25;
             ctx.beginPath();
-            ctx.arc(px(r.x), px(r.y) - oy, 3 + ease * 12, 0, Math.PI * 2);
+            ctx.arc(px(r.x), px(r.y) + r.yo - oy, 3 + ease * 12, 0, Math.PI * 2);
             ctx.stroke();
         });
         ctx.restore();
@@ -563,7 +550,7 @@
         const now = performance.now();
         if (now - lastPointer < 240 || pulses.length >= TARGET + 8) return;
         lastPointer = now;
-        spawn(Math.round((event.clientX - OFF) / CELL), Math.round((event.clientY + window.scrollY - OFF) / CELL));
+        spawn(Math.round((event.clientX - OFF) / CELL), Math.round((event.clientY + window.scrollY - gridShift() - OFF) / CELL));
     }, { passive: true });
 
     window.addEventListener('resize', resize);

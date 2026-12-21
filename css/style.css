@@ -93,9 +93,6 @@ body {
     min-height: 100vh;
     overflow-x: hidden;
     background-color: var(--ink);
-    /* grade de pontos: a "tela" de um editor de fluxos */
-    background-image: radial-gradient(rgba(163, 169, 198, 0.10) 1px, transparent 1.5px);
-    background-size: 24px 24px;
     color: var(--text);
     font-family: var(--sans);
     font-size: 1.0625rem;
@@ -109,7 +106,19 @@ body {
     color: #fff;
 }
 
-/* Fundo animado: o canvas desenha a grade e os pulsos; sem JS, fica a grade estática do body */
+/* grade de pontos: a "tela" de um editor de fluxos. Fica parada na tela
+   (não rola com a página); só os pulsos do canvas acompanham a rolagem */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-image: radial-gradient(rgba(163, 169, 198, 0.10) 1px, transparent 1.5px);
+    background-size: 24px 24px;
+    pointer-events: none;
+}
+
+/* Fundo animado: o canvas desenha só os pulsos, por cima da grade */
 .bg-flow {
     position: fixed;
     inset: 0;
@@ -124,12 +133,7 @@ body {
     display: block;
 }
 
-.has-flow:not(.flow-in-page) body {
-    background-image: none;
-}
-
-/* Celular: o canvas faz parte da página e rola com ela, sem esperar o JS;
-   a grade continua no fundo do body e o canvas desenha só os pulsos */
+/* Celular: o canvas faz parte da página e rola com ela, sem esperar o JS */
 .flow-in-page .bg-flow {
     position: absolute;
     inset: 0 0 auto 0;
