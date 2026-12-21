@@ -83,4 +83,4 @@ python -m http.server 8000
   <a href="https://github.com/spptz"><img src="https://img.shields.io/badge/GitHub-0F1222?style=flat-square&logo=github&logoColor=E8EAF4" /></a>
 </p>
 
-<sub>Feito com <code>;</code> no Brasil 🇧🇷</sub>
+<sub>Feito com <code>💜</code> no Brasil 🇧🇷</sub>
