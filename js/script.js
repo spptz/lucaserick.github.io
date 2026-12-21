@@ -198,6 +198,39 @@
     }
 
     /* ------------------------------------------------------------------
+       Carrossel de projetos: a rolagem é nativa; aqui ficam só as setas
+       ------------------------------------------------------------------ */
+    const track = document.getElementById('projects-track');
+    const trackBtns = Array.from(document.querySelectorAll('#projects-nav [data-dir]'));
+
+    if (track && trackBtns.length) {
+        // aria-disabled (e não disabled) para o botão não perder o foco ao chegar na ponta
+        const syncTrack = () => {
+            const max = track.scrollWidth - track.clientWidth;
+            trackBtns.forEach(btn => {
+                const atEdge = btn.dataset.dir === '1' ? track.scrollLeft >= max - 2 : track.scrollLeft <= 2;
+                btn.setAttribute('aria-disabled', String(atEdge));
+            });
+            track.classList.toggle('is-end', track.scrollLeft >= max - 2);
+        };
+
+        trackBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (btn.getAttribute('aria-disabled') === 'true') return;
+                const [first, second] = track.children;
+                track.scrollBy({
+                    left: Number(btn.dataset.dir) * (second.offsetLeft - first.offsetLeft),
+                    behavior: prefersReducedMotion ? 'auto' : 'smooth'
+                });
+            });
+        });
+
+        track.addEventListener('scroll', syncTrack, { passive: true });
+        window.addEventListener('resize', syncTrack);
+        syncTrack();
+    }
+
+    /* ------------------------------------------------------------------
        Copiar e-mail
        ------------------------------------------------------------------ */
     const copyBtn = document.getElementById('copy-email');

@@ -1234,13 +1234,118 @@ html:not(.js) .lang {
 }
 
 /* ---------- Projetos ---------- */
+/* Carrossel com rolagem nativa. A faixa avança um pouco sobre as margens
+   (--bleed) e os cards se dissolvem nas bordas, em vez de serem cortados. */
+@property --edge-right {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+}
+
+@property --fade-left {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
 .projects {
+    --n: 2;
+    /* cards inteiros visíveis */
+    --share: 0.42;
+    /* largura de cada card em relação à faixa */
+    --gap: clamp(16px, 2.4vw, 28px);
+    --bleed: min(var(--pad), calc(var(--gutter) - var(--node) - 2px));
+    /* do início do próximo card até o fim da faixa */
+    --fade-right: calc((100% - 2 * var(--bleed)) * (1 - var(--n) * var(--share)) + var(--bleed) - var(--n) * var(--gap));
+    --fade-left: var(--bleed);
+    --edge-right: 0;
+    display: flex;
+    gap: var(--gap);
+    /* 6px: folga para o contorno de foco não ser cortado pelo overflow */
+    margin: -6px calc(-1 * var(--bleed));
+    padding: 6px var(--bleed);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--bleed);
+    scrollbar-width: none;
+    transition: --edge-right 0.3s ease, --fade-left 0.3s ease;
+}
+
+.js .projects {
+    /* paradas intermediárias: a transparência cai em curva, sem borda marcada */
+    --mask: linear-gradient(to right,
+            transparent,
+            rgba(0, 0, 0, 0.14) calc(var(--fade-left) * 0.3),
+            rgba(0, 0, 0, 0.5) calc(var(--fade-left) * 0.6),
+            #000 var(--fade-left),
+            #000 calc(100% - var(--fade-right)),
+            rgba(0, 0, 0, max(0.5, var(--edge-right))) calc(100% - var(--fade-right) * 0.65),
+            rgba(0, 0, 0, max(0.14, var(--edge-right))) calc(100% - var(--fade-right) * 0.35),
+            rgba(0, 0, 0, var(--edge-right)));
+    -webkit-mask-image: var(--mask);
+    mask-image: var(--mask);
+}
+
+/* no último card: a direita fica nítida e a esquerda se dissolve mais */
+.projects.is-end {
+    --edge-right: 1;
+    --fade-left: calc(var(--bleed) * 3);
+}
+
+.projects::-webkit-scrollbar {
+    display: none;
+}
+
+.carousel-nav {
+    position: absolute;
+    right: 0;
+    top: calc(0.55em - 22px);
+    display: flex;
+    gap: 8px;
+}
+
+html:not(.js) .carousel-nav {
+    display: none;
+}
+
+.carousel-nav__btn {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(20px, 2.4vw, 28px);
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--line-2);
+    border-radius: 10px;
+    background: var(--ink);
+    color: var(--text);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.carousel-nav__btn:hover {
+    border-color: var(--violet-text);
+}
+
+.carousel-nav__btn[aria-disabled="true"] {
+    border-color: var(--line);
+    opacity: 0.4;
+    cursor: default;
+}
+
+.carousel-nav__btn[data-dir="-1"] .icon {
+    transform: rotate(-90deg);
+}
+
+.carousel-nav__btn[data-dir="1"] .icon {
+    transform: rotate(90deg);
 }
 
 .project {
+    flex: 0 0 calc(var(--share) * 100%);
+    min-width: 0;
+    scroll-snap-align: start;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -1538,10 +1643,6 @@ html:not(.js) .lang {
 
 /* ---------- Responsivo ---------- */
 @media (max-width: 1080px) {
-    .projects {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .skills {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1615,9 +1716,18 @@ html:not(.js) .lang {
     }
 
     .edu,
-    .skills,
-    .projects {
+    .skills {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* no celular o carrossel é arrastado com o dedo */
+    .projects {
+        --n: 1;
+        --share: 0.86;
+    }
+
+    .carousel-nav {
+        display: none;
     }
 
     .skills__group--soft {
