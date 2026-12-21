@@ -124,8 +124,16 @@ body {
     display: block;
 }
 
-.has-flow body {
+.has-flow:not(.flow-in-page) body {
     background-image: none;
+}
+
+/* Celular: o canvas faz parte da página e rola com ela, sem esperar o JS;
+   a grade continua no fundo do body e o canvas desenha só os pulsos */
+.flow-in-page .bg-flow {
+    position: absolute;
+    inset: 0 0 auto 0;
+    will-change: transform;
 }
 
 img {

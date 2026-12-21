@@ -297,9 +297,18 @@
     const COLORS = ['76, 230, 242', '76, 230, 242', '76, 230, 242', '176, 120, 255'];
     const isSmall = window.matchMedia('(max-width: 720px), (pointer: coarse)').matches;
     const TARGET = isSmall ? 6 : 12;
+    // No celular a rolagem por toque não espera o JavaScript: um canvas fixo na
+    // tela, redesenhado a cada quadro, fica para trás e as luzes dão saltos.
+    // Lá o canvas faz parte da página (o navegador rola junto, sem atraso),
+    // cobre só algumas telas em volta da área visível e é reposicionado quando
+    // ela chega perto da borda. A grade de pontos fica no fundo do body.
+    const inPage = isSmall;
+    const SPAN = 3;             // altura do canvas no celular, em telas
 
     let w = 0;
-    let h = 0;
+    let h = 0;                  // altura do canvas
+    let vh = 0;                 // altura da área visível
+    let canvasTop = 0;          // y do canvas no documento (só no celular)
     let dpr = 1;
     let pattern = null;
     let pulses = [];
@@ -307,6 +316,9 @@
     let last = performance.now();
     let nextSpawn = last + 900;  // começa depois do painel do hero
     let lastPointer = 0;
+    // áreas onde os pulsos não aparecem: o carrossel de projetos esmaece os cards
+    // das bordas (fica semitransparente) e as luzes apareceriam através deles
+    const noFlow = Array.from(document.querySelectorAll('.projects'));
 
     const rand = (a, b) => a + Math.random() * (b - a);
     const randInt = (a, b) => Math.floor(rand(a, b + 1));
@@ -326,18 +338,45 @@
     }
 
     function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = canvas.clientWidth;
-        h = canvas.clientHeight;
+        vh = window.innerHeight;
+        const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+        const nextW = canvas.clientWidth;
+        // no celular a barra de endereço muda a altura da tela durante a rolagem:
+        // a altura do canvas usa a da tela do aparelho, para não recriá-lo a cada vez,
+        // e nunca passa do fim da página (senão aumentaria a área de rolagem)
+        const nextH = inPage
+            ? Math.min(Math.round(Math.max(vh, window.screen.height) * SPAN), document.body.offsetHeight)
+            : canvas.clientHeight;
+        if (nextW === w && nextH === h && nextDpr === dpr) return;
+        w = nextW;
+        h = nextH;
+        dpr = nextDpr;
+        if (inPage) canvas.style.height = h + 'px';
         canvas.width = Math.round(w * dpr);
         canvas.height = Math.round(h * dpr);
         makePattern();
     }
 
+    // Celular: move o canvas para manter a área visível no meio dele.
+    // Devolve o y do documento que corresponde ao topo do canvas.
+    function place(sy) {
+        if (!inPage) return sy;
+        const maxTop = Math.max(0, document.body.offsetHeight - h);
+        const margin = vh / 2;
+        if (sy < canvasTop + margin || sy + vh > canvasTop + h - margin || canvasTop > maxTop) {
+            const next = Math.min(maxTop, Math.max(0, Math.round(sy + vh / 2 - h / 2)));
+            if (next !== canvasTop) {
+                canvasTop = next;
+                canvas.style.transform = `translateY(${canvasTop}px)`;
+            }
+        }
+        return canvasTop;
+    }
+
     function spawn(gx, gy) {
         if (gx === undefined) {
             gx = randInt(0, cols() - 1);
-            gy = Math.floor((window.scrollY + Math.random() * h) / CELL);
+            gy = Math.floor((window.scrollY + Math.random() * vh) / CELL);
         }
         let dir = DIRS[randInt(0, 3)];
         if (gx + dir[0] < 0 || gx + dir[0] >= cols()) dir = [-dir[0], 0];  // nasce na borda: anda para dentro
@@ -470,7 +509,7 @@
         pulses = pulses.filter(p => {
             if (p.dying && trailLen(p) <= 0.5) return false;
             const y = px(p.pts[p.pts.length - 1][1]) - sy;
-            return y > -h && y < h * 2;   // longe da tela: descarta
+            return y > -vh && y < vh * 2;   // longe da tela: descarta
         });
         if (pulses.length < TARGET && now >= nextSpawn) {
             spawn();
@@ -479,15 +518,30 @@
         rings.forEach(r => { r.t += dt; });
         rings = rings.filter(r => r.t < 0.9);
 
-        // desenha
+        // desenha (oy: y do documento no topo do canvas)
+        const oy = place(sy);
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.translate(0, -Math.round((sy % CELL) * dpr));
-        ctx.fillStyle = pattern;
-        ctx.fillRect(0, 0, canvas.width, canvas.height + Math.ceil(CELL * dpr));
+        if (!inPage) {
+            ctx.translate(0, -Math.round((oy % CELL) * dpr));
+            ctx.fillStyle = pattern;
+            ctx.fillRect(0, 0, canvas.width, canvas.height + Math.ceil(CELL * dpr));
+        }
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        pulses.forEach(p => drawPulse(p, sy));
+        // recorta as áreas sem pulsos (coordenadas da tela → do canvas: + sy - oy)
+        ctx.save();
+        if (noFlow.length) {
+            ctx.beginPath();
+            ctx.rect(0, 0, w, h);
+            noFlow.forEach(el => {
+                const r = el.getBoundingClientRect();
+                ctx.rect(r.left, r.top + sy - oy, r.width, r.height);
+            });
+            ctx.clip('evenodd');
+        }
+
+        pulses.forEach(p => drawPulse(p, oy));
 
         rings.forEach(r => {
             const k = r.t / 0.9;
@@ -495,9 +549,10 @@
             ctx.strokeStyle = `rgba(${r.color}, ${(0.5 * (1 - k) * (1 - k)).toFixed(3)})`;
             ctx.lineWidth = 1.25;
             ctx.beginPath();
-            ctx.arc(px(r.x), px(r.y) - sy, 3 + ease * 12, 0, Math.PI * 2);
+            ctx.arc(px(r.x), px(r.y) - oy, 3 + ease * 12, 0, Math.PI * 2);
             ctx.stroke();
         });
+        ctx.restore();
 
         window.requestAnimationFrame(frame);
     }
@@ -512,7 +567,10 @@
     }, { passive: true });
 
     window.addEventListener('resize', resize);
+    // no celular a altura do canvas depende da altura da página (fontes, imagens)
+    if (inPage && 'ResizeObserver' in window) new ResizeObserver(resize).observe(document.body);
     document.documentElement.classList.add('has-flow');
+    if (inPage) document.documentElement.classList.add('flow-in-page');
     resize();
     window.requestAnimationFrame(frame);
 })();
