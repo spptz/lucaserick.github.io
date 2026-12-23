@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Lucas Erick | Portfólio</title>
+    <meta name="description" id="meta-description"
+        content="Portfólio de Lucas Erick em 3D: dirija um carro de F1 por uma ilha até os projetos, a experiência e o contato.">
+    <meta name="author" content="Lucas Erick">
+    <meta name="theme-color" content="#170338">
+    <meta name="color-scheme" content="dark">
+    <link rel="canonical" href="https://spptz.github.io/lucaserick.github.io/mundo/">
+    <link rel="icon" type="image/svg+xml" href="../img/logo.svg">
+    <link rel="alternate icon" type="image/png" href="../img/logo.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Lucas Erick | Portfólio em 3D">
+    <meta property="og:description" content="Dirija um carro de F1 por uma ilha até os projetos, a experiência e o contato.">
+    <meta property="og:image" content="https://spptz.github.io/lucaserick.github.io/img/og-mundo.jpg">
+
+    <!-- Idioma: mesma regra da página principal (?lang=xx > escolha salva > aparelho > inglês) -->
+    <script>
+        (function (h) {
+            h.classList.add('js');
+            var langs = ['pt', 'en', 'es', 'fr', 'de', 'it'];
+            var pick = function (v) {
+                v = String(v || '').toLowerCase().split('-')[0];
+                return langs.indexOf(v) > -1 ? v : null;
+            };
+            var lang = null;
+            try { lang = pick(new URLSearchParams(location.search).get('lang')); } catch (e) { }
+            if (!lang) { try { lang = pick(localStorage.getItem('lang')); } catch (e) { } }
+            if (!lang) {
+                var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+                for (var i = 0; i < prefs.length && !lang; i++) lang = pick(prefs[i]);
+            }
+            h.setAttribute('data-lang', lang || 'en');
+        })(document.documentElement);
+    </script>
+    <link rel="preload" href="../fonts/covered-by-your-grace.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="mundo.css">
+    <script src="textos.js" defer></script>
+    <script src="../js/i18n.js" defer></script>
+    <script type="module" src="mundo.js"></script>
+</head>
+
+<body class="is-intro">
+    <!-- Ícones (Font Awesome Free, CC BY 4.0) -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+        <symbol id="i-map" viewBox="0 0 576 512">
+            <path
+                d="M384 476.1L192 421.2V35.9L384 90.8v385.3zm32-1.2V88.4L543.1 37.5C558.9 31.2 576 42.8 576 59.8v335.1c0 9.8-6 18.6-15.1 22.3L416 474.8zM15.1 95.1L160 37.2v386.4L32.9 474.5C17.1 480.8 0 469.2 0 452.2V117.1c0-9.8 6-18.6 15.1-22.3z" />
+        </symbol>
+        <symbol id="i-globe" viewBox="0 0 512 512">
+            <path
+                d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z" />
+        </symbol>
+        <symbol id="i-xmark" viewBox="0 0 384 512">
+            <path
+                d="M55.1 73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L147.2 256 9.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192.5 301.3 329.9 438.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.8 256 375.1 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192.5 210.7 55.1 73.4z" />
+        </symbol>
+        <symbol id="i-envelope" viewBox="0 0 512 512">
+            <path
+                d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z" />
+        </symbol>
+        <symbol id="i-arrow-up-right-from-square" viewBox="0 0 512 512">
+            <path
+                d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l82.7 0-201.4 201.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3 448 192c0 17.7 14.3 32 32 32s32-14.3 32-32l0-160c0-17.7-14.3-32-32-32L320 0zM80 96C35.8 96 0 131.8 0 176L0 432c0 44.2 35.8 80 80 80l256 0c44.2 0 80-35.8 80-80l0-80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 80c0 8.8-7.2 16-16 16L80 448c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l80 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L80 96z" />
+        </symbol>
+        <symbol id="i-linkedin-in" viewBox="0 0 448 512">
+            <path
+                d="M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z" />
+        </symbol>
+        <symbol id="i-github" viewBox="0 0 512 512">
+            <path
+                d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z" />
+        </symbol>
+        <symbol id="i-whatsapp" viewBox="0 0 448 512">
+            <path
+                d="M380.9 97.1c-41.9-42-97.7-65.1-157-65.1-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480 117.7 449.1c32.4 17.7 68.9 27 106.1 27l.1 0c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6zM325.1 300.5c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6z" />
+        </symbol>
+        <symbol id="i-respawn" viewBox="0 0 512 512">
+            <path
+                d="M256 64c-56.8 0-107.9 24.7-143.1 64l47.1 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 192c-17.7 0-32-14.3-32-32L0 32C0 14.3 14.3 0 32 0S64 14.3 64 32l0 54.7C110.9 33.6 179.5 0 256 0 397.4 0 512 114.6 512 256S397.4 512 256 512c-87 0-163.9-43.4-210.1-109.7-10.1-14.5-6.6-34.4 7.9-44.6s34.4-6.6 44.6 7.9c34.8 49.8 92.4 82.3 157.6 82.3 106 0 192-86 192-192S362 64 256 64z" />
+        </symbol>
+        <symbol id="i-house" viewBox="0 0 512 512">
+            <path
+                d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272l16 0 0 176c0 35.3 28.7 64 64 64l288 0c35.3 0 64-28.7 64-64l0-176 16 0c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1l-224-208zM240 320l32 0c26.5 0 48 21.5 48 48l0 96-128 0 0-96c0-26.5 21.5-48 48-48z" />
+        </symbol>
+        <symbol id="i-gear" viewBox="0 0 512 512">
+            <path
+                d="M195.1 9.5C198.1-5.3 211.2-16 226.4-16l59.8 0c15.2 0 28.3 10.7 31.3 25.5L332 79.5c14.1 6 27.3 13.7 39.3 22.8l67.8-22.5c14.4-4.8 30.2 1.2 37.8 14.4l29.9 51.8c7.6 13.2 4.9 29.8-6.5 39.9L447 233.3c.9 7.4 1.3 15 1.3 22.7s-.5 15.3-1.3 22.7l53.4 47.5c11.4 10.1 14 26.8 6.5 39.9l-29.9 51.8c-7.6 13.1-23.4 19.2-37.8 14.4l-67.8-22.5c-12.1 9.1-25.3 16.7-39.3 22.8l-14.4 69.9c-3.1 14.9-16.2 25.5-31.3 25.5l-59.8 0c-15.2 0-28.3-10.7-31.3-25.5l-14.4-69.9c-14.1-6-27.2-13.7-39.3-22.8L73.5 432.3c-14.4 4.8-30.2-1.2-37.8-14.4L5.8 366.1c-7.6-13.2-4.9-29.8 6.5-39.9l53.4-47.5c-.9-7.4-1.3-15-1.3-22.7s.5-15.3 1.3-22.7L12.3 185.8c-11.4-10.1-14-26.8-6.5-39.9L35.7 94.1c7.6-13.2 23.4-19.2 37.8-14.4l67.8 22.5c12.1-9.1 25.3-16.7 39.3-22.8L195.1 9.5zM256.3 336a80 80 0 1 0 -.6-160 80 80 0 1 0 .6 160z" />
+        </symbol>
+        <symbol id="i-gamepad" viewBox="0 0 640 512">
+            <path
+                d="M448 64c106 0 192 86 192 192S554 448 448 448l-256 0C86 448 0 362 0 256S86 64 192 64l256 0zM192 176c-13.3 0-24 10.7-24 24l0 32-32 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l32 0 0 32c0 13.3 10.7 24 24 24s24-10.7 24-24l0-32 32 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-32 0 0-32c0-13.3-10.7-24-24-24zm240 96a32 32 0 1 0 0 64 32 32 0 1 0 0-64zm64-96a32 32 0 1 0 0 64 32 32 0 1 0 0-64z" />
+        </symbol>
+        <symbol id="i-trophy" viewBox="0 0 512 512">
+            <path
+                d="M144.3 0l224 0c26.5 0 48.1 21.8 47.1 48.2-.2 5.3-.4 10.6-.7 15.8l49.6 0c26.1 0 49.1 21.6 47.1 49.8-7.5 103.7-60.5 160.7-118 190.5-15.8 8.2-31.9 14.3-47.2 18.8-20.2 28.6-41.2 43.7-57.9 51.8l0 73.1 64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-192 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l64 0 0-73.1c-16-7.7-35.9-22-55.3-48.3-18.4-4.8-38.4-12.1-57.9-23.1-54.1-30.3-102.9-87.4-109.9-189.9-1.9-28.1 21-49.7 47.1-49.7l49.6 0c-.3-5.2-.5-10.4-.7-15.8-1-26.5 20.6-48.2 47.1-48.2zM101.5 112l-52.4 0c6.2 84.7 45.1 127.1 85.2 149.6-14.4-37.3-26.3-86-32.8-149.6zM380 256.8c40.5-23.8 77.1-66.1 83.3-144.8L411 112c-6.2 60.9-17.4 108.2-31 144.8z" />
+        </symbol>
+        <symbol id="i-clapper" viewBox="0 0 512 512">
+            <path
+                d="M448 64c2 0 3.9 .1 5.8 .3l-95.7 95.7 67.9 0 72-72c8.8 11 14 24.9 14 40l0 256c0 35.3-28.7 64-64 64L64 448c-35.3 0-64-28.7-64-64L0 128C0 92.7 28.7 64 64 64l70.1 0-96 96 67.9 0 95-95 1-1 92.1 0-96 96 67.9 0 95-95 1-1 86.1 0z" />
+        </symbol>
+        <symbol id="i-volume" viewBox="0 0 640 512">
+            <path
+                d="M533.6 32.5c-10.3-8.4-25.4-6.8-33.8 3.5s-6.8 25.4 3.5 33.8C557.5 113.8 592 180.8 592 256s-34.5 142.2-88.7 186.3c-10.3 8.4-11.8 23.5-3.5 33.8s23.5 11.8 33.8 3.5C598.5 426.7 640 346.2 640 256S598.5 85.2 533.6 32.5zM473.1 107c-10.3-8.4-25.4-6.8-33.8 3.5s-6.8 25.4 3.5 33.8C475.3 170.7 496 210.9 496 256s-20.7 85.3-53.2 111.8c-10.3 8.4-11.8 23.5-3.5 33.8s23.5 11.8 33.8 3.5c43.2-35.2 70.9-88.9 70.9-149s-27.7-113.8-70.9-149zm-60.5 74.5c-10.3-8.4-25.4-6.8-33.8 3.5s-6.8 25.4 3.5 33.8C393.1 227.6 400 241 400 256s-6.9 28.4-17.7 37.3c-10.3 8.4-11.8 23.5-3.5 33.8s23.5 11.8 33.8 3.5C434.1 312.9 448 286.1 448 256s-13.9-56.9-35.4-74.5zM80 352l48 0 134.1 119.2c6.4 5.7 14.6 8.8 23.1 8.8 19.2 0 34.8-15.6 34.8-34.8l0-378.4c0-19.2-15.6-34.8-34.8-34.8-8.5 0-16.7 3.1-23.1 8.8L128 160 80 160c-26.5 0-48 21.5-48 48l0 96c0 26.5 21.5 48 48 48z" />
+        </symbol>
+        <symbol id="i-mute" viewBox="0 0 576 512">
+            <path
+                d="M48 352l48 0 134.1 119.2c6.4 5.7 14.6 8.8 23.1 8.8 19.2 0 34.8-15.6 34.8-34.8l0-378.4c0-19.2-15.6-34.8-34.8-34.8-8.5 0-16.7 3.1-23.1 8.8L96 160 48 160c-26.5 0-48 21.5-48 48l0 96c0 26.5 21.5 48 48 48zM367 175c-9.4 9.4-9.4 24.6 0 33.9l47 47-47 47c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l47-47 47 47c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-47-47 47-47c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-47 47-47-47c-9.4-9.4-24.6-9.4-33.9 0z" />
+        </symbol>
+        <symbol id="i-bars" viewBox="0 0 448 512">
+            <path
+                d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z" />
+        </symbol>
+        <symbol id="i-keyboard" viewBox="0 0 576 512">
+            <path
+                d="M64 64C28.7 64 0 92.7 0 128L0 384c0 35.3 28.7 64 64 64l448 0c35.3 0 64-28.7 64-64l0-256c0-35.3-28.7-64-64-64L64 64zm16 64l32 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16zM64 240c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32zM176 128l32 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16zM160 240c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32zm16 80l224 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-224 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16zm80-176c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32zm16 80l32 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16zm80-80c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32zm16 80l32 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16zm80-80c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32zm16 80l32 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16z" />
+        </symbol>
+        <symbol id="i-mobile" viewBox="0 0 384 512">
+            <path
+                d="M16 64C16 28.7 44.7 0 80 0L304 0c35.3 0 64 28.7 64 64l0 384c0 35.3-28.7 64-64 64L80 512c-35.3 0-64-28.7-64-64L16 64zm64 0l0 304 224 0 0-304-224 0zM192 472c17.7 0 32-14.3 32-32s-14.3-32-32-32-32 14.3-32 32 14.3 32 32 32z" />
+        </symbol>
+        <symbol id="i-cup-largada" viewBox="0 0 512 512">
+            <path
+                d="M0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0zM288 96a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zM256 416c35.3 0 64-28.7 64-64 0-16.2-6-31.1-16-42.3l69.5-138.9c5.9-11.9 1.1-26.3-10.7-32.2s-26.3-1.1-32.2 10.7L261.1 288.2c-1.7-.1-3.4-.2-5.1-.2-35.3 0-64 28.7-64 64s28.7 64 64 64zM176 144a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zM96 288a32 32 0 1 0 0-64 32 32 0 1 0 0 64zm352-32a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z" />
+        </symbol>
+        <symbol id="i-cup-turista" viewBox="0 0 512 512">
+            <path
+                d="M512 96c0 50.2-59.1 125.1-84.6 155-3.8 4.4-9.4 6.1-14.5 5L320 256c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0c53 0 96 43 96 96s-43 96-96 96l-276.4 0c8.7-9.9 19.3-22.6 30-36.8 6.3-8.4 12.8-17.6 19-27.2L416 448c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0c-53 0-96-43-96-96s43-96 96-96l39.8 0c-21-31.5-39.8-67.7-39.8-96 0-53 43-96 96-96s96 43 96 96zM117.1 489.1c-3.8 4.3-7.2 8.1-10.1 11.3l-1.8 2-.2-.2c-6 4.6-14.6 4-20-1.8-25.2-27.4-85-97.9-85-148.4 0-53 43-96 96-96s96 43 96 96c0 30-21.1 67-43.5 97.9-10.7 14.7-21.7 28-30.8 38.5l-.6 .7zM128 352a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zM416 128a32 32 0 1 0 0-64 32 32 0 1 0 0 64z" />
+        </symbol>
+        <symbol id="i-cup-curioso" viewBox="0 0 512 512">
+            <path
+                d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z" />
+        </symbol>
+        <symbol id="i-cup-faxina" viewBox="0 0 576 512">
+            <path
+                d="M566.6 54.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192-34.7-34.7c-4.2-4.2-10-6.6-16-6.6-12.5 0-22.6 10.1-22.6 22.6l0 29.1 108.3 108.3 29.1 0c12.5 0 22.6-10.1 22.6-22.6 0-6-2.4-11.8-6.6-16l-34.7-34.7 192-192zM341.1 353.4L222.6 234.9c-42.7-3.7-85.2 11.7-115.8 42.3l-8 8c-22.3 22.3-34.8 52.5-34.8 84 0 6.8 7.1 11.2 13.2 8.2l51.1-25.5c5-2.5 9.5 4.1 5.4 7.9L7.3 473.4C2.7 477.6 0 483.6 0 489.9 0 502.1 9.9 512 22.1 512l173.3 0c38.8 0 75.9-15.4 103.4-42.8 30.6-30.6 45.9-73.1 42.3-115.8z" />
+        </symbol>
+        <symbol id="i-cup-strike" viewBox="0 0 512 512">
+            <path
+                d="M256 512a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM240 80a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM208 208a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zm-64-64a32 32 0 1 1 0 64 32 32 0 1 1 0-64z" />
+        </symbol>
+        <symbol id="i-cup-boom" viewBox="0 0 576 512">
+            <path
+                d="M480-16c6.9 0 13 4.4 15.2 10.9l13.5 40.4 40.4 13.5C555.6 51 560 57.1 560 64s-4.4 13-10.9 15.2l-40.4 13.5-13.5 40.4C493 139.6 486.9 144 480 144s-13-4.4-15.2-10.9l-13.5-40.4-40.4-13.5C404.4 77 400 70.9 400 64s4.4-13 10.9-15.2l40.4-13.5 13.5-40.4C467-11.6 473.1-16 480-16zM321.4 97.4c12.5-12.5 32.8-12.5 45.3 0l80 80c12.5 12.5 12.5 32.8 0 45.3l-10.9 10.9c7.9 22 12.2 45.7 12.2 70.5 0 114.9-93.1 208-208 208S32 418.9 32 304 125.1 96 240 96c24.7 0 48.5 4.3 70.5 12.3l10.9-10.9zM144 304c0-53 43-96 96-96 13.3 0 24-10.7 24-24s-10.7-24-24-24c-79.5 0-144 64.5-144 144 0 13.3 10.7 24 24 24s24-10.7 24-24z" />
+        </symbol>
+        <symbol id="i-cup-voo" viewBox="0 0 576 512">
+            <path
+                d="M372 143.9L172.7 40.2c-8-4.1-17.3-4.8-25.7-1.7l-41.1 15c-10.3 3.7-13.8 16.4-7.1 25L200.3 206.4 100.1 242.8 40 206.2c-6.2-3.8-13.8-4.5-20.7-2.1L3 210.1c-9.4 3.4-13.4 14.5-8.3 23.1l53.6 91.8c15.6 26.7 48.1 38.4 77.1 27.8l12.9-4.7 0 0 398.4-145c29.1-10.6 44-42.7 33.5-71.8s-42.7-44-71.8-33.5L372 143.9zM32.2 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l512 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-512 0z" />
+        </symbol>
+        <symbol id="i-cup-banho" viewBox="0 0 512 512">
+            <path
+                d="M410.6 124.1c20.7 15.6 46 30.7 74.2 34.5 13.1 1.8 25.2-7.5 27-20.6s-7.5-25.2-20.6-27c-15.9-2.1-33.2-11.3-51.7-25.2-38.4-29-90.5-29-129 0-24 18.1-40.7 26.3-54.5 26.3s-30.5-8.2-54.5-26.3c-38.4-29-90.5-29-129 0-18.5 13.9-35.8 23.1-51.7 25.2-13.1 1.8-22.4 13.8-20.6 27s13.8 22.4 27 20.6c28.2-3.8 53.6-18.9 74.2-34.5 21.3-16.1 49.9-16.1 71.2 0 24.2 18.3 52.3 35.9 83.4 35.9s59.1-17.7 83.4-35.9c21.3-16.1 49.9-16.1 71.2 0zm0 144c20.7 15.6 46 30.7 74.2 34.5 13.1 1.8 25.2-7.5 27-20.6s-7.5-25.2-20.6-27c-15.9-2.1-33.2-11.3-51.7-25.2-38.4-29-90.5-29-129 0-24 18.1-40.7 26.3-54.5 26.3s-30.5-8.2-54.5-26.3c-38.4-29-90.5-29-129 0-18.5 13.9-35.8 23.1-51.7 25.2-13.1 1.7-22.4 13.8-20.6 27s13.8 22.4 27 20.6c28.2-3.8 53.6-18.9 74.2-34.5 21.3-16.1 49.9-16.1 71.2 0 24.2 18.3 52.3 35.9 83.4 35.9s59.1-17.7 83.4-35.9c21.3-16.1 49.9-16.1 71.2 0zm-71.2 144c21.3-16.1 49.9-16.1 71.2 0 20.7 15.6 46 30.7 74.2 34.5 13.1 1.8 25.2-7.5 27-20.6s-7.5-25.2-20.6-27c-15.9-2.1-33.2-11.3-51.7-25.2-38.4-29-90.5-29-129 0-24 18.1-40.7 26.3-54.5 26.3s-30.5-8.2-54.5-26.3c-38.4-29-90.5-29-129 0-18.5 13.9-35.8 23.1-51.7 25.2-13.1 1.8-22.4 13.8-20.6 27s13.8 22.4 27 20.6c28.2-3.8 53.6-18.9 74.2-34.5 21.3-16.1 49.9-16.1 71.2 0 24.2 18.3 52.3 35.9 83.4 35.9s59.1-17.7 83.4-35.9z" />
+        </symbol>
+        <symbol id="i-cup-volta" viewBox="0 0 448 512">
+            <path
+                d="M32 0C49.7 0 64 14.3 64 32l0 16 69-17.2c38.1-9.5 78.3-5.1 113.5 12.5 46.3 23.2 100.8 23.2 147.1 0l9.6-4.8C423.8 28.1 448 43.1 448 66.1l0 279.7c0 13.3-8.3 25.3-20.8 30l-34.7 13c-46.2 17.3-97.6 14.6-141.7-7.4-37.9-19-81.4-23.7-122.5-13.4L64 384 64 480c0 17.7-14.3 32-32 32S0 497.7 0 480L0 32C0 14.3 14.3 0 32 0zM64 187.1l64-13.9 0 65.5-64 13.9 0 65.5 48.8-12.2c5.1-1.3 10.1-2.4 15.2-3.3l0-63.9 38.9-8.4c8.3-1.8 16.7-2.5 25.1-2.1l0-64c13.6 .4 27.2 2.6 40.4 6.4l23.6 6.9 0 66.7-41.7-12.3c-7.3-2.1-14.8-3.4-22.3-3.8l0 71.4c21.8 1.9 43.3 6.7 64 14.4l0-69.8 22.7 6.7c13.5 4 27.3 6.4 41.3 7.4l0-64.2c-7.8-.8-15.6-2.3-23.2-4.5l-40.8-12 0-62c-13-3.8-25.8-8.8-38.2-15-8.2-4.1-16.9-7-25.8-8.8l0 72.4c-13-.4-26 .8-38.7 3.6l-25.3 5.5 0-75.2-64 16 0 73.1zM320 335.7c16.8 1.5 33.9-.7 50-6.8l14-5.2 0-71.7-7.9 1.8c-18.4 4.3-37.3 5.7-56.1 4.5l0 77.4zm64-149.4l0-70.8c-20.9 6.1-42.4 9.1-64 9.1l0 69.4c13.9 1.4 28 .5 41.7-2.6l22.3-5.2z" />
+        </symbol>
+        <symbol id="i-cup-ouro" viewBox="0 0 448 512">
+            <path
+                d="M224.3 128L139.7-12.9c-6.5-10.8-20.1-14.7-31.3-9.1L21.8 21.3C9.9 27.2 5.1 41.6 11 53.5L80.6 192.6c-30.1 33.9-48.3 78.5-48.3 127.4 0 106 86 192 192 192s192-86 192-192c0-48.9-18.3-93.5-48.3-127.4L437.6 53.5c5.9-11.9 1.1-26.3-10.7-32.2L340.2-22.1c-11.2-5.6-24.9-1.6-31.3 9.1L224.3 128zm30.8 142.5c1.4 2.8 4 4.7 7 5.1l50.1 7.3c7.7 1.1 10.7 10.5 5.2 16l-36.3 35.4c-2.2 2.2-3.2 5.2-2.7 8.3l8.6 49.9c1.3 7.6-6.7 13.5-13.6 9.9l-44.8-23.6c-2.7-1.4-6-1.4-8.7 0l-44.8 23.6c-6.9 3.6-14.9-2.2-13.6-9.9l8.6-49.9c.5-3-.5-6.1-2.7-8.3l-36.3-35.4c-5.6-5.4-2.5-14.8 5.2-16l50.1-7.3c3-.4 5.7-2.4 7-5.1l22.4-45.4c3.4-7 13.3-7 16.8 0l22.4 45.4z" />
+        </symbol>
+        <symbol id="i-cup-cafe" viewBox="0 0 576 512">
+            <path
+                d="M152-16c-13.3 0-24 10.7-24 24 0 38.9 23.4 59.4 39.1 73.1l1.1 1c16.3 14.3 23.8 21.8 23.8 37.9 0 13.3 10.7 24 24 24s24-10.7 24-24c0-38.9-23.4-59.4-39.1-73.1l-1.1-1C183.5 31.7 176 24.1 176 8 176-5.3 165.3-16 152-16zM96 192c-17.7 0-32 14.3-32 32l0 192c0 53 43 96 96 96l192 0c41.8 0 77.4-26.7 90.5-64l5.5 0c70.7 0 128-57.3 128-128S518.7 192 448 192L96 192zM448 384l0-128c35.3 0 64 28.7 64 64s-28.7 64-64 64zM288 8c0-13.3-10.7-24-24-24S240-5.3 240 8c0 38.9 23.4 59.4 39.1 73.1l1.1 1c16.3 14.3 23.8 21.8 23.8 37.9 0 13.3 10.7 24 24 24s24-10.7 24-24c0-38.9-23.4-59.4-39.1-73.1l-1.1-1C295.5 31.7 288 24.1 288 8z" />
+        </symbol>
+        <symbol id="i-cup-farol" viewBox="0 0 448 512">
+            <path
+                d="M209.7 3.4c9-4.5 19.6-4.5 28.6 0l160 80c15.8 7.9 22.2 27.1 14.3 42.9-5.6 11.2-16.9 17.7-28.6 17.7l0 80c0 17.7-14.3 32-32 32l-13 0 32 192 45 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 512c-17.7 0-32-14.3-32-32s14.3-32 32-32l45 0 32-192-13 0c-17.7 0-32-14.3-32-32l0-80c-11.7 0-23-6.5-28.6-17.7-7.9-15.8-1.5-35 14.3-42.9l160-80zM310.7 448l-86.7-61.9-86.7 61.9 173.4 0zm-153-192l-3.5 21.2 69.9 49.9 69.9-49.9-3.5-21.2-132.7 0zm-12.3 73.9l-10.1 60.6 47.5-33.9-37.4-26.7zm119.9 26.7l47.5 33.9-10.1-60.6-37.4 26.7zM152 128c-13.3 0-24 10.7-24 24s10.7 24 24 24l144 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-144 0z" />
+        </symbol>
+        <symbol id="i-lock" viewBox="0 0 384 512">
+            <path
+                d="M128 96l0 64 128 0 0-64c0-35.3-28.7-64-64-64s-64 28.7-64 64zM64 160l0-64C64 25.3 121.3-32 192-32S320 25.3 320 96l0 64c35.3 0 64 28.7 64 64l0 224c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 224c0-35.3 28.7-64 64-64z" />
+        </symbol>
+    </svg>
+
+    <canvas id="mundo" class="world" aria-hidden="true"></canvas>
+
+    <header class="top">
+        <a class="back" href="../index.html">
+            <img src="../img/logo.svg" alt="Lucas Erick" width="21" height="26">
+            <span data-i18n="world.classic">Versão clássica</span>
+        </a>
+        <p class="lap" id="lap" hidden>
+            <b id="lap-time">0:00.00</b>
+            <span id="lap-note"></span>
+        </p>
+        <button type="button" class="tool" id="menu-button" aria-expanded="false" aria-controls="panel" aria-label="Menu"
+            data-i18n-attr="aria-label:world.menu">
+            <svg class="icon" aria-hidden="true">
+                <use href="#i-bars" />
+            </svg>
+        </button>
+        <button type="button" class="tool" id="map-button" aria-expanded="false" aria-controls="map" aria-label="Mapa"
+            data-i18n-attr="aria-label:world.map">
+            <svg class="icon" aria-hidden="true">
+                <use href="#i-map" />
+            </svg>
+        </button>
+        <button type="button" class="tool tool--respawn" data-respawn aria-label="Reposicionar"
+            data-i18n-attr="aria-label:opt.respawn">
+            <svg class="icon" aria-hidden="true">
+                <use href="#i-respawn" />
+            </svg>
+            <span data-i18n="opt.respawn">Reposicionar</span>
+            <kbd>R</kbd>
+        </button>
+        <button type="button" class="tool" data-sound aria-pressed="true" aria-label="Ligar ou desligar o som"
+            data-i18n-attr="aria-label:world.mute">
+            <svg class="icon" aria-hidden="true">
+                <use href="#i-volume" />
+            </svg>
+        </button>
+        <div class="lang" id="lang">
+            <button type="button" class="lang__btn" id="lang-btn" aria-expanded="false" aria-controls="lang-menu"
+                aria-label="Idioma: Português">
+                <svg class="icon" aria-hidden="true">
+                    <use href="#i-globe" />
+                </svg>
+                <span id="lang-code" aria-hidden="true">PT</span>
+            </button>
+            <ul class="lang__menu" id="lang-menu" hidden>
+                <li><button type="button" data-lang="pt" lang="pt-BR">Português</button></li>
+                <li><button type="button" data-lang="en" lang="en">English</button></li>
+                <li><button type="button" data-lang="es" lang="es">Español</button></li>
+                <li><button type="button" data-lang="fr" lang="fr">Français</button></li>
+                <li><button type="button" data-lang="de" lang="de">Deutsch</button></li>
+                <li><button type="button" data-lang="it" lang="it">Italiano</button></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Fichas: aparecem quando o carro para na área de cada item (id = área em areas.js).
+         As chaves data-i18n são as mesmas da página principal. -->
+    <main class="cards" id="cards" aria-live="polite">
+        <article class="card" id="card-sobre" hidden>
+            <h2 data-i18n="about.title">Sobre mim</h2>
+            <p data-i18n="about.p1">Estudante de <strong>Engenharia de Software</strong> na <strong>PUC Minas</strong>. Sou um desenvolvedor focado em criar soluções robustas com <strong class="hl">C#</strong>, <strong class="hl">Java</strong> e <strong class="hl">.NET</strong>, unindo rigor técnico à eficiência de processos.</p>
+            <p data-i18n="about.p2">Com vivência nos setores de tecnologia e mineração, possuo sólida base em programação e metodologias ágeis. Busco usar meu conhecimento técnico para impulsionar a inovação, resolver desafios complexos e impactar positivamente as organizações, sempre com foco no aprendizado contínuo.</p>
+        </article>
+
+        <article class="card" id="card-vintem" hidden>
+            <h2>Vintém Bank</h2>
+            <p data-i18n="projects.4.text">Banco digital fictício com Pix, transferências e extrato. API em Java e Spring Boot com transações atômicas, controle de concorrência e testes automatizados.</p>
+            <ul class="tags"><li>Java 21</li><li>Spring Boot</li><li>React</li><li>TypeScript</li><li>MySQL</li></ul>
+            <a class="go" href="https://github.com/spptz/vintem-bank" target="_blank" rel="noopener noreferrer"><span
+                    data-i18n="world.github">Ver no GitHub</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right-from-square" /></svg></a>
+        </article>
+
+        <article class="card" id="card-reservasja" hidden>
+            <h2>ReservasJá</h2>
+            <p data-i18n="projects.3.text">Sistema desenvolvido para modernizar e escalar o processo de aluguel de quartos na Península de Maraú, transformando residências locais em hospedagem organizada. </p>
+            <ul class="tags"><li>Java</li><li>.js</li><li>HTML</li><li>CSS</li></ul>
+            <a class="go" href="https://github.com/spptz/ReservasJa" target="_blank" rel="noopener noreferrer"><span
+                    data-i18n="world.github">Ver no GitHub</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right-from-square" /></svg></a>
+        </article>
+
+        <article class="card" id="card-financeiro" hidden>
+            <h2 data-i18n="projects.1.title">Controle Financeiro</h2>
+            <p data-i18n="projects.1.text">Aplicação para gestão financeira com API em Java e Spring Boot, persistência em MySQL e interface responsiva.</p>
+            <ul class="tags"><li>Java25</li><li>Spring Boot</li><li>MySQL</li><li>.JS</li></ul>
+            <a class="go" href="https://github.com/spptz/personal-finance-tracker" target="_blank" rel="noopener noreferrer"><span
+                    data-i18n="world.github">Ver no GitHub</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right-from-square" /></svg></a>
+        </article>
+
+        <article class="card" id="card-pitstop" hidden>
+            <h2>Grand Prix PitStop Manager</h2>
+            <p data-i18n="projects.2.text">Sistema de telemetria e logística de boxes com C# e .NET, voltado para análise e tomada de decisão em tempo real.</p>
+            <ul class="tags"><li>C#</li><li>.NET</li></ul>
+            <a class="go" href="https://github.com/spptz/Grand-Prix-Pitstop-Manager" target="_blank" rel="noopener noreferrer"><span
+                    data-i18n="world.github">Ver no GitHub</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right-from-square" /></svg></a>
+        </article>
+
+        <article class="card" id="card-usiminas" hidden>
+            <h2>Usiminas</h2>
+            <p class="card__sub"><b data-i18n="exp.itIntern">Estagiário de TI</b><br><span data-i18n="exp.1.date">Out 2026 – Presente</span></p>
+            <ul class="notes">
+                <li data-i18n="exp.1.n1"><b>Automação de Processos:</b> Automação de rotinas da área de Recursos Humanos.</li>
+                <li data-i18n="exp.1.n2"><b>Desenvolvimento em Python:</b> Criação de scripts para executar essas automações.</li>
+                <li data-i18n="exp.1.n3"><b>Análise de Dados:</b> Análise dos dados do setor de RH.</li>
+            </ul>
+        </article>
+
+        <article class="card" id="card-strata" hidden>
+            <h2>Strata Engenharia</h2>
+            <p class="card__sub"><b data-i18n="exp.2.role">Estagiário de Desenvolvimento de Software</b><br><span data-i18n="exp.2.date">Mar 2026 – Jul 2026</span></p>
+            <ul class="notes">
+                <li data-i18n="exp.2.n1"><b>Interface:</b> Reestruturação da interface do TOTVS RM utilizado pela empresa.</li>
+                <li data-i18n="exp.2.n2"><b>Desenvolvimento:</b> Programação de funções em TypeScript.</li>
+                <li data-i18n="exp.2.n3"><b>Gestão de Dados:</b> Gerenciamento dos dados do TOTVS RM com MySQL.</li>
+            </ul>
+        </article>
+
+        <article class="card" id="card-sotreq" hidden>
+            <h2>Sotreq S/A</h2>
+            <p class="card__sub"><b data-i18n="exp.3.role">Estagiário de Engenharia</b><br><span data-i18n="exp.3.date">Abr 2025 – Mar 2026</span></p>
+            <ul class="notes">
+                <li data-i18n="exp.3.n1"><b>Desenvolvimento Low-Code:</b> Criação de aplicativo em Power Apps para rastreamento de amostras.</li>
+                <li data-i18n="exp.3.n2"><b>Otimização de Processos:</b> Redução de 30% no tempo de entrega e melhoria no workflow.</li>
+                <li data-i18n="exp.3.n3"><b>Gestão de Dados:</b> Análise, atualização e garantia de integridade de bancos de dados técnicos.</li>
+            </ul>
+        </article>
+
+        <article class="card" id="card-arcelor" hidden>
+            <h2>Arcelormittal Sistemas</h2>
+            <p class="card__sub"><b data-i18n="exp.itIntern">Estagiário de TI</b><br><span data-i18n="exp.4.date">Fev 2023 – Fev 2024</span></p>
+            <ul class="notes">
+                <li data-i18n="exp.4.n1"><b>Suporte e Infra:</b> Manutenção de estações via SCCM e Windows 10/11.</li>
+                <li data-i18n="exp.4.n2"><b>Gestão de Acessos:</b> Administração de usuários no Active Directory.</li>
+                <li data-i18n="exp.4.n3"><b>Processos:</b> Gestão de chamados via ServiceNow e suporte técnico especializado.</li>
+            </ul>
+        </article>
+
+        <article class="card" id="card-educacao" hidden>
+            <h2 data-i18n="edu.title">Trajetória acadêmica</h2>
+            <ul class="notes">
+                <li><b data-i18n="edu.1.title">Bacharelado em Engenharia de Software</b><br><span>PUC Minas</span>, <span data-i18n="edu.1.date">2024 – Presente</span></li>
+                <li><b data-i18n="edu.2.title">Bacharelado em Ciência da Computação</b><br><span>PUC Minas</span>, <span>2022 – 2024</span></li>
+                <li><b data-i18n="edu.3.title">Inglês Fluente</b><br><span data-i18n="edu.3.org">Flórida, Estados Unidos</span>, <span data-i18n="edu.3.date">2009 – Presente</span></li>
+            </ul>
+        </article>
+
+        <article class="card" id="card-email" hidden>
+            <h2 data-i18n="contact.email">E-mail</h2>
+            <a class="go" href="mailto:lucaserick179@outlook.com"><span>lucaserick179@outlook.com</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right-from-square" /></svg></a>
+        </article>
+
+        <article class="card" id="card-linkedin" hidden>
+            <h2>LinkedIn</h2>
+            <a class="go" href="https://linkedin.com/in/lukkstw" target="_blank" rel="noopener noreferrer"><span>linkedin.com/in/lukkstw</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right-from-square" /></svg></a>
+        </article>
+
+        <article class="card" id="card-whatsapp" hidden>
+            <h2>WhatsApp</h2>
+            <a class="go" href="https://wa.me/5531995382758" target="_blank" rel="noopener noreferrer"><span data-i18n="contact.whatsapp">Enviar mensagem</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right-from-square" /></svg></a>
+        </article>
+
+        <article class="card" id="card-github" hidden>
+            <h2>GitHub</h2>
+            <a class="go" href="https://github.com/spptz" target="_blank" rel="noopener noreferrer"><span>github.com/spptz</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right-from-square" /></svg></a>
+        </article>
+    </main>
+
+    <p class="hint" id="hint">
+        <span class="hint__keys" data-i18n="world.hintKeys">Dirija com as setas ou WASD. Shift é o turbo, espaço pula.</span>
+        <span class="hint__touch" data-i18n="world.hintTouch">Arraste em volta do carro</span>
+    </p>
+
+    <!-- Atalhos: levam o carro direto para cada área -->
+    <nav class="zones" id="zones" aria-label="Seções" data-i18n-attr="aria-label:nav.sections">
+        <button type="button" data-zone="inicio" aria-current="true" data-i18n="world.start">Início</button>
+        <button type="button" data-zone="projetos" data-i18n="nav.projects">Projetos</button>
+        <button type="button" data-zone="experiencia" data-i18n="nav.experience">Experiência</button>
+        <button type="button" data-zone="competencias" data-i18n="nav.skills">Competências</button>
+        <button type="button" data-zone="educacao" data-i18n="nav.education">Educação</button>
+        <button type="button" data-zone="contacto" data-i18n="nav.contact">Contato</button>
+        <button type="button" data-zone="pista" data-i18n="world.track">Pista</button>
+        <button type="button" data-zone="boliche" data-i18n="world.bowling">Boliche</button>
+    </nav>
+
+    <!-- Rótulos dos pontos de interação (pontos.js) e avisos de conquista (menu.js) -->
+    <div class="spots" id="spots"></div>
+    <div class="toasts" id="toasts" role="status"></div>
+    <div class="result" id="result" role="status" hidden></div>
+
+    <!-- Celular: o que dá para fazer agora, grande e perto do polegar. O direcional é o anel no chão (direcional.js). -->
+    <div class="prompt">
+        <button type="button" class="prompt__use" id="use" data-i18n="key.use">Interagir</button>
+        <button type="button" class="prompt__respawn" data-respawn data-i18n="opt.respawn">Reposicionar</button>
+    </div>
+
+    <!-- Mapa da ilha: os pontos também servem de atalho -->
+    <div class="map" id="map" role="dialog" aria-label="Mapa" data-i18n-attr="aria-label:world.map" hidden>
+        <div class="map__sheet">
+            <canvas id="map-image" aria-hidden="true"></canvas>
+            <span class="map__car" id="map-car" aria-hidden="true"></span>
+            <button type="button" data-zone="inicio"><span data-i18n="world.start">Início</span></button>
+            <button type="button" data-zone="projetos"><span data-i18n="nav.projects">Projetos</span></button>
+            <button type="button" data-zone="experiencia"><span data-i18n="nav.experience">Experiência</span></button>
+            <button type="button" data-zone="competencias"><span data-i18n="nav.skills">Competências</span></button>
+            <button type="button" data-zone="educacao"><span data-i18n="nav.education">Educação</span></button>
+            <button type="button" data-zone="contacto"><span data-i18n="nav.contact">Contato</span></button>
+            <button type="button" data-zone="pista"><span data-i18n="world.track">Pista</span></button>
+            <button type="button" data-zone="boliche"><span data-i18n="world.bowling">Boliche</span></button>
+            <button type="button" class="map__close" id="map-close" aria-label="Fechar"
+                data-i18n-attr="aria-label:world.close">
+                <svg class="icon" aria-hidden="true">
+                    <use href="#i-xmark" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Menu -->
+    <div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Menu" data-i18n-attr="aria-label:world.menu" hidden>
+        <div class="panel__box">
+            <div class="panel__tabs" role="tablist">
+                <button type="button" role="tab" id="tab-home" aria-controls="page-home" aria-selected="true" aria-label="Início"
+                    data-i18n-attr="aria-label:menu.home" data-tab="home">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="#i-house" />
+                    </svg>
+                </button>
+                <button type="button" role="tab" id="tab-options" aria-controls="page-options" aria-selected="false" aria-label="Opções"
+                    data-i18n-attr="aria-label:menu.options" data-tab="options">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="#i-gear" />
+                    </svg>
+                </button>
+                <button type="button" role="tab" id="tab-controls" aria-controls="page-controls" aria-selected="false" aria-label="Controles"
+                    data-i18n-attr="aria-label:menu.controls" data-tab="controls">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="#i-gamepad" />
+                    </svg>
+                </button>
+                <button type="button" role="tab" id="tab-trophies" aria-controls="page-trophies" aria-selected="false" aria-label="Conquistas"
+                    data-i18n-attr="aria-label:menu.trophies" data-tab="trophies">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="#i-trophy" />
+                    </svg>
+                </button>
+                <button type="button" role="tab" id="tab-behind" aria-controls="page-behind" aria-selected="false" aria-label="Bastidores"
+                    data-i18n-attr="aria-label:menu.behind" data-tab="behind">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="#i-clapper" />
+                    </svg>
+                </button>
+                <button type="button" class="panel__close" id="panel-close" aria-label="Fechar" data-i18n-attr="aria-label:world.close">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="#i-xmark" />
+                    </svg>
+                </button>
+            </div>
+            <img class="panel__picture" id="panel-picture" src="fotos/home.jpg" alt="" width="640" height="800" loading="lazy">
+
+            <section class="panel__page" role="tabpanel" id="page-home" aria-labelledby="tab-home">
+                <h2 data-i18n="home.title">Mundo do Lucas</h2>
+                <p data-i18n="home.p1">Oi! Eu sou o <b>Lucas Erick</b>, estudante de Engenharia de Software na <b>PUC Minas</b> e desenvolvedor.</p>
+                <p data-i18n="home.p2">Esta ilha é o meu portfólio. Dirija por ela para conhecer meus projetos, minha experiência e um ou outro segredo.</p>
+                <p data-i18n="home.p3">Pode bater em tudo. As coisas voltam para o lugar.</p>
+                <p class="panel__links">
+                    <a class="go" href="mailto:lucaserick179@outlook.com" data-i18n="home.talk">Fale comigo</a>
+                    <a href="../index.html" data-i18n="world.classic">Versão clássica</a>
+                </p>
+            </section>
+
+            <section class="panel__page" role="tabpanel" id="page-options" aria-labelledby="tab-options" hidden>
+                <h2 data-i18n="menu.options">Opções</h2>
+                <div class="options">
+                    <div><label for="lang-pick" data-i18n="lang.label">Idioma</label>
+                        <select id="lang-pick">
+                            <option value="pt" lang="pt-BR">Português</option>
+                            <option value="en" lang="en">English</option>
+                            <option value="es" lang="es">Español</option>
+                            <option value="fr" lang="fr">Français</option>
+                            <option value="de" lang="de">Deutsch</option>
+                            <option value="it" lang="it">Italiano</option>
+                        </select></div>
+                    <div><span data-i18n="opt.sound">Som</span><button type="button" data-option="sound"></button></div>
+                    <div><span data-i18n="opt.music">Música</span><button type="button" data-option="music"></button></div>
+                    <div><span data-i18n="opt.quality">Qualidade</span><button type="button" data-option="quality"></button></div>
+                    <div><span data-i18n="opt.time">Hora do dia</span><button type="button" data-option="time"></button></div>
+                    <div><span data-i18n="opt.stuck">Fiquei preso!</span><button type="button" data-option="respawn" data-i18n="opt.respawn">Reposicionar</button></div>
+                    <div><span data-i18n="opt.wipe">Conquistas e tempos</span><button type="button" data-option="reset"></button></div>
+                </div>
+            </section>
+
+            <section class="panel__page" role="tabpanel" id="page-controls" aria-labelledby="tab-controls" hidden>
+                <h2 data-i18n="menu.controls">Controles</h2>
+                <div class="ways" role="group">
+                    <button type="button" data-way="keyboard" aria-pressed="true"><svg class="icon" aria-hidden="true">
+                            <use href="#i-keyboard" />
+                        </svg><span data-i18n="key.keyboard">Teclado</span></button>
+                    <button type="button" data-way="touch" aria-pressed="false"><svg class="icon" aria-hidden="true">
+                            <use href="#i-mobile" />
+                        </svg><span data-i18n="key.touch">Toque</span></button>
+                    <button type="button" data-way="pad" aria-pressed="false"><svg class="icon" aria-hidden="true">
+                            <use href="#i-gamepad" />
+                        </svg><span data-i18n="key.pad">Controle</span></button>
+                </div>
+                <dl class="keys" data-way-page="keyboard">
+                    <div><dt><kbd>WASD</kbd> <span data-i18n="key.or">ou</span> <kbd data-i18n="key.arrows">Setas</kbd></dt>
+                        <dd data-i18n="key.move">Dirigir</dd></div>
+                    <div><dt><kbd>Shift</kbd></dt>
+                        <dd data-i18n="key.boost">Turbo</dd></div>
+                    <div><dt><kbd data-i18n="key.space">Espaço</kbd></dt>
+                        <dd data-i18n="key.jump">Pular</dd></div>
+                    <div><dt><kbd>Ctrl</kbd> <span data-i18n="key.or">ou</span> <kbd>B</kbd></dt>
+                        <dd data-i18n="key.brake">Frear e derrapar</dd></div>
+                    <div><dt><kbd>Enter</kbd></dt>
+                        <dd data-i18n="key.use">Interagir</dd></div>
+                    <div><dt><kbd>M</kbd></dt>
+                        <dd data-i18n="world.map">Mapa</dd></div>
+                    <div><dt><kbd>R</kbd></dt>
+                        <dd data-i18n="key.respawn">Reposicionar</dd></div>
+                    <div><dt><kbd>L</kbd></dt>
+                        <dd data-i18n="key.sound">Som</dd></div>
+                    <div><dt><kbd>H</kbd></dt>
+                        <dd data-i18n="key.horn">Buzina</dd></div>
+                    <div><dt><kbd data-i18n="key.drag">Arrastar</kbd></dt>
+                        <dd data-i18n="key.look">Mover a câmera</dd></div>
+                    <div><dt><kbd data-i18n="key.scroll">Roda do mouse</kbd></dt>
+                        <dd data-i18n="key.zoom">Aproximar</dd></div>
+                </dl>
+                <dl class="keys" data-way-page="touch" hidden>
+                    <div><dt><kbd data-i18n="touch.move">Arraste em volta do carro</kbd></dt>
+                        <dd data-i18n="key.move">Dirigir</dd></div>
+                    <div><dt><kbd data-i18n="touch.back">Arraste atrás do carro</kbd></dt>
+                        <dd data-i18n="key.reverse">Dar ré</dd></div>
+                    <div><dt><kbd data-i18n="touch.jump">Toque no carro</kbd></dt>
+                        <dd data-i18n="key.jump">Pular</dd></div>
+                    <div><dt><kbd data-i18n="touch.boost">Segundo dedo na tela</kbd></dt>
+                        <dd data-i18n="key.boost">Turbo</dd></div>
+                    <div><dt><kbd data-i18n="touch.use">Botão que surge embaixo</kbd></dt>
+                        <dd data-i18n="key.use">Interagir</dd></div>
+                    <div><dt><kbd data-i18n="touch.look">Pinça com dois dedos</kbd></dt>
+                        <dd data-i18n="key.look">Mover a câmera</dd></div>
+                    <div><dt><kbd data-i18n="touch.stuck">Nas opções deste menu</kbd></dt>
+                        <dd data-i18n="key.respawn">Reposicionar</dd></div>
+                </dl>
+                <dl class="keys" data-way-page="pad" hidden>
+                    <div><dt><kbd data-i18n="pad.stick">Analógico esquerdo</kbd></dt>
+                        <dd data-i18n="key.move">Dirigir</dd></div>
+                    <div><dt><kbd data-i18n="pad.triggers">Gatilhos</kbd></dt>
+                        <dd data-i18n="pad.gas">Acelerar e dar ré</dd></div>
+                    <div><dt><kbd>X</kbd></dt>
+                        <dd data-i18n="key.boost">Turbo</dd></div>
+                    <div><dt><kbd>A</kbd></dt>
+                        <dd data-i18n="key.jump">Pular</dd></div>
+                    <div><dt><kbd>B</kbd></dt>
+                        <dd data-i18n="key.brake">Frear e derrapar</dd></div>
+                    <div><dt><kbd>Y</kbd></dt>
+                        <dd data-i18n="key.use">Interagir</dd></div>
+                    <div><dt><kbd>LB</kbd></dt>
+                        <dd data-i18n="key.respawn">Reposicionar</dd></div>
+                </dl>
+            </section>
+
+            <section class="panel__page" role="tabpanel" id="page-trophies" aria-labelledby="tab-trophies" hidden>
+                <h2><span data-i18n="menu.trophies">Conquistas</span> <small id="trophy-count"></small></h2>
+                <ul class="trophies" id="trophies"></ul>
+            </section>
+
+            <section class="panel__page" role="tabpanel" id="page-behind" aria-labelledby="tab-behind" hidden>
+                <h2 data-i18n="menu.behind">Bastidores</h2>
+                <p data-i18n="back.p1">Tudo aqui roda no seu navegador, sem instalar nada.</p>
+                <h3>Three.js e cannon-es</h3>
+                <p data-i18n="back.p2"><a href="https://threejs.org" target="_blank" rel="noopener noreferrer">Three.js</a> desenha a ilha e <a href="https://github.com/pmndrs/cannon-es" target="_blank" rel="noopener noreferrer">cannon-es</a> calcula a física: suspensão, batidas e tudo o que cai. Sem framework e sem servidor.</p>
+                <h3 data-i18n="back.code">Feito de código</h3>
+                <p data-i18n="back.p3">Não há modelos 3D nem arquivos de áudio. Grama, árvores, água, carro e sons são gerados por código na hora.</p>
+                <h3 data-i18n="back.thanks">Inspiração</h3>
+                <p data-i18n="back.p4">Dirigir por um portfólio é uma ideia do <a href="https://bruno-simon.com" target="_blank" rel="noopener noreferrer">Bruno Simon</a>. Este mundo é a minha versão, com código e modelos próprios, e um agradecimento.</p>
+                <p class="panel__links"><a class="go" href="https://github.com/spptz/lucaserick.github.io" target="_blank" rel="noopener noreferrer" data-i18n="back.repo">Ver o código no GitHub</a></p>
+            </section>
+        </div>
+    </div>
+
+    <!-- Entrada: o anel de luz e o mundo são desenhados no canvas -->
+    <button type="button" class="start" id="start">
+        <span class="start__text">
+            <svg class="start__arrow" viewBox="0 0 90 44" aria-hidden="true">
+                <path d="M86 12C62 2 32 6 11 30M9 10l1 21 20-4" />
+            </svg>
+            <span class="start__click" data-i18n="world.begin">Clique para começar</span>
+            <span class="start__tap" data-i18n="world.beginTap">Toque para começar</span>
+        </span>
+    </button>
+    <button type="button" class="start-sound" data-sound aria-pressed="true" aria-label="Ligar ou desligar o som"
+        data-i18n-attr="aria-label:world.mute">
+        <svg class="icon" aria-hidden="true">
+            <use href="#i-volume" />
+        </svg>
+    </button>
+
+    <!-- Textos usados só dentro do 3D -->
+    <div hidden>
+        <span id="t-restack" data-i18n="world.restack">Empilhar de novo</span>
+        <span id="t-knock" data-i18n="world.knock">Pode derrubar</span>
+    </div>
+
+    <p class="sr-only" role="status" data-i18n="world.loading">Carregando o mundo</p>
+    <p class="failed"><span data-i18n="world.no3d">Este navegador não conseguiu abrir o 3D.</span>
+        <a href="../index.html" data-i18n="world.classic">Versão clássica</a></p>
+    <noscript>
+        <p class="failed" style="display:grid"><a href="../index.html">Versão clássica</a></p>
+    </noscript>
+</body>
+
+</html>

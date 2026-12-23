@@ -1,0 +1,1529 @@
+/* Lucas Erick | Portfólio em 3D. A cena está em mundo.js; aqui fica só a interface por cima dela. */
+@font-face {
+    font-family: "Archivo";
+    src: url("../fonts/archivo.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "IBM Plex Sans";
+    src: url("../fonts/ibm-plex-sans-400.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "IBM Plex Sans";
+    src: url("../fonts/ibm-plex-sans-600.woff2") format("woff2");
+    font-weight: 600;
+    font-display: swap;
+}
+
+/* letra de mão da entrada */
+@font-face {
+    font-family: "Covered By Your Grace";
+    src: url("../fonts/covered-by-your-grace.woff2") format("woff2");
+    font-display: swap;
+}
+
+:root {
+    --violet: #170338;
+    --ink: #141417;
+    --text: #F4F4F6;
+    --soft: #B9B9C4;
+    --line: #3A3A44;
+    --cyan: #4CE6F2;
+    --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --l: max(16px, env(safe-area-inset-left));
+    --r: max(16px, env(safe-area-inset-right));
+    --t: max(12px, env(safe-area-inset-top));
+    --b: max(14px, env(safe-area-inset-bottom));
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+body {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(100deg, #0b1a52, #2c0838) 0 0 / 100% 55% no-repeat, var(--violet);
+    color: var(--text);
+    font: 400 1rem/1.5 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+.sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+}
+
+.icon {
+    width: 1em;
+    height: 1em;
+    flex: none;
+    fill: currentColor;
+}
+
+.world {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    outline: none;
+}
+
+/* ---------- Topo ---------- */
+.top {
+    position: absolute;
+    inset: 0 0 auto 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: var(--t) var(--r) 0 var(--l);
+    pointer-events: none;
+}
+
+.top > * {
+    pointer-events: auto;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* correndo, o atalho das áreas sai da frente */
+.is-racing .zones {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* na entrada só existem o anel e o convite para começar */
+.top,
+.hint,
+.zones {
+    transition: opacity 0.6s ease 0.5s;
+}
+
+body:not(.is-open) .top,
+body:not(.is-open) .hint,
+body:not(.is-open) .zones {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.back {
+    margin-right: auto;
+}
+
+.back,
+.tool,
+.lang__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--ink);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    text-decoration: none;
+}
+
+.back {
+    gap: 11px;
+    padding-left: 13px;
+}
+
+.tool {
+    font-size: 1.0625rem;
+}
+
+.back:hover,
+.tool:hover,
+.lang__btn:hover {
+    color: var(--cyan);
+}
+
+.lang {
+    position: relative;
+}
+
+.lang__menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 168px;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    border-radius: 4px;
+    background: var(--ink);
+}
+
+.lang__menu button {
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    background: none;
+    color: var(--soft);
+    text-align: left;
+}
+
+.lang__menu button:hover,
+.lang__menu button[aria-current="true"] {
+    color: var(--cyan);
+}
+
+/* ---------- Fichas ---------- */
+.card {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    right: max(32px, env(safe-area-inset-right));
+    width: min(380px, 40vw);
+    max-height: calc(100% - 170px);
+    overflow-y: auto;
+    padding: 26px 28px 28px;
+    border-radius: 4px;
+    background: var(--ink);
+    transform: translateY(-50%);
+    animation: card 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes card {
+    from {
+        opacity: 0;
+        transform: translate(24px, -50%);
+    }
+}
+
+.card h2 {
+    margin: 0 0 10px;
+    font: 800 1.75rem/1.05 var(--display);
+    letter-spacing: -0.025em;
+}
+
+.card p {
+    margin: 0 0 16px;
+    color: var(--soft);
+}
+
+.card b {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.card h2:has(+ .go) {
+    margin-bottom: 18px;
+}
+
+.notes {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--soft);
+    font-size: 0.9375rem;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+    font-size: 0.8125rem;
+}
+
+.tags li {
+    padding: 3px 9px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+}
+
+.go {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 4px;
+    background: var(--cyan);
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.go:hover {
+    background: #fff;
+}
+
+.go .icon {
+    font-size: 0.8em;
+}
+
+/* ---------- Dica e atalhos ---------- */
+.hint {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    bottom: calc(var(--b) + 62px);
+    width: max-content;
+    max-width: calc(100% - 32px);
+    margin: 0;
+    padding: 8px 16px;
+    border-radius: 4px;
+    background: var(--ink);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    text-align: center;
+    transform: translateX(-50%);
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.hint.is-gone {
+    opacity: 0;
+}
+
+.hint__touch {
+    display: none;
+}
+
+.zones {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    bottom: var(--b);
+    display: flex;
+    max-width: calc(100% - 32px);
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-radius: 4px;
+    background: var(--ink);
+    transform: translateX(-50%);
+}
+
+.zones::-webkit-scrollbar {
+    display: none;
+}
+
+.zones button {
+    flex: none;
+    height: 46px;
+    padding: 0 16px;
+    border: 0;
+    background: none;
+    color: var(--soft);
+    font-size: 0.9375rem;
+}
+
+.zones button:focus-visible {
+    outline-offset: -4px;
+}
+
+.zones button:hover {
+    color: var(--text);
+}
+
+.zones button[aria-current="true"] {
+    color: var(--cyan);
+}
+
+/* ---------- Pontos de interação ---------- */
+.spots {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.spot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    font: 400 1.75rem/1 "Covered By Your Grace", "Comic Sans MS", cursive;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.spot.is-shown {
+    opacity: 1;
+}
+
+.spot.is-near {
+    pointer-events: auto;
+}
+
+.spot__text {
+    max-width: 0;
+    overflow: hidden;
+    background: var(--ink);
+    line-height: 1.25;
+    transition: max-width 0.3s ease, padding 0.3s ease;
+}
+
+.spot.is-near .spot__text {
+    max-width: 14em;
+    padding: 2px 22px 2px 14px;
+}
+
+.spot__key {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 15px;
+    height: 15px;
+    background: #fff;
+    rotate: 45deg;
+    box-shadow: 0 0 0 3px var(--ink);
+    transition: width 0.25s ease, height 0.25s ease, background-color 0.25s ease, margin 0.25s ease;
+}
+
+.spot.is-near .spot__key {
+    width: 32px;
+    height: 32px;
+    margin-left: -13px;
+    background: var(--ink);
+    box-shadow: 0 0 0 2.5px #fff;
+}
+
+.spot__key svg {
+    width: 22px;
+    height: 22px;
+    rotate: -45deg;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.spot.is-near .spot__key svg {
+    opacity: 1;
+}
+
+.spot.is-near:hover .spot__key,
+.spot.is-near:focus-visible .spot__key {
+    background: #0B7C89;
+}
+
+/* ---------- Avisos de conquista ---------- */
+.toasts {
+    position: absolute;
+    top: calc(var(--t) + 58px);
+    right: var(--r);
+    z-index: 5;
+    pointer-events: none;
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: max-content;
+    max-width: min(360px, calc(100vw - 32px));
+    padding: 12px 20px 13px 18px;
+    border-radius: 4px;
+    background: var(--ink);
+    animation: toast 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.toast .icon {
+    font-size: 1.625rem;
+    color: var(--cyan);
+}
+
+.toast p {
+    margin: 0;
+    color: var(--soft);
+    font-size: 0.9375rem;
+    line-height: 1.3;
+}
+
+.toast b {
+    display: block;
+    color: var(--text);
+    font: 400 1.625rem/1.05 "Covered By Your Grace", "Comic Sans MS", cursive;
+}
+
+.toast.is-leaving {
+    opacity: 0;
+    translate: 24px 0;
+    transition: opacity 0.4s ease, translate 0.4s ease;
+}
+
+@keyframes toast {
+    from {
+        opacity: 0;
+        translate: 40px 0;
+    }
+}
+
+/* ---------- Corrida: "Já!" e resultado ---------- */
+.result {
+    position: absolute;
+    top: 21%;
+    left: 50%;
+    z-index: 4;
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    padding: 14px 30px 18px;
+    border-radius: 4px;
+    background: var(--ink);
+    font: 400 2rem/1.1 "Covered By Your Grace", "Comic Sans MS", cursive;
+    text-align: center;
+    transform: translateX(-50%);
+    pointer-events: none;
+    animation: result 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.result p {
+    margin: 0;
+}
+
+.result.is-go {
+    padding: 0;
+    background: none;
+    font-size: clamp(4rem, 14vh, 8rem);
+}
+
+.result .result__time {
+    font: 800 clamp(2.5rem, 7vh, 4rem)/1 var(--display);
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+}
+
+.result .result__medal {
+    font: 800 1.25rem/1.3 var(--display);
+}
+
+@keyframes result {
+    from {
+        opacity: 0;
+        scale: 0.7;
+    }
+}
+
+/* ---------- Reposicionar ---------- */
+.tool--respawn {
+    gap: 9px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tool--respawn span,
+.tool--respawn kbd {
+    display: none;
+}
+
+@media (min-width: 1140px) {
+    .tool--respawn span,
+    .tool--respawn kbd {
+        display: inline-block;
+    }
+}
+
+/* preso: o botão acende e mostra o nome */
+.is-jammed .tool--respawn {
+    background: var(--cyan);
+    color: var(--ink);
+    animation: jammed 0.9s ease infinite alternate;
+}
+
+.is-jammed:not(.is-racing) .tool--respawn span {
+    display: inline-block;
+}
+
+@keyframes jammed {
+    to {
+        box-shadow: 0 0 0 7px rgba(76, 230, 242, 0.35);
+    }
+}
+
+/* ---------- Menu ---------- */
+.panel {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(12, 6, 26, 0.45);
+}
+
+.panel__box {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 0.82fr) minmax(0, 1fr);
+    width: min(100%, 860px);
+    height: min(100%, 580px);
+    border-radius: 4px;
+    background: var(--ink);
+    overflow: hidden;
+    animation: panel 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes panel {
+    from {
+        opacity: 0;
+        translate: 0 24px;
+    }
+}
+
+.panel__picture {
+    grid-area: 1 / 1 / 3 / 2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #2A1450;
+}
+
+.panel__tabs {
+    grid-area: 1 / 2;
+    display: flex;
+    border-bottom: 1px solid var(--line);
+}
+
+.panel__tabs button {
+    display: grid;
+    place-items: center;
+    flex: 1 1 52px;
+    min-width: 0;
+    height: 54px;
+    padding: 0;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: none;
+    color: #8A8A95;
+    font-size: 1.125rem;
+}
+
+.panel__tabs button:hover {
+    color: var(--text);
+}
+
+.panel__tabs [aria-selected="true"] {
+    border-bottom-color: var(--cyan);
+    color: var(--cyan);
+}
+
+.panel__tabs .panel__close {
+    background: #26262C;
+    color: var(--text);
+}
+
+.panel__tabs .panel__close:hover {
+    background: #B4234A;
+}
+
+.panel__tabs button:focus-visible {
+    outline-offset: -4px;
+}
+
+.panel__page {
+    grid-area: 2 / 2;
+    overflow-y: auto;
+    padding: 28px 30px 32px;
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+.panel__page h2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 0 0 18px;
+    font: 800 2rem/1.05 var(--display);
+    letter-spacing: -0.03em;
+}
+
+.panel__page h2 small {
+    font: 600 1rem/1 var(--sans);
+    letter-spacing: 0;
+    color: var(--cyan);
+}
+
+.panel__page h3 {
+    margin: 24px 0 6px;
+    font: 800 1.1875rem/1.2 var(--display);
+    letter-spacing: -0.015em;
+}
+
+.panel__page > p {
+    margin: 0 0 14px;
+    color: var(--soft);
+}
+
+.panel__page b {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.panel__page p a:not(.go) {
+    color: var(--cyan);
+}
+
+.panel__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+    padding-top: 12px;
+}
+
+.options {
+    display: grid;
+}
+
+.options > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.options button,
+.options select {
+    min-width: 132px;
+    min-height: 42px;
+    padding: 6px 14px;
+    border: 1px solid #5A5A66;
+    border-radius: 4px;
+    background: none;
+    font-weight: 600;
+}
+
+.options select {
+    -webkit-appearance: none;
+    appearance: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-align: center;
+    text-align-last: center;
+    cursor: pointer;
+}
+
+.options option {
+    background: var(--ink);
+    color: var(--text);
+}
+
+.options select:hover,
+.options button:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+.ways {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.ways button {
+    display: grid;
+    justify-items: center;
+    gap: 5px;
+    flex: 1;
+    min-width: 0;
+    padding: 10px 6px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: #8A8A95;
+    font-size: 0.875rem;
+}
+
+.ways .icon {
+    font-size: 1.25rem;
+}
+
+.ways button:hover {
+    color: var(--text);
+}
+
+.ways button[aria-pressed="true"] {
+    background: #26262C;
+    color: var(--text);
+}
+
+.keys {
+    display: grid;
+    gap: 9px;
+    margin: 0;
+}
+
+.keys[hidden] {
+    display: none;
+}
+
+.keys > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+}
+
+.keys dt {
+    text-align: right;
+    color: var(--soft);
+    font-size: 0.875rem;
+}
+
+.keys dd {
+    margin: 0;
+}
+
+kbd {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    background: #2F2F37;
+    color: var(--text);
+    font: 600 0.8125rem/1.5 var(--sans);
+}
+
+.trophies {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.trophies li {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+    color: #8A8A95;
+}
+
+.trophies .icon {
+    justify-self: center;
+    font-size: 1.125rem;
+}
+
+.trophies p {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.35;
+}
+
+.trophies b {
+    display: block;
+    color: var(--soft);
+    font-size: 1rem;
+}
+
+.trophies small {
+    font-variant-numeric: tabular-nums;
+}
+
+.trophies .is-won {
+    color: var(--soft);
+}
+
+.trophies .is-won b {
+    color: var(--text);
+}
+
+.trophies .is-won .icon {
+    font-size: 1.375rem;
+    color: var(--cyan);
+}
+
+/* ---------- Cronômetro da volta ---------- */
+.lap {
+    position: absolute;
+    left: 50%;
+    top: var(--t);
+    display: grid;
+    justify-items: center;
+    margin: 0;
+    padding: 6px 20px 8px;
+    border-radius: 4px;
+    background: var(--ink);
+    font-size: 0.875rem;
+    line-height: 1.3;
+    color: var(--soft);
+    font-variant-numeric: tabular-nums;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.lap b {
+    min-width: 4.6em;
+    font: 800 1.625rem/1.15 var(--display);
+    letter-spacing: -0.02em;
+    text-align: center;
+    color: var(--text);
+}
+
+.lap.is-new {
+    animation: lap 1.6s ease;
+}
+
+@keyframes lap {
+    0%, 60% {
+        background: #0B5A63;
+    }
+}
+
+/* ---------- Mapa ---------- */
+.map {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(12, 6, 26, 0.72);
+}
+
+.map__sheet {
+    position: relative;
+    width: min(100%, 860px, calc((100vh - 60px) * 236 / 192));
+    width: min(100%, 860px, calc((100dvh - 60px) * 236 / 192));
+    aspect-ratio: 236 / 192;
+    border-radius: 4px;
+    background: #182482;
+}
+
+.map__sheet canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: inherit;
+}
+
+.map__sheet [data-zone] {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    transform: translate(-50%, -50%);
+}
+
+.map__sheet [data-zone]::before {
+    content: "";
+    width: 13px;
+    height: 13px;
+    background: #fff;
+    box-shadow: 0 0 0 3px var(--ink);
+    transform: rotate(45deg);
+    transition: background-color 0.15s ease, scale 0.15s ease;
+}
+
+.map__sheet [data-zone]:hover::before,
+.map__sheet [data-zone]:focus-visible::before {
+    background: var(--cyan);
+    scale: 1.3;
+}
+
+.map__sheet [data-zone] span {
+    position: absolute;
+    bottom: 38px;
+    padding: 3px 9px;
+    border-radius: 3px;
+    background: var(--ink);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* nomes para baixo onde outro ponto fica logo acima */
+.map__sheet [data-zone="pista"] span,
+.map__sheet [data-zone="contacto"] span,
+.map__sheet [data-zone="educacao"] span {
+    bottom: auto;
+    top: 38px;
+}
+
+.map__sheet [data-zone="boliche"] span {
+    bottom: auto;
+    left: 34px;
+}
+
+.map__car {
+    position: absolute;
+    z-index: 1;
+    width: 22px;
+    height: 16px;
+    background: var(--cyan);
+    clip-path: polygon(100% 50%, 0 0, 28% 50%, 0 100%);
+    filter: drop-shadow(0 0 3px #000);
+    pointer-events: none;
+}
+
+.map__close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--ink);
+    font-size: 1.125rem;
+}
+
+.map__close:hover {
+    color: var(--cyan);
+}
+
+/* ---------- Entrada ---------- */
+.start {
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+    padding: 0;
+    border: 0;
+    background: none;
+    visibility: hidden;
+}
+
+.is-waiting .start {
+    visibility: visible;
+}
+
+.start:focus-visible {
+    outline: none;
+}
+
+.start-sound {
+    position: absolute;
+    top: var(--t);
+    right: var(--r);
+    z-index: 9;
+    display: none;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 1.375rem;
+}
+
+.is-waiting .start-sound {
+    display: grid;
+}
+
+.start-sound:hover {
+    color: var(--cyan);
+}
+
+.start__text {
+    position: absolute;
+    top: 33%;
+    left: calc(50% + min(38vh, 30vw));
+    max-width: 7em;
+    font: 400 clamp(2rem, 5.4vh, 3.25rem)/0.95 "Covered By Your Grace", "Comic Sans MS", cursive;
+    text-align: center;
+    color: #fff;
+    rotate: 5deg;
+    opacity: 0;
+}
+
+.is-waiting .start__text {
+    opacity: 1;
+    transition: opacity 0.5s ease 1s;
+}
+
+.start__arrow {
+    position: absolute;
+    right: calc(100% + 4px);
+    top: 0.55em;
+    width: 1.7em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.start__tap {
+    display: none;
+}
+
+@media (pointer: coarse) {
+    .start__click {
+        display: none;
+    }
+
+    .start__tap {
+        display: inline;
+    }
+}
+
+/* Sem WebGL: explica e oferece a outra versão */
+.failed {
+    position: absolute;
+    inset: 0;
+    z-index: 9;
+    display: none;
+    place-content: center;
+    justify-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 24px;
+    text-align: center;
+}
+
+.has-failed .failed {
+    display: grid;
+}
+
+.failed a {
+    color: var(--cyan);
+}
+
+/* ---------- Telas estreitas: a ficha sobe para o topo e deixa a parte de baixo para o dedo ---------- */
+@media (max-width: 720px) {
+    .panel {
+        padding: 12px;
+    }
+
+    .panel__box {
+        grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+        height: min(100%, 620px);
+    }
+
+    .panel__picture {
+        display: none;
+    }
+
+    .panel__tabs {
+        grid-area: 1 / 1;
+    }
+
+    .panel__page {
+        grid-area: 2 / 1;
+        padding: 22px 20px 26px;
+    }
+
+    .panel__page h2 {
+        font-size: 1.75rem;
+    }
+
+    .options button,
+    .options select {
+        min-width: 116px;
+    }
+
+    .toasts {
+        right: 50%;
+        top: calc(var(--t) + 56px);
+        translate: 50% 0;
+    }
+
+    .spot {
+        font-size: 1.5rem;
+    }
+
+    .result {
+        top: 27%;
+    }
+
+    /* em pé, o convite fica no alto, à direita do anel */
+    .start__text {
+        top: calc(50% - var(--ring) * 0.8);
+        left: calc(50% + var(--ring) * 0.98);
+        max-width: 3.7em;
+        font-size: clamp(1.5rem, 7.4vw, 2.5rem);
+        translate: -50% -50%;
+    }
+
+    .start__arrow {
+        right: calc(100% - 0.25em);
+        top: 1.9em;
+        width: 1.35em;
+    }
+
+    .start-sound {
+        top: calc(50% - var(--ring) * 0.36);
+        left: calc(50% + var(--ring) * 1.14);
+        right: auto;
+        translate: -50% -50%;
+    }
+
+    /* o cronômetro desce para não brigar com os botões */
+    .lap {
+        top: calc(var(--t) + 54px);
+    }
+
+    .back span {
+        display: none;
+    }
+
+    .back {
+        padding-right: 13px;
+    }
+
+    .map {
+        padding: 12px;
+    }
+
+    .map__sheet [data-zone] span {
+        padding: 1px 6px;
+        font-size: 0.75rem;
+    }
+
+    .card {
+        top: calc(var(--t) + 56px);
+        left: 16px;
+        right: 16px;
+        width: auto;
+        max-height: 38%;
+        padding: 16px 18px 18px;
+        transform: none;
+    }
+
+    @keyframes card {
+        from {
+            opacity: 0;
+            transform: translateY(-16px);
+        }
+    }
+
+    .card h2 {
+        margin-bottom: 6px;
+        font-size: 1.375rem;
+    }
+
+    .card p,
+    .notes {
+        margin-bottom: 12px;
+        font-size: 0.9375rem;
+        line-height: 1.4;
+    }
+
+    .notes {
+        gap: 6px;
+        margin-bottom: 0;
+    }
+
+    .tags {
+        margin-bottom: 12px;
+    }
+}
+
+/* ---------- Celular e tablet: a tela é do mundo ----------
+   Ficam só o menu e o mapa, presos na borda. O resto está no menu, e o que dá
+   para fazer em cada lugar aparece embaixo, na hora. */
+.prompt {
+    display: none;
+}
+
+@media (pointer: coarse) {
+    .back,
+    .lang,
+    .zones,
+    .hint__keys,
+    .top .tool--respawn,
+    .top [data-sound] {
+        display: none;
+    }
+
+    .hint__touch {
+        display: inline;
+    }
+
+    .top {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+        padding: calc(var(--t) + 8px) 0 0;
+    }
+
+    .top .tool {
+        justify-content: center;
+        width: calc(46px + env(safe-area-inset-right));
+        height: 44px;
+        padding: 0 env(safe-area-inset-right) 0 0;
+        border-radius: 4px 0 0 4px;
+        transition: translate 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.9s;
+    }
+
+    .top #map-button {
+        transition-delay: 1s;
+    }
+
+    body:not(.is-open) .top .tool {
+        translate: 100% 0;
+    }
+
+    .lap {
+        top: calc(var(--t) + 8px);
+    }
+
+    /* o que está ao alcance: "Interagir" e, se o carro prender, "Reposicionar" */
+    .prompt {
+        position: absolute;
+        inset: auto 0 0;
+        z-index: 2;
+        display: block;
+        height: max(150px, 22%);
+        pointer-events: none;
+    }
+
+    .prompt::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(rgba(24, 12, 42, 0), rgba(24, 12, 42, 0.78));
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .is-near .prompt::before,
+    .is-jammed .prompt::before {
+        opacity: 1;
+    }
+
+    .prompt button {
+        position: absolute;
+        left: 50%;
+        bottom: calc(var(--b) + 6px);
+        min-height: 84px;
+        padding: 0 30px;
+        border: 0;
+        background: none;
+        color: #fff;
+        font: 400 3.125rem/1 "Covered By Your Grace", "Comic Sans MS", cursive;
+        white-space: nowrap;
+        translate: -50% 14px;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.22s ease, translate 0.22s ease, visibility 0s 0.22s;
+    }
+
+    .is-near:not(.is-jammed) .prompt__use,
+    .is-jammed .prompt__respawn {
+        opacity: 1;
+        visibility: visible;
+        translate: -50% 0;
+        transition-delay: 0s;
+        pointer-events: auto;
+    }
+
+    .prompt button:active {
+        color: var(--cyan);
+    }
+
+    /* o rótulo no mundo só mostra; quem age é o botão embaixo (ou um toque nele) */
+    .spot.is-near {
+        pointer-events: none;
+    }
+
+    .spot__key svg {
+        display: none;
+    }
+
+    .spot__text {
+        background: none;
+        text-shadow: 0 1px 10px rgba(24, 12, 42, 0.95), 0 0 3px rgba(24, 12, 42, 0.8);
+    }
+
+    .spot.is-near .spot__text {
+        padding-right: 26px;
+    }
+
+    .spot.is-near .spot__key {
+        width: 24px;
+        height: 24px;
+        background: rgba(24, 12, 42, 0.45);
+    }
+
+    .hint {
+        left: 0;
+        right: 0;
+        bottom: calc(var(--b) + 30px);
+        width: auto;
+        max-width: none;
+        padding: 0 20px;
+        background: none;
+        font: 400 clamp(1.625rem, 7.6vw, 2.375rem)/1 "Covered By Your Grace", "Comic Sans MS", cursive;
+        text-shadow: 0 1px 12px rgba(24, 12, 42, 0.9), 0 0 3px rgba(24, 12, 42, 0.6);
+        transform: none;
+    }
+
+    /* só depois que o mundo abriu, junto com o anel de demonstração */
+    .is-open .hint {
+        animation: hint 0.6s ease 2.5s backwards;
+    }
+
+    .is-near .hint,
+    .is-jammed .hint,
+    .cards:has(> .card:not([hidden])) ~ .hint {
+        opacity: 0;
+    }
+
+    .toasts {
+        top: auto;
+        bottom: calc(var(--b) + 16px);
+        right: 50%;
+        translate: 50% 0;
+        transition: bottom 0.25s ease;
+    }
+
+    /* dá lugar ao "Interagir" quando ele está ali */
+    .is-near .toasts,
+    .is-jammed .toasts {
+        bottom: calc(var(--b) + 104px);
+    }
+
+    .card {
+        right: calc(62px + env(safe-area-inset-right));
+        max-height: calc(100% - 28px);
+    }
+}
+
+@keyframes hint {
+    from {
+        opacity: 0;
+    }
+}
+
+/* em pé: a ficha vai para o alto e o carro desce, com o anel livre para o dedo */
+@media (pointer: coarse) and (orientation: portrait) {
+    .card {
+        top: calc(var(--t) + 8px);
+        left: auto;
+        right: 58px;
+        width: min(520px, calc(100% - 70px));
+        max-height: 46%;
+        transform: none;
+        animation-name: card-down;
+    }
+}
+
+@keyframes card-down {
+    from {
+        opacity: 0;
+        translate: 0 -16px;
+    }
+}
+
+/* deitado, a tela é baixa: tudo o que não é o carro vai para os cantos */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
+    .prompt button {
+        left: max(20px, env(safe-area-inset-left));
+        translate: 0 14px;
+    }
+
+    .is-near:not(.is-jammed) .prompt__use,
+    .is-jammed .prompt__respawn {
+        translate: 0 0;
+    }
+
+    .toasts,
+    .is-near .toasts,
+    .is-jammed .toasts {
+        top: calc(var(--t) + 8px);
+        bottom: auto;
+        left: max(16px, env(safe-area-inset-left));
+        right: auto;
+        translate: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card {
+        animation: none;
+    }
+
+    .hint,
+    .top,
+    .top .tool,
+    .prompt::before,
+    .prompt button,
+    .zones,
+    .start__text,
+    .is-waiting .start__text {
+        transition: none;
+    }
+
+    .is-jammed .tool--respawn,
+    .lap.is-new,
+    .toast,
+    .result,
+    .panel__box {
+        animation: none;
+    }
+
+    .spot,
+    .spot * {
+        transition: none;
+    }
+}
