@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 88" role="img" aria-label="L">
+  <!-- Um L só, em duas camadas: a ciano é a mesma forma deslocada para a direita -->
+  <defs><path id="l" d="M0 0H25V55A8 8 0 0 0 33 63H55V88H29A29 29 0 0 1 0 59Z"/></defs>
+  <use href="#l" x="15" fill="#4CE6F2"/>
+  <use href="#l" fill="#9B49F5"/>
+</svg>
