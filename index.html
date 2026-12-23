@@ -9,10 +9,11 @@
     <meta name="description" id="meta-description"
         content="Portfólio de Lucas Erick, estudante de Engenharia de Software na PUC Minas. Desenvolvedor focado em C#, Java e .NET.">
     <meta name="author" content="Lucas Erick">
-    <meta name="theme-color" content="#0F1222">
+    <meta name="theme-color" content="#141417">
     <meta name="color-scheme" content="dark">
     <link rel="canonical" href="https://spptz.github.io/lucaserick.github.io/">
-    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+    <link rel="alternate icon" type="image/png" href="img/logo.png">
 
     <!-- Prévia do link ao compartilhar (LinkedIn, WhatsApp etc.) -->
     <meta property="og:type" content="website">
@@ -25,7 +26,7 @@
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Logo LE; de Lucas Erick">
+    <meta property="og:image:alt" content="Lucas Erick, desenvolvedor, com o logo L em violeta e ciano">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Lucas Erick | Portfólio">
     <meta name="twitter:description"
@@ -33,16 +34,17 @@
     <meta name="twitter:image" content="https://spptz.github.io/lucaserick.github.io/img/og-image.png">
 
     <!-- Fontes locais (sem dependência de CDN) -->
-    <link rel="preload" href="fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 
-    <!-- Marca que o JS está ativo, escolhe o idioma e prepara a animação do painel (antes do primeiro paint) -->
+    <!-- Marca que o JS está ativo, escolhe o idioma e prepara as animações de entrada (antes do primeiro paint) -->
     <script>
         (function (h) {
             h.classList.add('js');
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                h.classList.add('run-pending');
-                setTimeout(function () { h.classList.remove('run-pending'); }, 6000);
+                h.classList.add('motion');
+                // se o script.js não carregar, mostra tudo mesmo assim
+                setTimeout(function () { if (!window.PORTFOLIO_READY) h.classList.remove('motion'); }, 4000);
             }
 
             // Idioma: ?lang=xx > escolha salva no seletor > idioma do aparelho > inglês
@@ -74,9 +76,6 @@
 
 <body>
 
-    <!-- Fundo animado: pulsos percorrendo a grade de pontos (desenhado em js/script.js) -->
-    <canvas id="bg-flow" class="bg-flow" aria-hidden="true"></canvas>
-
     <!-- Ícones (Font Awesome Free, CC BY 4.0) embutidos como sprite SVG -->
     <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
         <symbol id="i-envelope" viewBox="0 0 512 512">
@@ -106,6 +105,10 @@
         <symbol id="i-arrow-up-right-from-square" viewBox="0 0 512 512">
             <path
                 d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l82.7 0-201.4 201.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3 448 192c0 17.7 14.3 32 32 32s32-14.3 32-32l0-160c0-17.7-14.3-32-32-32L320 0zM80 96C35.8 96 0 131.8 0 176L0 432c0 44.2 35.8 80 80 80l256 0c44.2 0 80-35.8 80-80l0-80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 80c0 8.8-7.2 16-16 16L80 448c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l80 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L80 96z" />
+        </symbol>
+        <symbol id="i-cube" viewBox="0 0 512 512">
+            <path
+                d="M256 16 40 128v256l216 112 216-112V128L256 16zm0 54 140 73-140 72-140-72 140-73zM88 182l144 74v164L88 346V182zm192 238V256l144-74v164l-144 74z" />
         </symbol>
         <symbol id="i-check" viewBox="0 0 448 512">
             <path
@@ -172,8 +175,9 @@
         <div class="nav__inner">
             <a href="#inicio" class="brand" aria-label="Lucas Erick, voltar ao início"
                 data-i18n-attr="aria-label:nav.home">
-                <img src="img/logo.png" alt="" width="32" height="32" class="brand__logo">
+                <img src="img/logo.svg" alt="" width="70" height="88" class="brand__logo">
                 <span class="brand__name">Lucas Erick</span>
+                <span class="brand__role" data-i18n="hero.role">Desenvolvedor</span>
             </a>
 
             <nav class="nav__links" aria-label="Seções" data-i18n-attr="aria-label:nav.sections">
@@ -181,11 +185,9 @@
                 <a href="#experiencia" data-section="experiencia" data-i18n="nav.experience">Experiência</a>
                 <a href="#educacao" data-section="educacao" data-i18n="nav.education">Educação</a>
                 <a href="#competencias" data-section="competencias" data-i18n="nav.skills">Competências</a>
-                <a href="#projetos" data-section="projetos" data-i18n="nav.myProjects">Meus Projetos</a>
+                <a href="#projetos" data-section="projetos" data-i18n="nav.projects">Projetos</a>
+                <a href="#contacto" data-section="contacto" data-i18n="nav.contact">Contato</a>
             </nav>
-
-            <a href="#contacto" class="btn btn--primary btn--small nav__cta" data-section="contacto"
-                data-i18n="nav.contact">Contato</a>
 
             <!-- Seletor de idioma (o idioma inicial vem do aparelho) -->
             <div class="lang" id="lang">
@@ -205,6 +207,22 @@
                     <li><button type="button" data-lang="it" lang="it">Italiano</button></li>
                 </ul>
             </div>
+
+            <!-- Redes (só no menu lateral) -->
+            <ul class="nav__social">
+                <li><a href="https://linkedin.com/in/lukkstw" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon"
+                            aria-hidden="true">
+                            <use href="#i-linkedin-in" />
+                        </svg></a></li>
+                <li><a href="https://github.com/spptz" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon"
+                            aria-hidden="true">
+                            <use href="#i-github" />
+                        </svg></a></li>
+                <li><a href="https://instagram.com/lucaserickk._" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="icon"
+                            aria-hidden="true">
+                            <use href="#i-instagram" />
+                        </svg></a></li>
+            </ul>
 
             <button id="mobile-menu-btn" type="button" class="nav__toggle" aria-label="Abrir menu" aria-expanded="false"
                 aria-controls="mobile-menu">
@@ -229,123 +247,57 @@
     </header>
 
     <main id="conteudo" class="run">
-        <!-- Linha de execução: preenche conforme a página é rolada -->
-        <div class="spine" aria-hidden="true">
-            <div class="spine__fill"></div>
-        </div>
-
         <!-- Hero -->
         <section id="inicio" class="step hero" data-step>
-            <div class="step__head hero__head">
-                <span class="node" aria-hidden="true"><svg>
-                        <use href="#i-check" />
-                    </svg></span>
-                <p class="hero__hello" data-i18n="hero.hello">Olá, eu sou</p>
-            </div>
+            <!-- "L" cursivo desenhado em linhas (js/script.js) -->
+            <canvas id="hero-art" class="hero__art" aria-hidden="true"></canvas>
 
-            <h1 class="hero__name">
-                <span>Lucas</span> <span>Erick<span class="semi" aria-hidden="true">;</span></span>
-            </h1>
+            <div class="hero__intro">
+                <h1 class="hero__name" data-i18n="hero.title"><span>Olá,</span> <span>sou <b>Lucas</b> Erick,</span> <span>desenvolvedor</span></h1>
 
-            <div class="hero__grid">
-                <div class="hero__intro">
-                    <p class="typing-row">
-                        <span class="sr-only" data-i18n="hero.typingSr">Engenharia de Software, Desenvolvimento
-                            FullStack, Análise de Dados</span>
-                        <span class="typing-row__prompt" aria-hidden="true">&gt;</span>
-                        <span id="typing-text" class="typing-text" aria-hidden="true">Engenharia de Software</span>
-                    </p>
+                <p class="hero__tagline" data-i18n="hero.tagline">Engenharia de Software / Full Stack / Análise de
+                    Dados</p>
 
-                    <p class="hero__lead" data-i18n="hero.lead">
-                        Estudante de Engenharia de Software na <b>PUC Minas</b>. Desenvolvedor focado em soluções
-                        robustas com <b>C#</b>, <b>Java</b> e <b>.NET</b>, unindo tecnologia à eficiência de processos.
-                    </p>
+                <p class="hero__lead" data-i18n="hero.lead">
+                    Estudante de Engenharia de Software na <b>PUC Minas</b>. Desenvolvedor focado em soluções
+                    robustas com <b>C#</b>, <b>Java</b> e <b>.NET</b>, unindo tecnologia à eficiência de processos.
+                </p>
 
-                    <div class="hero__actions">
-                        <a id="trajetoria-btn" href="#sobre" class="btn btn--primary">
-                            <span data-i18n="hero.cta">Ver trajetória</span>
-                            <svg class="icon" aria-hidden="true">
-                                <use href="#i-arrow-down" />
-                            </svg>
-                        </a>
-                        <a href="https://linkedin.com/in/lukkstw" target="_blank" rel="noopener noreferrer"
-                            class="btn btn--ghost">
-                            <svg class="icon" aria-hidden="true">
-                                <use href="#i-linkedin-in" />
-                            </svg>
-                            <span data-i18n="hero.connect">Conectar</span>
-                        </a>
-                    </div>
-
-                    <!-- O que estou fazendo agora (leva à experiência atual) -->
-                    <a class="now" href="#experiencia">
-                        <span class="live-dot" aria-hidden="true"></span>
-                        <span class="now__label" data-i18n="hero.nowLabel">Agora</span>
-                        <span class="now__text" data-i18n="hero.now">Estagiário de TI na <b>Usiminas</b>, automatizando
-                            processos de RH com Python</span>
-                    </a>
+                <div class="hero__actions">
+                    <a href="#contacto" class="btn btn--line" data-i18n="hero.talk">Fale comigo</a>
+                    <a href="#projetos" class="btn btn--text"><span data-i18n="hero.work">Ver projetos</span>
+                        <svg class="icon" aria-hidden="true">
+                            <use href="#i-arrow-down" />
+                        </svg></a>
+                    <a href="mundo/index.html" class="btn btn--text"><span data-i18n="hero.world">Explorar em 3D</span>
+                        <svg class="icon" aria-hidden="true">
+                            <use href="#i-cube" />
+                        </svg></a>
                 </div>
 
-                <!-- Painel de execução (animação única ao carregar) -->
-                <figure class="runpanel" id="runpanel" aria-label="Resumo do perfil"
-                    data-i18n-attr="aria-label:run.aria">
-                    <div class="runpanel__bar">
-                        <span class="runpanel__file" data-i18n="run.file">Perfil.java</span>
-                        <span class="runpanel__status" id="run-status"><span class="dot"></span><span
-                                class="runpanel__status-text" data-i18n="run.done">concluído</span></span>
-                    </div>
-                    <p class="runpanel__cmd" aria-hidden="true"><span>$</span> java <b
-                            data-i18n="run.file">Perfil.java</b></p>
-                    <ol class="runpanel__steps">
-                        <li class="run-step"><span class="run-step__icon" aria-hidden="true"><svg>
-                                    <use href="#i-check" />
-                                </svg></span><span class="run-step__label" data-i18n="run.profile">Perfil</span><span
-                                class="run-step__value">Lucas Erick</span></li>
-                        <li class="run-step"><span class="run-step__icon" aria-hidden="true"><svg>
-                                    <use href="#i-check" />
-                                </svg></span><span class="run-step__label"
-                                data-i18n="run.education">Formação</span><span class="run-step__value"
-                                data-i18n="run.educationValue">Engenharia de Software, PUC Minas</span></li>
-                        <li class="run-step"><span class="run-step__icon" aria-hidden="true"><svg>
-                                    <use href="#i-check" />
-                                </svg></span><span class="run-step__label">Stack</span><span class="run-step__value"
-                                data-i18n="run.stackValue">C#,
-                                Java e .NET</span></li>
-                        <li class="run-step"><span class="run-step__icon" aria-hidden="true"><svg>
-                                    <use href="#i-check" />
-                                </svg></span><span class="run-step__label" data-i18n="run.focus">Foco atual</span><span
-                                class="run-step__value" data-i18n="run.focusValue">Scripts de automação de
-                                processos</span></li>
-                        <li class="run-step"><span class="run-step__icon" aria-hidden="true"><svg>
-                                    <use href="#i-check" />
-                                </svg></span><span class="run-step__label" data-i18n="run.base">Base</span><span
-                                class="run-step__value" data-i18n="run.baseValue">Belo
-                                Horizonte, MG</span></li>
-                    </ol>
-                    <figcaption class="runpanel__result"><span class="dot"></span><span data-i18n="run.result">Aberto a
-                            novas
-                            oportunidades</span></figcaption>
-                </figure>
+                <!-- O que estou fazendo agora (leva à experiência atual) -->
+                <a class="now" href="#experiencia">
+                    <span class="live-dot" aria-hidden="true"></span>
+                    <span><span data-i18n="hero.now">Estagiário de TI na <b>Usiminas</b>, automatizando processos de RH
+                            com Python</span><br><span data-i18n="hero.open">Aberto a novas oportunidades</span></span>
+                </a>
             </div>
         </section>
 
         <!-- Sobre Mim -->
         <section id="sobre" class="step" data-step>
-            <div class="step__head">
-                <span class="node" aria-hidden="true"><svg>
-                        <use href="#i-check" />
-                    </svg></span>
+            <div class="step__head" data-reveal>
                 <h2 class="step__title" data-i18n="about.title">Sobre mim</h2>
             </div>
 
             <div class="about">
-                <figure class="about__photo">
+                <figure class="about__photo" data-reveal>
                     <img src="img/foto-perfil.jpg" alt="Lucas Erick" width="640" height="640" loading="lazy"
                         decoding="async">
                     <figcaption data-i18n="about.caption">Software Engineering Student</figcaption>
                 </figure>
 
-                <div class="about__body">
+                <div class="about__body" data-reveal>
                     <h3 class="about__title" data-i18n="about.subtitle">Perfil Profissional</h3>
                     <p data-i18n="about.p1">
                         Estudante de <strong>Engenharia de Software</strong> na <strong>PUC Minas</strong>. Sou um
@@ -399,15 +351,12 @@
 
         <!-- Experiência Profissional (mais recente primeiro, como um changelog) -->
         <section id="experiencia" class="step" data-step>
-            <div class="step__head">
-                <span class="node" aria-hidden="true"><svg>
-                        <use href="#i-check" />
-                    </svg></span>
+            <div class="step__head" data-reveal>
                 <h2 class="step__title" data-i18n="exp.title">Experiência profissional</h2>
             </div>
 
             <ol class="changelog">
-                <li class="release release--current">
+                <li class="release release--current" data-reveal>
                     <p class="release__date"><span class="live-dot" aria-hidden="true"></span><span
                             data-i18n="exp.1.date">Out 2026 – Presente</span></p>
                     <div class="release__body">
@@ -426,7 +375,7 @@
                     </div>
                 </li>
 
-                <li class="release">
+                <li class="release" data-reveal>
                     <p class="release__date" data-i18n="exp.2.date">Mar 2026 – Jul 2026</p>
                     <div class="release__body">
                         <h3 class="release__role" data-i18n="exp.2.role">Estagiário de Desenvolvimento de Software</h3>
@@ -443,7 +392,7 @@
                     </div>
                 </li>
 
-                <li class="release">
+                <li class="release" data-reveal>
                     <p class="release__date" data-i18n="exp.3.date">Abr 2025 – Mar 2026</p>
                     <div class="release__body">
                         <h3 class="release__role" data-i18n="exp.3.role">Estagiário de Engenharia</h3>
@@ -464,7 +413,7 @@
                     </div>
                 </li>
 
-                <li class="release">
+                <li class="release" data-reveal>
                     <p class="release__date" data-i18n="exp.4.date">Fev 2023 – Fev 2024</p>
                     <div class="release__body">
                         <h3 class="release__role" data-i18n="exp.itIntern">Estagiário de TI</h3>
@@ -487,15 +436,12 @@
 
         <!-- Educação -->
         <section id="educacao" class="step" data-step>
-            <div class="step__head">
-                <span class="node" aria-hidden="true"><svg>
-                        <use href="#i-check" />
-                    </svg></span>
+            <div class="step__head" data-reveal>
                 <h2 class="step__title" data-i18n="edu.title">Trajetória acadêmica</h2>
             </div>
 
             <div class="edu">
-                <article class="edu__item edu__item--current">
+                <article class="edu__item edu__item--current" data-reveal>
                     <svg class="edu__icon" aria-hidden="true">
                         <use href="#i-graduation-cap" />
                     </svg>
@@ -508,7 +454,7 @@
                         metodologias de desenvolvimento e engenharia de requisitos.</p>
                 </article>
 
-                <article class="edu__item">
+                <article class="edu__item" data-reveal>
                     <svg class="edu__icon" aria-hidden="true">
                         <use href="#i-graduation-cap" />
                     </svg>
@@ -521,7 +467,7 @@
                         software de alta performance.</p>
                 </article>
 
-                <article class="edu__item">
+                <article class="edu__item" data-reveal>
                     <svg class="edu__icon" aria-hidden="true">
                         <use href="#i-language" />
                     </svg>
@@ -543,21 +489,18 @@
 
         <!-- Competências -->
         <section id="competencias" class="step" data-step>
-            <div class="step__head">
-                <span class="node" aria-hidden="true"><svg>
-                        <use href="#i-check" />
-                    </svg></span>
+            <div class="step__head" data-reveal>
                 <h2 class="step__title" data-i18n="skills.title">Minhas competências</h2>
             </div>
 
-            <p class="step__lead" data-i18n="skills.lead">Software Developer focado no ecossistema Microsoft (.NET/C#) e
+            <p class="step__lead" data-reveal data-i18n="skills.lead">Software Developer focado no ecossistema Microsoft (.NET/C#) e
                 Java. Expertise em
                 otimização de processos via Power Platform, com histórico de redução de 30% em tempos de entrega.
                 Competências em Java, React, SQL, Power BI e Metodologias Ágeis, aliadas à fluência no idioma Inglês.
             </p>
 
             <div class="skills">
-                <div class="skills__group">
+                <div class="skills__group" data-reveal>
                     <h3 class="skills__title" data-i18n="skills.tech">Skills Técnicas</h3>
                     <ul class="meters">
                         <li class="meter" style="--v: 90"><span class="meter__name">HTML / CSS</span><span
@@ -583,7 +526,7 @@
                     </ul>
                 </div>
 
-                <div class="skills__group">
+                <div class="skills__group" data-reveal>
                     <h3 class="skills__title" data-i18n="skills.data">Ferramentas &amp; Plataformas</h3>
                     <ul class="meters">
                         <li class="meter" style="--v: 90"><span class="meter__name">Active Directory</span><span
@@ -606,7 +549,7 @@
                     </ul>
                 </div>
 
-                <div class="skills__group skills__group--soft">
+                <div class="skills__group skills__group--soft" data-reveal>
                     <h3 class="skills__title" data-i18n="skills.soft">Soft Skills &amp; Outros</h3>
                     <ul class="chips">
                         <li class="chip" data-i18n="skills.agile">Metodologias Ágeis</li>
@@ -624,10 +567,7 @@
 
         <!-- Projetos -->
         <section id="projetos" class="step" data-step>
-            <div class="step__head">
-                <span class="node" aria-hidden="true"><svg>
-                        <use href="#i-check" />
-                    </svg></span>
+            <div class="step__head" data-reveal>
                 <h2 class="step__title" data-i18n="projects.title">Meus projetos</h2>
                 <div class="carousel-nav" id="projects-nav">
                     <button type="button" class="carousel-nav__btn" data-dir="-1" aria-controls="projects-track"
@@ -646,7 +586,7 @@
             </div>
 
             <!-- Carrossel: do projeto mais novo para o mais antigo -->
-            <div class="projects" id="projects-track">
+            <div class="projects" data-reveal id="projects-track">
                 <!-- Vintém Bank (dez 2026) -->
                 <a href="https://github.com/spptz/vintem-bank" target="_blank" rel="noopener noreferrer"
                     class="project">
@@ -764,15 +704,12 @@
 
         <!-- Contato -->
         <section id="contacto" class="step step--last" data-step>
-            <div class="step__head">
-                <span class="node node--end" aria-hidden="true"><svg>
-                        <use href="#i-check" />
-                    </svg></span>
+            <div class="step__head" data-reveal>
                 <h2 class="step__title contact__title" data-i18n="contact.title">Vamos conversar?</h2>
             </div>
 
             <div class="contact">
-                <div class="contact__intro">
+                <div class="contact__intro" data-reveal>
                     <img src="img/avatar.jpg" alt="Lucas Erick" width="96" height="96" loading="lazy" decoding="async"
                         class="contact__avatar">
                     <p data-i18n="contact.intro">Atualmente aberto a novas oportunidades, conexões e discussões sobre
@@ -780,7 +717,7 @@
                         de software e inovação. Sinta-se à vontade para entrar em contato!</p>
                 </div>
 
-                <ul class="channels">
+                <ul class="channels" data-reveal>
                     <li class="channel">
                         <a href="mailto:lucaserick179@outlook.com" class="channel__link">
                             <svg class="icon channel__icon" aria-hidden="true">
@@ -847,7 +784,7 @@
     <footer class="footer">
         <div class="footer__inner">
             <a href="#inicio" class="brand">
-                <img src="img/logo.png" alt="" width="28" height="28" class="brand__logo">
+                <img src="img/logo.svg" alt="" width="70" height="88" class="brand__logo">
                 <span class="brand__name">Lucas Erick</span>
             </a>
 

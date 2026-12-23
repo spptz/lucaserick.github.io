@@ -1,4 +1,4 @@
-/* Lucas Erick | Portfólio v2.0 — JavaScript puro, sem dependências */
+/* Lucas Erick | Portfólio v3.0 — JavaScript puro, sem dependências */
 (function () {
     'use strict';
 
@@ -9,7 +9,6 @@
     const PT = {
         'menu.open': 'Abrir menu',
         'menu.close': 'Fechar menu',
-        'typing': ['Engenharia de Software', 'Desenvolvimento FullStack', 'Análise de Dados'],
         'copy.label': 'Copiar',
         'copy.done': 'Copiado',
         'copy.manual': 'Copie manualmente',
@@ -43,7 +42,7 @@
                 menuBtn.focus();
             }
         });
-        window.matchMedia('(min-width: 921px)').addEventListener('change', event => {
+        window.matchMedia('(min-width: 1024px)').addEventListener('change', event => {
             if (event.matches) setMobileMenuOpen(false);
         });
         setMobileMenuOpen(!menu.hidden);
@@ -54,55 +53,24 @@
     }
 
     /* ------------------------------------------------------------------
-       Linha de execução (spine): preenche com a rolagem e marca cada
-       seção como etapa concluída. Também destaca o link ativo no menu.
+       Menu: destaca a seção que está na tela
        ------------------------------------------------------------------ */
-    const run = document.querySelector('.run');
-    const nodes = run ? Array.from(run.querySelectorAll('.node')) : [];
-    const steps = nodes.map(node => node.closest('[data-step]'));
+    const steps = Array.from(document.querySelectorAll('[data-step]'));
     const navLinks = Array.from(document.querySelectorAll('.nav__links a[data-section]'));
-    let geometry = null;
     let ticking = false;
-
-    function measure() {
-        if (!run || nodes.length < 2) return;
-        const runTop = run.getBoundingClientRect().top + window.scrollY;
-        const centers = nodes.map(node => {
-            const rect = node.getBoundingClientRect();
-            return rect.top + window.scrollY + rect.height / 2 - runTop;
-        });
-        const top = centers[0];
-        const height = Math.max(1, centers[centers.length - 1] - top);
-        run.style.setProperty('--spine-top', top + 'px');
-        run.style.setProperty('--spine-h', height + 'px');
-        geometry = { runTop, centers, top, height };
-        update();
-    }
 
     function update() {
         ticking = false;
         if (navbar) navbar.classList.toggle('is-scrolled', window.scrollY > 8);
-        if (!geometry) return;
 
-        const { runTop, centers, top, height } = geometry;
-        const scrollBottom = window.scrollY + window.innerHeight;
-        const atEnd = scrollBottom >= document.documentElement.scrollHeight - 4;
-        const head = window.scrollY + window.innerHeight * 0.55 - runTop - top;
-        const fill = atEnd ? height : Math.min(height, Math.max(0, head));
+        const atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 4;
+        const line = window.innerHeight * 0.4;
+        let active = steps[0];
+        steps.forEach(step => { if (step.getBoundingClientRect().top <= line) active = step; });
+        if (atEnd) active = steps[steps.length - 1];
 
-        run.style.setProperty('--p', (fill / height).toFixed(4));
-
-        let current = -1;
-        centers.forEach((center, i) => {
-            const done = center - top <= fill + 0.5;
-            nodes[i].classList.toggle('is-done', done);
-            if (done) current = i;
-        });
-        nodes.forEach((node, i) => node.classList.toggle('is-current', i === current));
-
-        const activeId = current >= 0 && steps[current] ? steps[current].id : '';
         navLinks.forEach(link => {
-            const isActive = link.dataset.section === activeId;
+            const isActive = link.dataset.section === active.id;
             link.classList.toggle('is-active', isActive);
             if (isActive) link.setAttribute('aria-current', 'true');
             else link.removeAttribute('aria-current');
@@ -117,85 +85,28 @@
     }
 
     window.addEventListener('scroll', requestUpdate, { passive: true });
-    window.addEventListener('resize', measure);
-    window.addEventListener('load', measure);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-    if ('ResizeObserver' in window && run) new ResizeObserver(measure).observe(run);
-    measure();
+    window.addEventListener('resize', requestUpdate);
+    update();
 
     /* ------------------------------------------------------------------
-       Painel de execução do hero: roda uma vez ao carregar a página
+       Entrada dos blocos conforme a rolagem (uma vez só). A classe
+       "motion" vem do <head> e não existe para quem pediu menos movimento.
        ------------------------------------------------------------------ */
-    const runSteps = Array.from(document.querySelectorAll('.runpanel .run-step'));
-
-    function finishRun() {
-        runSteps.forEach(step => step.classList.remove('is-active'));
-        root.classList.remove('run-pending');
-    }
-
-    if (root.classList.contains('run-pending') && runSteps.length) {
-        let i = 0;
-        const tick = () => {
-            if (i > 0) {
-                runSteps[i - 1].classList.remove('is-active');
-                runSteps[i - 1].classList.add('is-done');
-            }
-            if (i === runSteps.length) {
-                window.setTimeout(finishRun, 200);
-                return;
-            }
-            runSteps[i].classList.add('is-active');
-            i += 1;
-            window.setTimeout(tick, 380);
-        };
-        window.setTimeout(tick, 450);
+    const reveals = document.querySelectorAll('[data-reveal]');
+    if (root.classList.contains('motion') && 'IntersectionObserver' in window) {
+        const revealer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                // o que já passou (link direto para uma seção, por exemplo) também aparece
+                if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
+                entry.target.classList.add('is-in');
+                revealer.unobserve(entry.target);
+            });
+        }, { rootMargin: '0px 0px -10% 0px' });
+        reveals.forEach(el => revealer.observe(el));
     } else {
-        finishRun();
+        root.classList.remove('motion');
     }
-
-    /* ------------------------------------------------------------------
-       Máquina de escrever (começa com o primeiro texto já escrito)
-       ------------------------------------------------------------------ */
-    const typingElement = document.getElementById('typing-text');
-    let texts = t('typing');
-    let count = 0;
-    let index = texts[0].length;
-    let isDeleting = true;
-
-    if (typingElement) {
-        typingElement.textContent = texts[0];
-        // ao trocar de idioma, recomeça já com a primeira palavra escrita
-        document.addEventListener('i18n:change', () => {
-            texts = t('typing');
-            count = 0;
-            index = texts[0].length;
-            isDeleting = true;
-            typingElement.textContent = texts[0];
-        });
-    }
-
-    if (typingElement && !prefersReducedMotion) {
-        const type = () => {
-            const currentText = texts[count];
-            index += isDeleting ? -1 : 1;
-            typingElement.textContent = currentText.slice(0, index);
-
-            let delay = isDeleting ? 45 : 90;
-
-            if (!isDeleting && index === currentText.length) {
-                delay = 2200;          // pausa com a palavra completa
-                isDeleting = true;
-            } else if (isDeleting && index === 0) {
-                isDeleting = false;
-                count = (count + 1) % texts.length;
-                delay = 450;           // pausa antes da próxima palavra
-            }
-
-            window.setTimeout(type, delay);
-        };
-
-        window.setTimeout(type, 3200);
-    }
+    window.PORTFOLIO_READY = true;
 
     /* ------------------------------------------------------------------
        Carrossel de projetos: a rolagem é nativa; aqui ficam só as setas
@@ -276,288 +187,164 @@
 })();
 
 /* ------------------------------------------------------------------
-   Fundo animado: pulsos de "dados" percorrendo a grade de pontos,
-   como sinais num editor de fluxos de automação. Desligado para quem
-   pediu menos movimento (a grade estática do CSS continua).
+   Arte do hero: um "L" cursivo feito de uma única fita de linhas finas.
+   A fita segue uma curva central (x, y) e, em cada ponto, as linhas se
+   espalham na direção (sx, sy). Onde esse espalhamento passa por zero,
+   todas se juntam: são as pontas e os brilhos.
    ------------------------------------------------------------------ */
 (function () {
     'use strict';
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const canvas = document.getElementById('bg-flow');
+    const canvas = document.getElementById('hero-art');
     const ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
     if (!ctx) return;
 
-    const CELL = 24;            // mesmo espaçamento da grade do CSS
-    const OFF = 12;             // centro do ponto dentro da célula
-    const TRAIL = 7;            // comprimento do rastro, em células
-    const MAX_LEN = TRAIL * CELL;
-    const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-    const COLORS = ['76, 230, 242', '76, 230, 242', '76, 230, 242', '176, 120, 255'];
-    const isSmall = window.matchMedia('(max-width: 720px), (pointer: coarse)').matches;
-    const TARGET = isSmall ? 6 : 12;
-    // No celular a rolagem por toque não espera o JavaScript: um canvas fixo na
-    // tela, redesenhado a cada quadro, fica para trás e as luzes dão saltos.
-    // Lá o canvas faz parte da página (o navegador rola junto, sem atraso),
-    // cobre só algumas telas em volta da área visível e é reposicionado quando
-    // ela chega perto da borda. A grade de pontos é do CSS e fica parada na tela.
-    const inPage = isSmall;
-    const SPAN = 3;             // altura do canvas no celular, em telas
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const LINES = 28;
+    const STEPS = 220;
+    const INTRO = 2.6;          // segundos para a fita se desenhar ao abrir a página
+    const BOX = [126, 124];     // quadro em que os pontos abaixo foram desenhados
+
+    // [x, y, sx, sy]
+    const PATH = [
+        [6, 45, 0, 0],
+        [30, 43, 1, 3],
+        [62, 37, 2, 9],
+        [92, 23, 9, 7],
+        [92, 6, 8, -7],
+        [74, 4, -5, -8],
+        [63, 23, -9, -1],
+        [59, 46, -2, 1],
+        [53, 68, 7, 3],
+        [40, 88, 4, 7],
+        [25, 89, -5, 5],
+        [26, 77, -4, -5],
+        [46, 75, 1, -6],
+        [68, 86, -2, 2],
+        [94, 95, 4, 9],
+        [114, 82, 8, 4],
+        [113, 62, 0, 0]
+    ];
+
+    // pesos da B-spline cúbica: curva suave, sem quinas, calculada uma vez só
+    const ctrl = [PATH[0], PATH[0], ...PATH, PATH[PATH.length - 1], PATH[PATH.length - 1]];
+    const spans = ctrl.length - 3;
+    const basis = Array.from({ length: STEPS + 1 }, (_, i) => {
+        const u = Math.min(i / STEPS * spans, spans - 1e-6);
+        const at = Math.floor(u);
+        const f = u - at;
+        return [at, (1 - f) ** 3 / 6, (3 * f ** 3 - 6 * f ** 2 + 4) / 6, (-3 * f ** 3 + 3 * f ** 2 + 3 * f + 1) / 6, f ** 3 / 6];
+    });
+    const spine = Array.from(basis, () => [0, 0, 0, 0]);
 
     let w = 0;
-    let h = 0;                  // altura do canvas
-    let vh = 0;                 // altura da área visível
-    let canvasTop = 0;          // y do canvas no documento (só no celular)
+    let h = 0;
     let dpr = 1;
-    let pulses = [];
-    let rings = [];
-    let last = performance.now();
-    let nextSpawn = last + 900;  // começa depois do painel do hero
-    let lastPointer = 0;
-    // áreas onde os pulsos não aparecem: o carrossel de projetos esmaece os cards
-    // das bordas (fica semitransparente) e as luzes apareceriam através deles
-    const noFlow = Array.from(document.querySelectorAll('.projects'));
+    let ink = null;
+    let visible = true;
+    let raf = 0;
+    let time = 0;
+    let last = 0;
+    const aim = { x: 0, y: 0 };
+    const eye = { x: 0, y: 0 };
 
-    const rand = (a, b) => a + Math.random() * (b - a);
-    const randInt = (a, b) => Math.floor(rand(a, b + 1));
-    const cols = () => Math.max(1, Math.ceil(w / CELL));
+    function draw() {
+        const scale = Math.min(w / BOX[0], h / BOX[1]);
+        const ox = w - BOX[0] * scale;
+        const oy = (h - BOX[1] * scale) / 2 + 13 * scale;   // folga para a volta de cima não ser cortada
 
-    function resize() {
-        vh = window.innerHeight;
-        const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
-        const nextW = canvas.clientWidth;
-        // no celular a barra de endereço muda a altura da tela durante a rolagem:
-        // a altura do canvas usa a da tela do aparelho, para não recriá-lo a cada vez,
-        // e nunca passa do fim da página (senão aumentaria a área de rolagem)
-        const nextH = inPage
-            ? Math.min(Math.round(Math.max(vh, window.screen.height) * SPAN), document.body.offsetHeight)
-            : canvas.clientHeight;
-        if (nextW === w && nextH === h && nextDpr === dpr) return;
-        w = nextW;
-        h = nextH;
-        dpr = nextDpr;
-        if (inPage) canvas.style.height = h + 'px';
-        canvas.width = Math.round(w * dpr);
-        canvas.height = Math.round(h * dpr);
-    }
-
-    // Celular: move o canvas para manter a área visível no meio dele.
-    // Devolve o y do documento que corresponde ao topo do canvas.
-    function place(sy) {
-        if (!inPage) return sy;
-        const maxTop = Math.max(0, document.body.offsetHeight - h);
-        const margin = vh / 2;
-        if (sy < canvasTop + margin || sy + vh > canvasTop + h - margin || canvasTop > maxTop) {
-            const next = Math.min(maxTop, Math.max(0, Math.round(sy + vh / 2 - h / 2)));
-            if (next !== canvasTop) {
-                canvasTop = next;
-                canvas.style.transform = `translateY(${canvasTop}px)`;
-            }
-        }
-        return canvasTop;
-    }
-
-    // A grade fica parada na tela e os pulsos rolam com a página: cada pulso
-    // guarda o deslocamento (yo) que o alinha aos pontos no momento em que nasce
-    const gridShift = () => ((window.scrollY % CELL) + CELL) % CELL;
-
-    function spawn(gx, gy) {
-        const yo = gridShift();
-        if (gx === undefined) {
-            gx = randInt(0, cols() - 1);
-            gy = Math.floor((window.scrollY - yo + Math.random() * vh) / CELL);
-        }
-        let dir = DIRS[randInt(0, 3)];
-        if (gx + dir[0] < 0 || gx + dir[0] >= cols()) dir = [-dir[0], 0];  // nasce na borda: anda para dentro
-        pulses.push({
-            pts: [[gx, gy]],
-            yo,
-            dir,
-            seg: randInt(2, 6),
-            steps: 0,
-            life: randInt(10, 26),
-            prog: 0,
-            speed: rand(3, 5.5),   // células por segundo
-            dying: false,
-            age: 0,                // segundos de vida, para o fade de entrada
-            cut: 0,                // quanto do rastro já recolheu ao terminar (px)
-            dieLen: 0,             // tamanho do rastro no momento em que terminou (px)
-            color: COLORS[randInt(0, COLORS.length - 1)]
+        // cada ponto respira devagar e o espalhamento gira, o que faz a fita torcer
+        const now = ctrl.map(([x, y, sx, sy], i) => {
+            const turn = Math.sin(time * 0.32 + i * 0.55) * 0.55 + eye.x * 0.35;
+            const open = 1 + Math.sin(time * 0.45 + i * 0.8) * 0.28;
+            const cos = Math.cos(turn) * open;
+            const sin = Math.sin(turn) * open;
+            return [
+                x + Math.sin(time * 0.38 + i * 0.7) * 1.5 + eye.x * 1.2,
+                y + Math.cos(time * 0.31 + i * 0.9) * 1.5 + eye.y * 1.2,
+                sx * cos - sy * sin,
+                sx * sin + sy * cos
+            ];
         });
-    }
-
-    // comprimento visível do rastro em px (cresce ao nascer, encolhe ao terminar)
-    const trailLen = p => Math.min((p.steps + p.prog) * CELL, MAX_LEN) - p.cut;
-
-    const turn = p => {
-        // curva de 90°, como um conector de fluxo
-        p.dir = p.dir[0] !== 0 ? [0, Math.random() < 0.5 ? 1 : -1] : [Math.random() < 0.5 ? 1 : -1, 0];
-        p.seg = randInt(2, 7);
-    };
-
-    // A luz chegou à próxima casa: registra o ponto onde ela está de fato
-    // e só então escolhe a direção do próximo trecho. Assim a curva sai
-    // exatamente da esquina, sem a luz pular para o lado.
-    function advance(p) {
-        const [x, y] = p.pts[p.pts.length - 1];
-        const nx = x + p.dir[0];
-        const ny = y + p.dir[1];
-        p.pts.push([nx, ny]);
-        if (p.seg - 1 <= 0) turn(p);
-        else p.seg -= 1;
-        // perto da borda da tela: vira para cima/baixo em vez de sair
-        const tx = nx + p.dir[0];
-        if (tx < 0 || tx >= cols()) {
-            p.dir = [0, Math.random() < 0.5 ? 1 : -1];
-            p.seg = randInt(2, 7);
-        }
-        if (p.pts.length > TRAIL + 2) p.pts.shift();
-        p.steps += 1;
-        if (p.steps >= p.life) {
-            p.dying = true;
-            p.prog = 0;
-            p.dieLen = trailLen(p);
-            rings.push({ x: nx, y: ny, yo: p.yo, t: 0, color: p.color });  // "etapa concluída"
-        }
-    }
-
-    const px = g => OFF + g * CELL;
-
-    function drawPulse(p, oy) {
-        const sy = oy - p.yo;
-        const len = trailLen(p);
-        if (len < 0.5) return;
-
-        // fade de entrada ao nascer e de saída enquanto o rastro recolhe
-        const fadeIn = Math.min(1, p.age / 0.35);
-        const fadeOut = p.dying ? Math.max(0, 1 - p.cut / p.dieLen) : 1;
-        const fade = fadeIn * fadeOut;
-        const alphaAt = d => (0.34 * Math.pow(1 - d / len, 1.4) * fade).toFixed(3);
-
-        const last = p.pts[p.pts.length - 1];
-        const head = [px(last[0]) + p.dir[0] * CELL * p.prog, px(last[1]) - sy + p.dir[1] * CELL * p.prog];
-
-        // percorre o caminho da cabeça para trás, com degradê contínuo pela distância
-        ctx.lineWidth = 1.5;
-        ctx.lineCap = 'butt';   // pontas retas: sem "contas" mais claras a cada célula
-        let a = head;
-        let da = 0;
-        for (let i = p.pts.length - 1; i >= 0 && da < len; i -= 1) {
-            const b = [px(p.pts[i][0]), px(p.pts[i][1]) - sy];
-            const segLen = Math.hypot(b[0] - a[0], b[1] - a[1]);
-            if (segLen < 0.01) continue;
-            let end = b;
-            let db = da + segLen;
-            if (db > len) {
-                const k = (len - da) / segLen;
-                end = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
-                db = len;
+        basis.forEach(([at, a, b, c, d], i) => {
+            for (let k = 0; k < 4; k += 1) {
+                spine[i][k] = now[at][k] * a + now[at + 1][k] * b + now[at + 2][k] * c + now[at + 3][k] * d;
             }
-            const grad = ctx.createLinearGradient(a[0], a[1], end[0], end[1]);
-            grad.addColorStop(0, `rgba(${p.color}, ${alphaAt(da)})`);
-            grad.addColorStop(1, `rgba(${p.color}, ${alphaAt(db)})`);
-            ctx.strokeStyle = grad;
-            ctx.beginPath();
-            ctx.moveTo(a[0], a[1]);
-            ctx.lineTo(end[0], end[1]);
-            ctx.stroke();
-            a = b;
-            da = db;
-        }
+        });
 
-        // brilho suave em volta da cabeça
-        const glow = ctx.createRadialGradient(head[0], head[1], 0, head[0], head[1], 8);
-        glow.addColorStop(0, `rgba(${p.color}, ${(0.28 * fade).toFixed(3)})`);
-        glow.addColorStop(1, `rgba(${p.color}, 0)`);
-        ctx.fillStyle = glow;
-        ctx.beginPath();
-        ctx.arc(head[0], head[1], 8, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = `rgba(${p.color}, ${(0.85 * fade).toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(head[0], head[1], 1.9, 0, Math.PI * 2);
-        ctx.fill();
+        const intro = still ? 1 : Math.min(1, time / INTRO);
+        const drawn = STEPS * (1 - (1 - intro) ** 3);
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        ctx.setTransform(dpr * scale, 0, 0, dpr * scale, ox * dpr, oy * dpr);
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.strokeStyle = ink;
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 1 / scale;
+        for (let l = 0; l < LINES; l += 1) {
+            // linhas mais juntas numa borda do que na outra, como órbitas
+            const k = 1.25 - 2.5 * Math.pow(l / (LINES - 1), 0.72);
+            ctx.globalAlpha = 0.36 + 0.4 * Math.pow(l / (LINES - 1), 2);
+            ctx.beginPath();
+            // cada linha termina de se desenhar um pouco depois da anterior
+            const end = Math.min(STEPS, Math.max(0, drawn - (1 - intro) * l * 1.2));
+            for (let i = 0; i <= end; i += 1) {
+                const p = spine[i];
+                ctx.lineTo(p[0] + p[2] * k, p[1] + p[3] * k);
+            }
+            ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
     }
 
     function frame(now) {
         const dt = Math.min(0.05, (now - last) / 1000);
         last = now;
-        const sy = window.scrollY;
-
-        // atualiza
-        pulses.forEach(p => {
-            p.age += dt;
-            if (p.dying) {
-                p.cut += p.speed * CELL * dt;   // rastro recolhe na mesma velocidade em que andava
-                return;
-            }
-            p.prog += p.speed * dt;
-            while (p.prog >= 1 && !p.dying) {
-                p.prog -= 1;
-                advance(p);
-            }
-        });
-        pulses = pulses.filter(p => {
-            if (p.dying && trailLen(p) <= 0.5) return false;
-            const y = px(p.pts[p.pts.length - 1][1]) + p.yo - sy;
-            return y > -vh && y < vh * 2;   // longe da tela: descarta
-        });
-        if (pulses.length < TARGET && now >= nextSpawn) {
-            spawn();
-            nextSpawn = now + rand(180, 420);
-        }
-        rings.forEach(r => { r.t += dt; });
-        rings = rings.filter(r => r.t < 0.9);
-
-        // desenha (oy: y do documento no topo do canvas)
-        const oy = place(sy);
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        // recorta as áreas sem pulsos (coordenadas da tela → do canvas: + sy - oy)
-        ctx.save();
-        if (noFlow.length) {
-            ctx.beginPath();
-            ctx.rect(0, 0, w, h);
-            noFlow.forEach(el => {
-                const r = el.getBoundingClientRect();
-                ctx.rect(r.left, r.top + sy - oy, r.width, r.height);
-            });
-            ctx.clip('evenodd');
-        }
-
-        pulses.forEach(p => drawPulse(p, oy));
-
-        rings.forEach(r => {
-            const k = r.t / 0.9;
-            const ease = 1 - Math.pow(1 - k, 3);   // abre rápido e desacelera
-            ctx.strokeStyle = `rgba(${r.color}, ${(0.5 * (1 - k) * (1 - k)).toFixed(3)})`;
-            ctx.lineWidth = 1.25;
-            ctx.beginPath();
-            ctx.arc(px(r.x), px(r.y) + r.yo - oy, 3 + ease * 12, 0, Math.PI * 2);
-            ctx.stroke();
-        });
-        ctx.restore();
-
-        window.requestAnimationFrame(frame);
+        time += dt;
+        eye.x += (aim.x - eye.x) * 0.05;
+        eye.y += (aim.y - eye.y) * 0.05;
+        draw();
+        raf = visible ? window.requestAnimationFrame(frame) : 0;
     }
 
-    // no desktop, mover o mouse dispara novos pulsos a partir do cursor
+    function play() {
+        if (still || raf || !visible) return;
+        last = performance.now();
+        raf = window.requestAnimationFrame(frame);
+    }
+
+    function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.clientWidth;
+        h = canvas.clientHeight;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        // violeta do começo ao fim, com o ciano do logo só na ponta que termina
+        ink = ctx.createLinearGradient(30, 0, 116, 92);
+        ink.addColorStop(0, '#9B49F5');
+        ink.addColorStop(0.72, '#9B49F5');
+        ink.addColorStop(1, '#4CE6F2');
+        draw();
+    }
+
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+    else window.addEventListener('resize', resize);
+    resize();
+
+    // fora da tela a animação para, para não gastar bateria
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(entries => {
+            visible = entries[entries.length - 1].isIntersecting;
+            play();
+        }).observe(canvas);
+    }
+
     window.addEventListener('pointermove', event => {
         if (event.pointerType !== 'mouse') return;
-        const now = performance.now();
-        if (now - lastPointer < 240 || pulses.length >= TARGET + 8) return;
-        lastPointer = now;
-        spawn(Math.round((event.clientX - OFF) / CELL), Math.round((event.clientY + window.scrollY - gridShift() - OFF) / CELL));
+        aim.x = event.clientX / window.innerWidth * 2 - 1;
+        aim.y = event.clientY / window.innerHeight * 2 - 1;
     }, { passive: true });
 
-    window.addEventListener('resize', resize);
-    // no celular a altura do canvas depende da altura da página (fontes, imagens)
-    if (inPage && 'ResizeObserver' in window) new ResizeObserver(resize).observe(document.body);
-    document.documentElement.classList.add('has-flow');
-    if (inPage) document.documentElement.classList.add('flow-in-page');
-    resize();
-    window.requestAnimationFrame(frame);
+    play();
 })();
